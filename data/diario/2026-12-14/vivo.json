@@ -8,5 +8,18 @@
    "hora": "11:30"
   }
  ],
- "fuente": "Yahoo Finance 1m (sesión regular), solo velas cerradas"
+ "fuente": "Yahoo Finance 1m (sesión regular), solo velas cerradas",
+ "plan": {
+  "direccion": "corto",
+  "gatillo": "vela de 5 min que CIERRE por debajo de 127.19 entre 9:35 y 11:30",
+  "puerta": 127.19,
+  "stop": 127.69,
+  "objetivo1": 126.54,
+  "objetivo2": 125.9,
+  "riesgo_por_accion": 0.5,
+  "acciones": 39,
+  "riesgo_usd": 19.66,
+  "capital_usd": 4960.41,
+  "gestion": "En Objetivo 1 cerrar la mitad y subir el stop a la entrada (break-even). El resto se sigue con el stop detrás de la EMA 9 de 5 min o se cierra en Objetivo 2. Plano a las 15:55."
+ }
 }
