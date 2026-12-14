@@ -10,6 +10,7 @@ import csv, json, os, sys, datetime as dt
 sys.path.insert(0, os.path.dirname(__file__))
 from datos import leer, agrupar, binance, ny_a_utc_ms
 from motor import eventos, resultado
+import mercado
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIT = os.path.join(RAIZ, "data/bitacora.csv")
@@ -17,9 +18,9 @@ CAMPOS = ["fecha", "activo", "plan", "decision", "direccion", "puerta", "stop", 
           "disparo", "hora_entrada", "precio_entrada", "salida", "resultado_R", "resultado_usd", "nota"]
 
 
-def simular(p, velas5, velas1, plano="15:55", limite_entrada="11:30", inicio="09:35"):
+def simular(p, velas5, velas1, plano="15:55", limite_entrada="11:30", inicio="09:35", **kw):
     """Misma regla que el vigilante en vivo (scripts/motor.py)."""
-    return resultado(p, eventos(p, velas5, velas1, None, plano, limite_entrada, inicio))
+    return resultado(p, eventos(p, velas5, velas1, None, plano, limite_entrada, inicio, **kw))
 
 
 def anotar(filas):
@@ -58,6 +59,7 @@ def main(fecha):
     s = json.load(open(os.path.join(carpeta, "senal.json")))
     filas = []
     n = s["nvda"]
+    limite, plano = mercado.horas(fecha)  # cierre anticipado: plano a las 12:55
     f1 = os.path.join(carpeta, "nvda_1min.csv")
     if not os.path.exists(f1):
         f1 = os.path.join(carpeta, "vivo_1m.csv")  # velas de Yahoo guardadas por el vigilante
@@ -76,7 +78,7 @@ def main(fecha):
             if not p:
                 filas.append({**base, "disparo": "sidelines", "resultado_R": 0, "nota": "; ".join(n["motivos"])}); continue
             filas.append({**base, "direccion": p["direccion"], "puerta": p["puerta"], "stop": p["stop"], "objetivo1": p["objetivo1"],
-                          "objetivo2": p["objetivo2"], "cantidad": p["acciones"], **simular(p, m5, m1)})
+                          "objetivo2": p["objetivo2"], "cantidad": p["acciones"], **simular(p, m5, m1, plano, limite)})
     b = s.get("btc", {})
     p = b.get("plan1")
     base = {"fecha": fecha, "activo": "BTC", "plan": "1", "decision": b.get("decision", "")}
@@ -87,9 +89,12 @@ def main(fecha):
     elif not p:
         filas.append({**base, "disparo": "sidelines", "resultado_R": 0})
     else:
-        k1 = binance("BTCUSDT", "1m", 1000, ms) + binance("BTCUSDT", "1m", 440, ms + 1000 * 60000)
-        k5 = agrupar(k1, 5)
-        r = simular({**p, "acciones": p["cantidad_btc"]}, k5, k1, plano="99:99", limite_entrada="99:99", inicio="00:00")
+        # misma regla que btc_vigilante: gatillo en velas de 1 h, gestión en 1 min, validez 24 h
+        ini = dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).replace(tzinfo=None)
+        k1 = binance("BTCUSDT", "1m", 1000, ms) + binance("BTCUSDT", "1m", 441, ms + 1000 * 60000)
+        h1 = [x for x in binance("BTCUSDT", "1h", 30, start_ms=ms) if x["datetime"] >= ini.strftime("%Y-%m-%d %H:%M:%S")]
+        r = simular({**p, "acciones": p["cantidad_btc"]}, h1, k1, plano="99:99", limite_entrada="99:99", inicio="00:00",
+                    min_gatillo=60, fin_validez=ini + dt.timedelta(hours=24))
         filas.append({**base, "direccion": p["direccion"], "puerta": p["puerta"], "stop": p["stop"], "objetivo1": p["objetivo1"],
                       "objetivo2": p["objetivo2"], "cantidad": p["cantidad_btc"], **r})
     todo = anotar(filas)

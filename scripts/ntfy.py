@@ -49,6 +49,10 @@ def enviar(titulo, mensaje, tags=None, prioridad=3, click=None):
             if e.code != 429 or intento == 3:
                 raise
             time.sleep(15 * (intento + 1))
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if intento == 3:
+                raise
+            time.sleep((2, 5, 10)[intento])
 
 
 def fmt_plan(p, activo="NVDA"):
@@ -73,7 +77,8 @@ def senal(fecha, prefijo=""):
     tri = [f"{t['simbolo']} {t['1week']['nuevo']}" for t in s.get("triangulos", []) if (t.get("1week") or {}).get("nuevo")]
     if tri:
         L += ["", "Triángulos semanales: " + ", ".join(tri)]
-    L += ["", f"Plano {hora_usuario('15:55')}. Solo estudio, no asesoramiento."]
+    import mercado
+    L += ["", f"Plano {hora_usuario(mercado.horas(fecha)[1])}. Solo estudio, no asesoramiento."]
     tag = "chart_with_downwards_trend" if "CORTO" in n["decision"] else "chart_with_upwards_trend" if "COMPRAR" in n["decision"] else "pause_button"
     return enviar(f"{prefijo}Señal {fecha}: NVDA {n['decision']}", "\n".join(L), [tag], 4, f"{REPO}/senales/{fecha}.md")
 

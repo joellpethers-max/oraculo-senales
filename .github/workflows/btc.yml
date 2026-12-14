@@ -23,7 +23,7 @@ jobs:
         id: continuo
         env:
           GH_TOKEN: ${{ github.token }}
-        run: echo "n=$(gh run list -R ${{ github.repository }} --workflow vivo.yml --status in_progress --json databaseId -q length)" >> "$GITHUB_OUTPUT"
+        run: echo "n=$(gh run list -R ${{ github.repository }} --workflow vivo.yml --status in_progress --json databaseId -q length || echo 0)" >> "$GITHUB_OUTPUT"
       - name: Revisar BTC y notificar
         if: ${{ steps.continuo.outputs.n == '0' }}
         env:

@@ -32,7 +32,7 @@ FINALES = {"objetivo2", "stop", "breakeven", "plano", "sin_gatillo"}
 def revisar_blog():
     ruta = os.path.join(RAIZ, "data/blog/oraculos.jsonl")
     vistos = {json.loads(l)["url"] for l in open(ruta)} if os.path.exists(ruta) else set()
-    nuevos = [blog.entrada(e) for e in blog.pagina(1).get("entry", [])]
+    nuevos = [blog.entrada(e) for e in blog.pagina(1, intentos=1, timeout=10).get("entry", [])]
     nuevos = [p for p in nuevos if "Oráculo" in p["titulo"] and p["url"] not in vistos]
     for p in reversed(nuevos):
         plan = blog.plan_oraculo(p)
@@ -68,13 +68,20 @@ def cerrar_dia(fecha, vivo):
         return False
     import evaluar
     from ntfy import resumen
-    try:
-        evaluar.main(fecha)
-        evaluar.main(mercado.dia_habil_anterior(fecha))  # BTC del día anterior (ya con 24 h)
-        resumen(fecha)
-    except Exception as e:
-        print("Bitácora automática falló:", e)
-        enviar("⚠️ Bitácora no anotada", f"{fecha}: {e}", ["warning"], 3)
+    err, ant = [], mercado.dia_habil_anterior(fecha)
+    pasos = [("NVDA", lambda: evaluar.main(fecha)),  # cada paso por separado: si uno falla, los demás siguen
+             ("BTC del día anterior", lambda: os.path.exists(os.path.join(RAIZ, "data/diario", ant, "senal.json")) and evaluar.main(ant)),
+             ("resumen", lambda: resumen(fecha))]
+    for nombre, paso in pasos:
+        try:
+            paso()
+        except (Exception, SystemExit) as e:
+            print("Bitácora automática:", nombre, e); err.append(f"{nombre}: {e}")
+    if err:
+        try:
+            enviar("⚠️ Bitácora incompleta", f"{fecha}: " + "; ".join(err), ["warning"], 3)
+        except Exception as e:
+            print("ntfy:", e)
     vivo["notificados"].append("bitacora")
     return True
 
@@ -88,8 +95,9 @@ def main(ahora=None):
     limite, plano = mercado.horas(fecha)
     cambios = False
     try:
-        cambios |= revisar_blog()
-    except Exception as e:
+        if ahora.minute % 5 == 0:  # el blog, cada 5 min y con espera corta: nunca frena la vigilancia
+            cambios |= revisar_blog()
+    except (Exception, SystemExit) as e:
         print("Blog no disponible:", e)
     carpeta = os.path.join(RAIZ, "data/diario", fecha)
     os.makedirs(carpeta, exist_ok=True)
@@ -102,7 +110,7 @@ def main(ahora=None):
         try:
             respaldo(fecha, carpeta)
             vivo["notificados"].append("respaldo"); cambios = True
-        except Exception as e:
+        except (Exception, SystemExit) as e:
             if "falta_senal" not in vivo["notificados"]:
                 enviar("⚠️ Sin señal hoy", f"No se pudo generar la señal de {fecha}: {e}", ["warning"], 4)
                 vivo["notificados"].append("falta_senal")
@@ -113,13 +121,16 @@ def main(ahora=None):
         if hm >= plano:
             cambios |= cerrar_dia(fecha, vivo)
         print("Sidelines:", n["decision"]); return guardar(ruta_vivo, vivo, cambios)
-    if hm < "09:40":
-        print("Aún no hay velas de 5 min cerradas tras las 9:35"); return guardar(ruta_vivo, vivo, cambios)
+    if hm < "09:35":
+        print("Aún no hay velas de 5 min cerradas (la primera cierra a las 9:35)"); return guardar(ruta_vivo, vivo, cambios)
     v1 = [x for x in yahoo.velas("NVDA", "1m", "1d", False, ahora) if x["datetime"][:10] == fecha and "09:30" <= x["datetime"][11:16] < "16:00"]
     if not v1:
         print("Yahoo sin velas de hoy"); return guardar(ruta_vivo, vivo, cambios)
-    v5 = [x for x in agrupar(v1, 5) if dt.datetime.strptime(x["datetime"], "%Y-%m-%d %H:%M:%S") + dt.timedelta(minutes=5) <= ahora]
-    ev = eventos(p, v5, v1, ahora, plano=plano, limite_entrada=limite)
+    # solo hasta donde Yahoo ya publicó: una vela de 5 min no se da por cerrada si falta su último minuto
+    ult = dt.datetime.strptime(v1[-1]["datetime"], "%Y-%m-%d %H:%M:%S")
+    ahora_d = min(ahora, ult + dt.timedelta(minutes=1))
+    v5 = [x for x in agrupar(v1, 5) if dt.datetime.strptime(x["datetime"], "%Y-%m-%d %H:%M:%S") + dt.timedelta(minutes=5) <= ahora_d]
+    ev = eventos(p, v5, v1, ahora_d, plano=plano, limite_entrada=limite)
     for e in ev:
         clave = f"{e['tipo']}@{e['hora']}"
         if clave in vivo["notificados"]:
@@ -134,6 +145,7 @@ def main(ahora=None):
             cuerpo = f"NVDA {e['precio']} a las {hora_usuario(e['hora'])}"
         enviar(titulo, cuerpo, ["rotating_light"] if prio == 5 else None, prio, f"{REPO}/data/diario/{fecha}/vivo.json")
         vivo["notificados"].append(clave); cambios = True
+        guardar(ruta_vivo, vivo, True)  # guardado tras cada aviso: si algo falla después, no se repite
     if ev != vivo.get("eventos"):
         escribir(os.path.join(carpeta, "vivo_1m.csv"), v1)  # velas usadas en cada decisión, para verificar
         vivo["eventos"] = ev; cambios = True

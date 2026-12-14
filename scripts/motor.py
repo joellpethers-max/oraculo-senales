@@ -27,7 +27,7 @@ def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30"
             continue
         if s * (v["close"] - p["puerta"]) > 0:
             entrada = (t_fin, v["close"])
-            ev.append({"tipo": "entrada", "hora": t_fin.strftime("%H:%M"), "precio": round(v["close"], 2)})
+            ev.append({"tipo": "entrada", "hora": t_fin.strftime("%H:%M"), "ts": t_fin.strftime("%Y-%m-%d %H:%M"), "precio": round(v["close"], 2)})
             break
     if not entrada:
         caducado = fin_validez and ahora and ahora >= fin_validez
@@ -45,14 +45,14 @@ def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30"
             break
         hora = v["datetime"][11:16]
         if (fin_validez and t_ini >= fin_validez) or (not fin_validez and hora >= plano):
-            ev.append({"tipo": "plano", "hora": hora, "precio": round(v["open"], 2)}); return ev
+            ev.append({"tipo": "plano", "hora": hora, "ts": v["datetime"][:16], "precio": round(v["open"], 2)}); return ev
         if s * (v["low" if s > 0 else "high"] - stop) <= 0:
-            ev.append({"tipo": "breakeven" if mitad else "stop", "hora": hora, "precio": round(stop, 2)}); return ev
+            ev.append({"tipo": "breakeven" if mitad else "stop", "hora": hora, "ts": v["datetime"][:16], "precio": round(stop, 2)}); return ev
         if not mitad and s * (v["high" if s > 0 else "low"] - p["objetivo1"]) >= 0:
             mitad, stop = True, pe
-            ev.append({"tipo": "objetivo1", "hora": hora, "precio": round(p["objetivo1"], 2)})
+            ev.append({"tipo": "objetivo1", "hora": hora, "ts": v["datetime"][:16], "precio": round(p["objetivo1"], 2)})
         if mitad and s * (v["high" if s > 0 else "low"] - p["objetivo2"]) >= 0:
-            ev.append({"tipo": "objetivo2", "hora": hora, "precio": round(p["objetivo2"], 2)}); return ev
+            ev.append({"tipo": "objetivo2", "hora": hora, "ts": v["datetime"][:16], "precio": round(p["objetivo2"], 2)}); return ev
     return ev
 
 

@@ -26,14 +26,16 @@ def limpiar(b):
     return "\n".join(lineas)
 
 
-def pagina(idx):
-    for intento in range(4):
+def pagina(idx, intentos=4, timeout=60):
+    for intento in range(intentos):
         try:
-            with urllib.request.urlopen(FEED.format(idx), timeout=60) as r:
+            with urllib.request.urlopen(FEED.format(idx), timeout=timeout) as r:
                 return json.load(r)["feed"]
         except Exception as e:
-            print("reintento", idx, e); time.sleep(5 * (intento + 1))
-    raise SystemExit(f"No se pudo leer el feed en start-index={idx}")
+            print("reintento", idx, e)
+            if intento < intentos - 1:
+                time.sleep(5 * (intento + 1))
+    raise RuntimeError(f"No se pudo leer el feed en start-index={idx}")
 
 
 def entrada(e):

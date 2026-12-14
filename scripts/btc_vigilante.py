@@ -44,20 +44,22 @@ def main(ahora=None):
             m1 += binance("BTCUSDT", "1m", 1000, start_ms=int(dt.datetime.strptime(m1[-1]["datetime"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC).timestamp() * 1000) + 60000)
         ev = eventos(p, h1, m1, ahora, plano="99:99", limite_entrada="99:99", inicio="00:00", min_gatillo=60, fin_validez=fin)
         for e in ev:
-            # las horas del motor son HH:MM; la fecha real se toma de la vela correspondiente
-            clave = f"{e['tipo']}@{e['hora']}"
-            if clave in vivo["notificados"]:
+            ts = e.get("ts")  # fecha y hora UTC completas (las 24 h cruzan medianoche)
+            clave = f"{e['tipo']}@{ts or e['hora']}"
+            cuando = hora_local(ts) if ts else e["hora"]
+            if clave in vivo["notificados"] or f"{e['tipo']}@{e['hora']}" in vivo["notificados"]:  # clave antigua HH:MM
                 continue
             if e["tipo"] == "entrada":
-                cuerpo = (f"{p['direccion'].upper()} a {e['precio']:,.0f} (vela 1H cerrada {e['hora']} UTC)\n"
+                cuerpo = (f"{p['direccion'].upper()} a {e['precio']:,.0f} (vela 1H cerrada {cuando})\n"
                           f"Stop {p['stop']:,.0f} · O1 {p['objetivo1']:,.0f} · O2 {p['objetivo2']:,.0f} · {p['cantidad_btc']} BTC")
             elif e["tipo"] == "sin_gatillo":
                 cuerpo = f"Ninguna vela de 1H cerró más allá de {p['puerta']:,.0f} en las 24 h de validez."
             else:
-                cuerpo = f"BTC {e.get('precio', 0):,.0f} ({e['hora']} UTC)"
+                cuerpo = f"BTC {e.get('precio', 0):,.0f} ({cuando})"
             enviar(TEXTO[e["tipo"]], cuerpo, ["rotating_light"] if e["tipo"] in ("entrada", "stop") else None,
                    5 if e["tipo"] in ("entrada", "stop") else 4, f"{REPO}/senales/{fecha}.md")
             vivo["notificados"].append(clave); cambios = True
+            json.dump(vivo, open(ruta_v, "w"), ensure_ascii=False, indent=1)  # guardado tras cada aviso
         if ev and ev[-1]["tipo"] in {"objetivo2", "stop", "breakeven", "plano", "sin_gatillo"}:
             vivo["notificados"].append("cerrado"); cambios = True
         if ev != vivo.get("eventos"):
