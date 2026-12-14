@@ -68,7 +68,12 @@ def plan_oraculo(p):
 
 def main(todo=False):
     posts = [] if todo else cargar()
+    sin_archivo = not todo and not posts
     conocidas = {p["url"] for p in posts}
+    if os.path.exists(ORAC):
+        orac_vistos = {json.loads(l)["url"] for l in open(ORAC)}
+    else:
+        orac_vistos = set()
     nuevas, idx, total = [], 1, None
     while total is None or idx <= total:
         f = pagina(idx)
@@ -79,14 +84,18 @@ def main(todo=False):
         lote = [entrada(e) for e in es]
         frescas = [p for p in lote if p["url"] not in conocidas]
         nuevas += frescas
-        if not todo and len(frescas) < len(lote):
-            break
+        if sin_archivo or (not todo and len(frescas) < len(lote)):
+            break  # sin el archivo privado solo se mira la portada (25 entradas)
         idx += len(es)
-    posts = guardar(posts + nuevas)
+    if sin_archivo:
+        print("Archivo privado no disponible: solo se revisa la portada y no se guarda texto.")
+        posts = nuevas
+    else:
+        posts = guardar(posts + nuevas)
     print(f"Archivo: {len(posts)} entradas ({posts[0]['fecha']} a {posts[-1]['fecha']}); nuevas: {len(nuevas)}")
     with open(ORAC, "a") as f:
         for p in nuevas:
-            if "Oráculo" in p["titulo"]:
+            if "Oráculo" in p["titulo"] and p["url"] not in orac_vistos:
                 f.write(json.dumps({"titulo": p["titulo"], "url": p["url"], "publicado": p["publicado"]}, ensure_ascii=False) + "\n")
     L = [f"# Entradas nuevas del blog ({len(nuevas)})", ""]
     for p in sorted(nuevas, key=lambda p: p["publicado"]):
