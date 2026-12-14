@@ -4,7 +4,7 @@
     python scripts/ntfy.py resumen AAAA-MM-DD      # resultado del día + bitácora
     python scripts/ntfy.py texto "Título" "Mensaje"
 """
-import csv, json, os, sys, urllib.request
+import csv, json, os, sys, time, urllib.error, urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(RAIZ, "config.json")))
@@ -40,8 +40,15 @@ def enviar(titulo, mensaje, tags=None, prioridad=3, click=None):
         cuerpo["click"] = click
     req = urllib.request.Request(CFG.get("ntfy_servidor", "https://ntfy.sh"), data=json.dumps(cuerpo).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.status
+    import time
+    for intento in range(4):  # ntfy.sh limita por IP: reintento con espera
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or intento == 3:
+                raise
+            time.sleep(15 * (intento + 1))
 
 
 def fmt_plan(p, activo="NVDA"):
