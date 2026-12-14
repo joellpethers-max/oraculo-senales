@@ -1,0 +1,38 @@
+{
+  "capital_usd": 5000,
+  "riesgo_por_operacion_pct": 1.0,
+  "techo_capital_usd": 5000,
+  "cortafuegos_pct": 33,
+  "hora_plano_ny": "15:55",
+  "nvda": {
+    "simbolo": "NVDA",
+    "umbral_alerta95_pct": 0.15,
+    "umbral_entrelazado_pct": 2.0,
+    "stop_min_pct": 0.3,
+    "stop_frac_rango": 0.1
+  },
+  "btc": {
+    "simbolo": "BTCUSDT",
+    "capital_usd": 5000,
+    "riesgo_por_operacion_pct": 1.0
+  },
+  "triangulos": {
+    "semanas_ruptura": 3,
+    "meses_ruptura": 3,
+    "watchlist": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "TSM",
+      "AAPL",
+      "MSFT",
+      "TSLA"
+    ],
+    "nota": "Twelve Data permite 8 consultas/minuto: NVDA tiene su propia descarga, las otras 7 van en una sola llamada multi-símbolo."
+  },
+  "ntfy_servidor": "https://ntfy.sh",
+  "zona_usuario": "Etc/GMT+3",
+  "ntfy_nota": "El tema de ntfy NO está aquí: se lee del secreto NTFY_TEMA (GitHub Actions) o de config_privado.json (local, ignorado por git).",
+  "archivo_blog": "../oraculo-blog/data/blog/posts.jsonl.gz"
+}

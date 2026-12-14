@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+data/blog/nuevas.md
+config_privado.json
+data/blog/posts.jsonl.gz

@@ -1,0 +1,39 @@
+name: Vigilante en vivo
+
+# Horas en UTC. Cubren el horario de Nueva York en invierno (UTC-5) y en verano (UTC-4);
+# el script comprueba la hora real de Nueva York y no hace nada fuera de la ventana.
+# Cada 5 min durante la ventana de entrada (9:35-11:30 NY) y cada 10 min durante la gestión hasta las 15:55 NY.
+# Repositorio público: los minutos de GitHub Actions son gratuitos.
+on:
+  schedule:
+    - cron: "35-55/5 13 * * 1-5"
+    - cron: "*/5 14-16 * * 1-5"
+    - cron: "*/10 17-20 * * 1-5"
+    - cron: "56 19,20 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigilante
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar mercado y notificar
+        env:
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+        run: python3 scripts/vigilante.py
+      - name: Guardar estado (auditoría)
+        run: |
+          git config user.name "vigilante-bot"
+          git config user.email "vigilante-bot@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Vigilante $(TZ=America/New_York date +'%Y-%m-%d %H:%M') NY"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
