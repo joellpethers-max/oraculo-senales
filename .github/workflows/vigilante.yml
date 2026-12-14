@@ -10,7 +10,11 @@ on:
     - cron: "*/5 14-16 * * 1-5"
     - cron: "*/10 17-20 * * 1-5"
     - cron: "56 19,20 * * 1-5"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Enviar una notificación de prueba (si/no)"
+        default: "no"
 
 permissions:
   contents: write
@@ -25,6 +29,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Notificación de prueba
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.prueba == 'si' }}
+        env:
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+        run: python3 scripts/ntfy.py texto "Prueba desde GitHub Actions" "El vigilante en la nube funciona y lee tu tema secreto."
       - name: Revisar mercado y notificar
         env:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
