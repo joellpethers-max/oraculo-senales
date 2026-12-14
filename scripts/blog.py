@@ -15,7 +15,7 @@ ARCH = os.path.normpath(os.path.join(RAIZ, _CFG.get("archivo_blog", "data/blog/p
 ORAC = os.path.join(RAIZ, "data/blog/oraculos.jsonl")
 NUEVAS = os.path.join(RAIZ, "data/blog/nuevas.md")  # local, ignorado por git
 FEED = "https://invertirenamerica.blogspot.com/feeds/posts/default?alt=json&max-results=25&start-index={}"
-RUIDO = re.compile(r"[{};]|=>|function|const |rgba|^\s*(//|/\*|\*)|googleapis|promiseId")
+RUIDO = re.compile(r"[{}]|;\s*$|=>|function|const |rgba|^\s*(//|/\*|\*)|googleapis|promiseId")  # ";" solo al final (código), no en el texto
 
 
 def limpiar(b):
