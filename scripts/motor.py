@@ -7,9 +7,12 @@ def _fin(v, minutos):
     return dt.datetime.strptime(v["datetime"], "%Y-%m-%d %H:%M:%S") + dt.timedelta(minutes=minutos)
 
 
-def _ema_por_cierre(velas, n, minutos):
-    """EMA n de los cierres, indexada por la hora de cierre de cada vela."""
+def _ema_por_cierre(velas, n, minutos, semilla=None):
+    """EMA n de los cierres, indexada por la hora de cierre de cada vela.
+    semilla: cierres previos de 5 min (pre-mercado o sesión anterior) para que la EMA no arranque en frío."""
     out, e, k = {}, None, 2 / (n + 1)
+    for c in semilla or []:
+        e = c if e is None else c * k + e * (1 - k)
     for v in velas:
         e = v["close"] if e is None else v["close"] * k + e * (1 - k)
         out[_fin(v, minutos)] = e
@@ -28,7 +31,7 @@ def tamano_real(x, pe, stop):
     return max(0, min(n, int(x["techo_disparo_usd"] // pe)))
 
 
-def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30", inicio="09:35", min1=1, min_gatillo=5, fin_validez=None):
+def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30", inicio="09:35", min1=1, min_gatillo=5, fin_validez=None, ema_previas=None):
     """Recorre velas CERRADAS y devuelve la lista de eventos del plan.
     p: plan con direccion, puerta, stop, objetivo1, objetivo2 y, opcional, "ejecucion" (reglas aprobadas el 14-dic-2026):
        no_perseguir_R: no entrar si la vela del gatillo cierra más allá del O1 o a más de N R de la puerta (se espera retroceso);
@@ -77,8 +80,8 @@ def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30"
     stop, mitad = p["stop"], False
     cierre = x.get("stop_por_cierre_min")
     tr = x.get("trailing_ema")
-    ema_tr = _ema_por_cierre(velas5, tr, min_gatillo) if tr else {}
-    for v in velas1:
+    ema_tr = _ema_por_cierre(velas5, tr, min_gatillo, ema_previas) if tr else {}
+    for k, v in enumerate(velas1):
         t_ini = dt.datetime.strptime(v["datetime"], "%Y-%m-%d %H:%M:%S")
         if t_ini < t0:
             continue
@@ -89,10 +92,13 @@ def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30"
         ts = v["datetime"][:16]
         if (fin_validez and t_ini >= fin_validez) or (not fin_validez and hora >= plano):
             ev.append({"tipo": "plano", "hora": hora, "ts": ts, "precio": round(v["open"], 2)}); return ev
-        fin_bloque = cierre and (t_f.minute % cierre == 0)
-        if cierre:
+        fin_bloque, fin_b = False, None
+        if cierre:  # ¿esta vela cierra un bloque de N min? (también si a Yahoo le falta el último minuto del bloque)
+            fin_b = t_ini.replace(minute=t_ini.minute // cierre * cierre) + dt.timedelta(minutes=cierre)
+            sig = dt.datetime.strptime(velas1[k + 1]["datetime"], "%Y-%m-%d %H:%M:%S") if k + 1 < len(velas1) else None
+            fin_bloque = t_f >= fin_b or (sig is not None and sig >= fin_b)
             if fin_bloque and s * (v["close"] - stop) <= 0:  # la vela de N min cerró al otro lado del stop
-                ev.append({"tipo": "breakeven" if mitad else "stop", "hora": t_f.strftime("%H:%M"), "ts": t_f.strftime("%Y-%m-%d %H:%M"), "precio": round(v["close"], 2)}); return ev
+                ev.append({"tipo": "breakeven" if mitad else "stop", "hora": fin_b.strftime("%H:%M"), "ts": fin_b.strftime("%Y-%m-%d %H:%M"), "precio": round(v["close"], 2)}); return ev
         elif s * (v["low" if s > 0 else "high"] - stop) <= 0:
             ev.append({"tipo": "breakeven" if mitad else "stop", "hora": hora, "ts": ts, "precio": round(stop, 2)}); return ev
         if not mitad and s * (v["high" if s > 0 else "low"] - p["objetivo1"]) >= 0:
@@ -101,13 +107,13 @@ def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30"
         if mitad and s * (v["high" if s > 0 else "low"] - p["objetivo2"]) >= 0:
             ev.append({"tipo": "objetivo2", "hora": hora, "ts": ts, "precio": round(p["objetivo2"], 2)}); return ev
         if mitad and tr and fin_bloque:
-            m = ema_tr.get(t_f)
+            m = ema_tr.get(fin_b)
             if m is not None and s * (v["close"] - m) < 0 and s * (v["close"] - pe) > 0:
-                ev.append({"tipo": "trailing", "hora": t_f.strftime("%H:%M"), "ts": t_f.strftime("%Y-%m-%d %H:%M"), "precio": round(v["close"], 2)}); return ev
+                ev.append({"tipo": "trailing", "hora": fin_b.strftime("%H:%M"), "ts": fin_b.strftime("%Y-%m-%d %H:%M"), "precio": round(v["close"], 2)}); return ev
     return ev
 
 
-def resultado(p, ev):
+def resultado(p, ev, ultimo_precio=None):
     """Convierte los eventos en resultado (R y USD) para la bitácora."""
     s = 1 if p["direccion"] == "largo" else -1
     i = next((k for k, e in enumerate(ev) if e["tipo"] == "entrada"), None)
@@ -126,6 +132,9 @@ def resultado(p, ev):
         else:
             res += frac * s * (e["precio"] - pe); frac = 0
             salida = f"{e['tipo']} {e['hora']} a {e['precio']:.2f}"
+    if frac and ultimo_precio is not None:  # datos acabados con posición abierta: se valora al último cierre
+        res += frac * s * (ultimo_precio - pe)
+        salida = f"INCOMPLETA: valorada al último cierre {ultimo_precio:.2f}"
     return {"disparo": "si", "hora_entrada": ev[0]["hora"], "precio_entrada": pe, "salida": salida,
             "resultado_R": round(res / riesgo, 2) if riesgo else 0.0,
             "resultado_usd": round(res * acciones, 2), "acciones_reales": acciones,

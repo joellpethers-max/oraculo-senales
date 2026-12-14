@@ -6,6 +6,7 @@ name: Vigilante de respaldo (si el continuo no corre)
 # Repositorio público: los minutos de GitHub Actions son gratuitos.
 on:
   schedule:
+    - cron: "25,30 13 * * 1-5"
     - cron: "35-55/5 13 * * 1-5"
     - cron: "*/5 14-16 * * 1-5"
     - cron: "*/10 17-20 * * 1-5"
@@ -46,7 +47,7 @@ jobs:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
         run: python3 scripts/vigilante.py
       - name: Guardar estado (auditoría)
-        if: ${{ steps.continuo.outputs.n == '0' }}
+        if: ${{ always() && steps.continuo.outputs.n == '0' }}
         run: |
           git config user.name "vigilante-bot"
           git config user.email "vigilante-bot@users.noreply.github.com"

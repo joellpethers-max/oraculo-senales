@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: vivo
@@ -22,6 +23,8 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v5
+      - name: Hora de inicio
+        run: echo "INICIO=$(date +%s)" >> "$GITHUB_ENV"
       - name: Vigilar NVDA y BTC en continuo
         env:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
@@ -29,3 +32,17 @@ jobs:
           git config user.name "vigilante-bot"
           git config user.email "vigilante-bot@users.noreply.github.com"
           python3 scripts/bucle.py
+      # Los crons de GitHub pueden no llegar: cada turno lanza el siguiente él mismo (también si este falló).
+      # Solo si este turno duró más de 3 min (evita bucles si el script falla al arrancar).
+      - name: Encadenar el siguiente turno
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          h=$(TZ=America/New_York date +%H%M); d=$(TZ=America/New_York date +%u)
+          dur=$(( $(date +%s) - INICIO ))
+          if [ "$d" -le 5 ] && [ "$h" -ge 0840 ] && [ "$h" -lt 1550 ] && [ "$dur" -gt 180 ]; then
+            gh workflow run vivo.yml -R ${{ github.repository }} --ref main && echo "Siguiente turno lanzado"
+          else
+            echo "No se encadena (hora NY $h, día $d, duración $dur s)"
+          fi

@@ -30,7 +30,7 @@ jobs:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
         run: python3 scripts/btc_vigilante.py
       - name: Guardar estado
-        if: ${{ steps.continuo.outputs.n == '0' }}
+        if: ${{ always() && steps.continuo.outputs.n == '0' }}
         run: |
           git config user.name "vigilante-bot"
           git config user.email "vigilante-bot@users.noreply.github.com"

@@ -10,7 +10,7 @@ Cada pasada:
   5. Al terminar la operación o la sesión, anota la bitácora (evaluar.py) y envía el resumen del día.
 Nunca envía órdenes.
 """
-import datetime as dt, json, os, sys
+import datetime as dt, json, os, sys, time
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -22,6 +22,15 @@ import yahoo, blog, mercado
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NY = ZoneInfo("America/New_York")
 HORA_RESPALDO = "09:27"
+_ULTIMO_BLOG = [0.0]  # en el bucle continuo el blog se mira cada 5 min; en una pasada suelta, siempre
+
+
+def avisar(*a, **k):
+    """ntfy sin romper la pasada: devuelve True si salió."""
+    try:
+        enviar(*a, **k); return True
+    except Exception as e:
+        print("ntfy falló; se reintenta en la próxima pasada:", e); return False
 
 TEXTO = {"entrada": ("🔔 ENTRADA", 5), "objetivo1": ("🎯 OBJETIVO 1: cierra la mitad y stop a la entrada", 4),
          "objetivo2": ("🏁 OBJETIVO 2: cierra el resto", 4), "stop": ("🛑 STOP", 5), "breakeven": ("⚖️ STOP EN LA ENTRADA (break-even)", 4),
@@ -59,9 +68,16 @@ def respaldo(fecha, carpeta):
                    "ruido": ["Respaldo automático: sin triaje de noticias (Hércules = NO por defecto)"]},
                   open(ruta_n, "w"), ensure_ascii=False, indent=1)
     s, _ = senal.generar(fecha, respaldo=True)
-    from ntfy import senal as ntfy_senal
-    ntfy_senal(fecha, prefijo="[Respaldo automático] ")
     return s
+
+
+def avisar_respaldo(fecha, vivo):
+    from ntfy import senal as ntfy_senal
+    try:
+        ntfy_senal(fecha, prefijo="[Respaldo automático] ")
+        vivo["notificados"].append("respaldo"); return True
+    except Exception as e:
+        print("Aviso de la señal de respaldo pendiente:", e); return False
 
 
 def cerrar_dia(fecha, vivo):
@@ -80,10 +96,7 @@ def cerrar_dia(fecha, vivo):
         except (Exception, SystemExit) as e:
             print("Bitácora automática:", nombre, e); err.append(f"{nombre}: {e}")
     if err:
-        try:
-            enviar("⚠️ Bitácora incompleta", f"{fecha}: " + "; ".join(err), ["warning"], 3)
-        except Exception as e:
-            print("ntfy:", e)
+        avisar("⚠️ Bitácora incompleta", f"{fecha}: " + "; ".join(err), ["warning"], 3)
     vivo["notificados"].append("bitacora")
     return True
 
@@ -97,7 +110,8 @@ def main(ahora=None):
     limite, plano = mercado.horas(fecha)
     cambios = False
     try:
-        if ahora.minute % 5 == 0:  # el blog, cada 5 min y con espera corta: nunca frena la vigilancia
+        if time.time() - _ULTIMO_BLOG[0] >= 300:  # el blog, cada 5 min y con espera corta: nunca frena la vigilancia
+            _ULTIMO_BLOG[0] = time.time()
             cambios |= revisar_blog()
     except (Exception, SystemExit) as e:
         print("Blog no disponible:", e)
@@ -110,15 +124,27 @@ def main(ahora=None):
         if hm < HORA_RESPALDO:
             print("Esperando la señal de Claude"); return guardar(ruta_vivo, vivo, cambios)
         try:
-            respaldo(fecha, carpeta)
-            vivo["notificados"].append("respaldo"); cambios = True
+            respaldo(fecha, carpeta); cambios = True
         except (Exception, SystemExit) as e:
-            if "falta_senal" not in vivo["notificados"]:
-                enviar("⚠️ Sin señal hoy", f"No se pudo generar la señal de {fecha}: {e}", ["warning"], 4)
+            if "falta_senal" not in vivo["notificados"] and avisar("⚠️ Sin señal hoy", f"No se pudo generar la señal de {fecha}: {e}", ["warning"], 4):
                 vivo["notificados"].append("falta_senal")
             return guardar(ruta_vivo, vivo, True)
-    n = json.load(open(ruta_senal))["nvda"]
+    s_dia = json.load(open(ruta_senal))
+    if str(s_dia.get("origen", "")).startswith("respaldo") and "respaldo" not in vivo["notificados"]:
+        cambios |= avisar_respaldo(fecha, vivo)  # se reintenta hasta que el aviso salga
+    n = s_dia["nvda"]
     p = n.get("plan1")
+    # Plan congelado: si Claude publica tarde y el plan cambia, se avisa; tras la entrada no se cambia nunca.
+    if p and vivo.get("plan") and vivo["plan"] != p:
+        if any(k.startswith("entrada@") for k in vivo["notificados"]):
+            p = vivo["plan"]
+        elif avisar("🔄 Plan actualizado", f"Nuevo plan NVDA: {p['direccion'].upper()} si vela 5m cierra "
+                    f"{'>' if p['direccion'] == 'largo' else '<'} {p['puerta']} · Stop {p['stop']} · O1 {p['objetivo1']} · O2 {p['objetivo2']}", ["arrows_counterclockwise"], 4):
+            vivo["plan"] = p; cambios = True
+        else:
+            p = vivo["plan"]
+    if p and not vivo.get("plan"):
+        vivo["plan"] = p; cambios = True
     if not p:
         if hm >= plano:
             cambios |= cerrar_dia(fecha, vivo)
@@ -132,7 +158,10 @@ def main(ahora=None):
     ult = dt.datetime.strptime(v1[-1]["datetime"], "%Y-%m-%d %H:%M:%S")
     ahora_d = min(ahora, ult + dt.timedelta(minutes=1))
     v5 = [x for x in agrupar(v1, 5) if dt.datetime.strptime(x["datetime"], "%Y-%m-%d %H:%M:%S") + dt.timedelta(minutes=5) <= ahora_d]
-    ev = eventos(p, v5, v1, ahora_d, plano=plano, limite_entrada=limite)
+    pm5 = os.path.join(carpeta, "premercado_5m.csv")
+    from datos import leer
+    semilla = [x["close"] for x in leer(pm5) if x["datetime"][11:16] < "09:30"] if os.path.exists(pm5) else []
+    ev = eventos(p, v5, v1, ahora_d, plano=plano, limite_entrada=limite, ema_previas=semilla)
     for e in ev:
         clave = f"{e['tipo']}@{e['hora']}"
         if clave in vivo["notificados"]:
@@ -149,14 +178,16 @@ def main(ahora=None):
                       f"Solo se entra si una vela posterior cierra entre la puerta y 1R antes de las {hora_usuario(limite)}.")
         else:
             cuerpo = f"NVDA {e['precio']} a las {hora_usuario(e['hora'])}"
-        enviar(titulo, cuerpo, ["rotating_light"] if prio == 5 else None, prio, f"{REPO}/data/diario/{fecha}/vivo.json")
+        if not avisar(titulo, cuerpo, ["rotating_light"] if prio == 5 else None, prio, f"{REPO}/data/diario/{fecha}/vivo.json"):
+            break  # ntfy caído: se reintenta en la próxima pasada, pero el resto (estado, bitácora) sigue
         vivo["notificados"].append(clave); cambios = True
         guardar(ruta_vivo, vivo, True)  # guardado tras cada aviso: si algo falla después, no se repite
     if ev != vivo.get("eventos"):
         escribir(os.path.join(carpeta, "vivo_1m.csv"), v1)  # velas usadas en cada decisión, para verificar
         vivo["eventos"] = ev; cambios = True
-    terminado = (ev and ev[-1]["tipo"] in FINALES) or hm >= plano
-    if terminado and hm >= plano:  # bitácora con la sesión completa
+    # bitácora con la sesión completa: cuando ya está publicada la vela de la hora de plano (o a las 16:00)
+    fin_plano = dt.datetime.strptime(f"{fecha} {plano}", "%Y-%m-%d %H:%M") + dt.timedelta(minutes=1)
+    if (ev and ev[-1]["tipo"] in FINALES and hm >= plano) or ahora_d >= fin_plano or hm >= "16:00":
         escribir(os.path.join(carpeta, "vivo_1m.csv"), v1)
         cambios |= cerrar_dia(fecha, vivo)
     vivo["fuente"] = "Yahoo Finance 1m (sesión regular), solo velas cerradas"

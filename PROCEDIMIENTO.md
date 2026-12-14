@@ -7,6 +7,7 @@ Twelve Data admite como máximo **8 consultas por minuto**. Si salta el límite,
 ## A. Señal de las 9:20 (lunes a viernes)
 
 0. **Si ya existe `data/diario/FECHA/senal.json` con `"origen": "respaldo automático..."`** (Claude llegó después de las 9:27 NY), **no se regenera la señal**: el vigilante ya la está aplicando. Solo se añade el "Contexto" (blog y noticias) a `senales/FECHA.md`. Si el triaje encuentra un Hércules en contra, se avisa por ntfy con el título "Aviso de Claude", sin cambiar el plan.
+0b. **Vigilante en marcha:** `gh run list -R joellpethers-max/oraculo-senales --workflow vivo.yml --status in_progress` y `--status queued`. Si no hay ninguno, lanzarlo con `gh workflow run vivo.yml -R joellpethers-max/oraculo-senales --ref main` (los crons de GitHub pueden no llegar; cada turno lanza el siguiente él mismo).
 1. **¿Hay mercado hoy?** Si es festivo de la NYSE, solo se hacen los pasos de Bitcoin y del blog, y se avisa de que no hay sesión.
 2. **Blog:** `python3 scripts/blog.py`, luego leer `data/blog/nuevas.md`.
    - Resumir en 3 a 6 viñetas lo que aporta cada entrada nueva: reglas, niveles, cambios en el método.

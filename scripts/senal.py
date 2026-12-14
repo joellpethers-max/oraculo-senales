@@ -48,7 +48,7 @@ def ecosistema(precio, sar_v, e20, e20_prev, e50, e200, umbral_pct):
     return "transicion", "SAR y EMA 20 no coinciden en dirección"
 
 
-def plan(direccion, puerta, d, escalera, precio_ref, cap):
+def plan(direccion, puerta, d, escalera, precio_ref, cap, plano="15:55"):
     s = 1 if direccion == "largo" else -1
     stop = puerta - s * d
     niveles = sorted([v for v in escalera.values() if v is not None and s * (v - puerta) > 0], key=lambda v: s * (v - puerta))
@@ -67,7 +67,7 @@ def plan(direccion, puerta, d, escalera, precio_ref, cap):
             "gestion": (f"Stop por CIERRE de vela de {x.get('stop_por_cierre_min', 5)} min al otro lado de {stop:.2f}. "
                         f"En Objetivo 1 cerrar la mitad y subir el stop a la entrada (break-even); el resto sale en Objetivo 2 "
                         f"o si una vela de 5 min cierra al otro lado de la EMA {x.get('trailing_ema', 9)} (trailing). "
-                        f"Acciones recalculadas en la entrada con el riesgo real (< 1 %) y como mucho {techo:,.0f} USD por disparo. Plano a las 15:55.")}
+                        f"Acciones recalculadas en la entrada con el riesgo real (< 1 %) y como mucho {techo:,.0f} USD por disparo. Plano a las {plano} NY.")}
 
 
 def nvda(fecha, carpeta):
@@ -132,8 +132,10 @@ def nvda(fecha, carpeta):
     d = max(p * c["stop_min_pct"] / 100, rango * c["stop_frac_rango"])
     cap = {"capital_usd": CFG["capital_usd"], "riesgo_por_operacion_pct": CFG["riesgo_por_operacion_pct"], "techo_capital_usd": CFG["techo_capital_usd"],
            "fraccion_por_disparo": CFG.get("fraccion_por_disparo", 1)}
-    largo = plan("largo", max(p, ant["close"]), d, escalera, p, cap)
-    corto = plan("corto", min(p, ant["close"]), d, escalera, p, cap)
+    import mercado
+    plano = mercado.horas(fecha)[1]
+    largo = plan("largo", max(p, ant["close"]), d, escalera, p, cap, plano)
+    corto = plan("corto", min(p, ant["close"]), d, escalera, p, cap, plano)
     motivo = []
     if eco == "positivo":
         decision, p1, p2 = "COMPRAR (largo)", largo, corto
@@ -217,7 +219,7 @@ def btc(fecha):
         p1 = {"direccion": direc, "gatillo": f"vela de 1H que CIERRE {'por encima' if s > 0 else 'por debajo'} de {puerta:,.0f}",
               "puerta": r2(puerta), "stop": r2(puerta - s * d), "objetivo1": r2(puerta + s * d), "objetivo2": r2(puerta + s * 2 * d),
               "trailing_callback": r2(d), "cantidad_btc": round(cant, 5), "riesgo_usd": round(cant * d, 2),
-              "gestion": "Unidad 27: en Objetivo 1 activar trailing stop con callback de 1/3 del rango de 24h. Validez 24h."}
+              "gestion": "En Objetivo 1 cerrar la mitad y subir el stop a la entrada; el resto en Objetivo 2, en el stop o al caducar (validez 24h). (El trailing de 1/3 de la Unidad 27 está pendiente de aprobación.)"}
     return {"activo": "BTC", "fecha": fecha, "decision": dec, "estructura_1h": e1, "estructura_3d": e3,
             "vela_mensual": {"apertura": r2(m["open"]), "maximo": r2(m["high"]), "minimo": r2(m["low"]), "actual": r2(m["close"]), "lectura": mensual, "retroceso": r2(retro * 100)},
             "rango_24h": {"maximo": r2(hi), "minimo": r2(lo), "tercio": r2(tercio)}, "plan1": p1}
@@ -248,12 +250,15 @@ def triangulos(fecha):
         for marco, n in (("1week", ct["semanas_ruptura"]), ("1month", ct["meses_ruptura"])):
             f = os.path.join(RAIZ, f"data/mercado/{sim}_{marco}.csv")
             fw = os.path.join(RAIZ, f"data/mercado/{sim}_1week.csv")
+            # solo periodos TERMINADOS antes de la señal (la semana o el mes en curso aún no han cerrado)
+            f_dt = dt.date.fromisoformat(fecha)
+            corte = (f_dt - dt.timedelta(days=f_dt.weekday())).isoformat() if marco == "1week" else f_dt.strftime("%Y-%m-01")
             if os.path.exists(f):
-                v = [x for x in leer(f) if x["datetime"][:10] <= fecha]
+                v = [x for x in leer(f) if x["datetime"][:10] < corte]
             elif marco == "1month" and os.path.exists(fw):  # mensual aproximado desde las semanas
-                v = agregar([x for x in leer(fw) if x["datetime"][:10] <= fecha], "1month")
+                v = [x for x in agregar([x for x in leer(fw) if x["datetime"][:10] < corte], "1month") if x["datetime"][:10] < corte]
             else:
-                v = agregar(diario, marco)
+                v = [x for x in agregar(diario, marco) if x["datetime"][:10] < corte]
             if len(v) < n + 1:
                 fila[marco] = None
                 continue
@@ -340,7 +345,8 @@ def cortafuegos(s):
         if usd <= -lim:
             s[clave]["decision"] = "NO OPERAR (cortafuegos 33% superado)"
             s[clave]["plan1"] = None
-            s[clave].setdefault("motivos", []).append(f"Cortafuegos: pérdida acumulada {usd:.2f} USD ≤ -{lim:.0f} USD (33 % del capital). Portafolio descalificado.")
+            s[clave]["motivos"] = [m for m in s[clave].get("motivos", []) if "Alerta 95%" not in m]
+            s[clave]["motivos"].append(f"Cortafuegos: pérdida acumulada {usd:.2f} USD ≤ -{lim:.0f} USD (33 % del capital). Portafolio descalificado.")
             if clave == "nvda":
                 s[clave]["plan2_contingencia"] = None
 

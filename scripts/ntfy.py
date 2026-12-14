@@ -61,7 +61,8 @@ def fmt_plan(p, activo="NVDA"):
                 f"Stop {p['stop']:,.0f} · O1 {p['objetivo1']:,.0f} · O2 {p['objetivo2']:,.0f} · {p['cantidad_btc']} BTC")
     return (f"{p['direccion'].upper()} si vela 5m cierra {'>' if p['direccion'] == 'largo' else '<'} {p['puerta']} "
             f"({hora_usuario('09:35')}–{hora_usuario('11:30')})\n"
-            f"Stop {p['stop']} (por cierre 5m) · O1 {p['objetivo1']} · O2 {p['objetivo2']} · ~{p['acciones']} acciones, se recalculan al entrar"
+            + (f"Stop {p['stop']} (por cierre 5m) · O1 {p['objetivo1']} · O2 {p['objetivo2']} · ~{p['acciones']} acciones, se recalculan al entrar"
+               if p.get('ejecucion') else f"Stop {p['stop']} · O1 {p['objetivo1']} · O2 {p['objetivo2']} · {p['acciones']} acciones (riesgo {p['riesgo_usd']} USD)")
             + (f"\nNo perseguir: no entrar si cierra más allá de {round(p['puerta'] + (1 if p['direccion'] == 'largo' else -1) * p['ejecucion']['no_perseguir_R'] * abs(p['puerta'] - p['stop']), 2)}"
                if (p.get('ejecucion') or {}).get('no_perseguir_R') else ""))
 

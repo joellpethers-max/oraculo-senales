@@ -22,7 +22,14 @@ CAMPOS = ["fecha", "activo", "plan", "decision", "direccion", "puerta", "stop", 
 
 def simular(p, velas5, velas1, plano="15:55", limite_entrada="11:30", inicio="09:35", **kw):
     """Misma regla que el vigilante en vivo (scripts/motor.py)."""
-    return resultado(p, eventos(p, velas5, velas1, None, plano, limite_entrada, inicio, **kw))
+    return resultado(p, eventos(p, velas5, velas1, None, plano, limite_entrada, inicio, **kw),
+                     velas1[-1]["close"] if velas1 else None)
+
+
+def ema_previas(carpeta):
+    """Cierres de 5 min del pre-mercado del día (siembran la EMA del trailing, igual que en vivo)."""
+    f = os.path.join(carpeta, "premercado_5m.csv")
+    return [v["close"] for v in leer(f) if v["datetime"][11:16] < "09:30"] if os.path.exists(f) else []
 
 
 def anotar(filas):
@@ -74,11 +81,16 @@ def main(fecha):
         f1 = os.path.join(carpeta, "vivo_1m.csv")  # velas de Yahoo guardadas por el vigilante
     m1 = [v for v in leer(f1) if v["datetime"][:10] == fecha and "09:30" <= v["datetime"][11:16] < "16:00"]
     m5 = [v for v in leer(os.path.join(carpeta, "nvda_5min.csv")) if v["datetime"][:10] == fecha and "09:30" <= v["datetime"][11:16] < "16:00"]
+    min1 = 1
     if m1:
         m5 = agrupar(m1, 5)
     elif m5:
-        m1 = m5  # sin velas de 1 min: se recorre en velas de 5 min (supuesto conservador: stop primero)
-    if not m1:
+        m1, min1 = m5, 5  # sin velas de 1 min: se recorre en velas de 5 min (supuesto conservador: stop primero)
+    if not n.get("plan1") and not n.get("plan2_contingencia"):  # Sidelines / cortafuegos: se anota aunque no haya velas
+        for num in ("1", "2"):
+            filas.append({"fecha": fecha, "activo": "NVDA", "plan": num, "decision": n["decision"], "disparo": "sidelines",
+                          "resultado_R": 0, "nota": "; ".join(n.get("motivos", []))})
+    elif not m1:
         print("Falta data/diario/FECHA/nvda_5min.csv (o nvda_1min.csv): NVDA no se evalúa")
     else:
         for num, clave in (("1", "plan1"), ("2", "plan2_contingencia")):
@@ -87,7 +99,7 @@ def main(fecha):
             if not p:
                 filas.append({**base, "disparo": "sidelines", "resultado_R": 0, "nota": "; ".join(n["motivos"])}); continue
             filas.append({**base, "direccion": p["direccion"], "puerta": p["puerta"], "stop": p["stop"], "objetivo1": p["objetivo1"],
-                          "objetivo2": p["objetivo2"], "cantidad": p["acciones"], **simular(p, m5, m1, plano, limite)})
+                          "objetivo2": p["objetivo2"], "cantidad": p["acciones"], **simular(p, m5, m1, plano, limite, min1=min1, ema_previas=ema_previas(carpeta))})
     b = s.get("btc", {})
     p = b.get("plan1")
     base = {"fecha": fecha, "activo": "BTC", "plan": "1", "decision": b.get("decision", "")}

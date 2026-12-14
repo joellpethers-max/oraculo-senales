@@ -10,9 +10,24 @@ NY = ZoneInfo("America/New_York")
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def run(*a):
+    """git con tiempo límite: un git colgado no debe dejar el trabajo "en curso" sin vigilar."""
+    try:
+        return subprocess.run(["git", *a], cwd=RAIZ, capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        print("git", a[0], "tardó demasiado")
+        return subprocess.CompletedProcess(a, 1, "", "timeout")
+
+
+def traer():
+    """pull sin autostash: en conflicto gana lo que ya está en GitHub y nunca queda un rebase a medias."""
+    if run("pull", "-q", "--rebase", "-X", "ours").returncode == 0:
+        return True
+    run("rebase", "--abort")
+    return False
+
+
 def git_guardar(msg):
-    def run(*a):
-        return subprocess.run(["git", *a], cwd=RAIZ, capture_output=True, text=True)
     rutas = [p for p in ("data", "senales", "BITACORA.md") if os.path.exists(os.path.join(RAIZ, p))]
     if run("add", "-A", "--", *rutas).returncode:
         print("git add falló"); return
@@ -20,10 +35,9 @@ def git_guardar(msg):
         return
     run("commit", "-q", "-m", msg)
     for _ in range(4):
-        # en conflicto gana lo que ya está en GitHub (p. ej. la señal de Claude); nunca queda un rebase a medias
-        if run("pull", "-q", "--rebase", "--autostash", "-X", "ours").returncode == 0 and run("push", "-q").returncode == 0:
+        # en conflicto gana lo que ya está en GitHub (p. ej. la señal de Claude)
+        if traer() and run("push", "-q").returncode == 0:
             return
-        run("rebase", "--abort")
         time.sleep(5)
     print("No se pudo subir a git:", msg)
 
@@ -34,8 +48,9 @@ def main(fin="16:05"):
         t = time.time()
         hora = dt.datetime.now(NY).strftime("%Y-%m-%d %H:%M")
         try:
-            if subprocess.run(["git", "pull", "-q", "--rebase", "--autostash", "-X", "ours"], cwd=RAIZ, capture_output=True).returncode:
-                subprocess.run(["git", "rebase", "--abort"], cwd=RAIZ, capture_output=True)
+            if run("status", "--porcelain").stdout.strip():  # cambios sin subir de una pasada anterior: se guardan primero
+                git_guardar(f"Vigilante {hora} NY (pendiente)")
+            traer()
             c = vigilante.main()
             if time.time() - ultimo_btc >= 60:
                 c = btc_vigilante.main() or c

@@ -10,7 +10,7 @@ from ntfy import enviar, CFG, REPO
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UTC = dt.timezone.utc
-TEXTO = {"entrada": "🔔 BTC ENTRADA", "objetivo1": "🎯 BTC OBJETIVO 1: mitad y trailing stop", "objetivo2": "🏁 BTC OBJETIVO 2",
+TEXTO = {"entrada": "🔔 BTC ENTRADA", "objetivo1": "🎯 BTC OBJETIVO 1: cierra la mitad y stop a la entrada", "objetivo2": "🏁 BTC OBJETIVO 2",
          "stop": "🛑 BTC STOP", "breakeven": "⚖️ BTC STOP EN LA ENTRADA", "plano": "⏰ BTC plan caducado (24 h): cierra lo que quede",
          "sin_gatillo": "⏸️ BTC sin gatillo en 24 h"}
 
