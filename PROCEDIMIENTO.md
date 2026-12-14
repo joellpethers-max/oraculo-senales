@@ -6,6 +6,7 @@ Twelve Data admite como máximo **8 consultas por minuto**. Si salta el límite,
 
 ## A. Señal de las 9:20 (lunes a viernes)
 
+0. **Si ya existe `data/diario/FECHA/senal.json` con `"origen": "respaldo automático..."`** (Claude llegó después de las 9:27 NY), **no se regenera la señal**: el vigilante ya la está aplicando. Solo se añade el "Contexto" (blog y noticias) a `senales/FECHA.md`. Si el triaje encuentra un Hércules en contra, se avisa por ntfy con el título "Aviso de Claude", sin cambiar el plan.
 1. **¿Hay mercado hoy?** Si es festivo de la NYSE, solo se hacen los pasos de Bitcoin y del blog, y se avisa de que no hay sesión.
 2. **Blog:** `python3 scripts/blog.py`, luego leer `data/blog/nuevas.md`.
    - Resumir en 3 a 6 viñetas lo que aporta cada entrada nueva: reglas, niveles, cambios en el método.
@@ -41,14 +42,24 @@ Twelve Data admite como máximo **8 consultas por minuto**. Si salta el límite,
    - qué decía el Plan #1 del blog;
    - qué pasó en el mercado.
 5. Triángulos: Twelve Data 1week con outputsize 1 para AMD, AVGO, MU, TSM, AAPL, MSFT y TSLA (7 consultas; esperar 1 minuto si hace falta). Guardar cada uno en `data/mercado/<SIM>_1week.csv`.
-6. `git add -A && git commit -m "Evaluación FECHA" && git push`, y luego `python3 scripts/ntfy.py resumen FECHA`.
+6. `git add -A && git commit -m "Evaluación FECHA" && git push`. Si `vivo.json` ya contiene `"bitacora"`, el vigilante ya anotó el día y envió el resumen: **no se reenvía**. En ese caso solo se añade la comparación con el blog. Si no lo contiene, `python3 scripts/ntfy.py resumen FECHA`.
 7. **Responder al usuario** con:
    - el resultado del día en R y en USD;
    - el acumulado de `BITACORA.md`: acierto frente al 65 % exigido y R total;
    - el aviso: con menos de 30 operaciones, la muestra no demuestra nada.
 
 ## C. En vivo (GitHub Actions, sin Claude)
-`.github/workflows/vigilante.yml` ejecuta `scripts/vigilante.py` cada 5 minutos de 9:35 a 11:30 NY y cada 10 minutos hasta las 15:55. Notifica por ntfy: entrada, objetivo 1, stop o break-even, objetivo 2, plano y "sin gatillo". También avisa cuando el blog publica su Oráculo. Usa `scripts/motor.py`, el mismo motor que la bitácora.
+| Flujo | Cuándo | Qué hace |
+|---|---|---|
+| `vivo.yml` → `scripts/bucle.py` | Dos turnos: 8:40–12:35 y 12:30–16:05 NY | Revisa cada **20 s** NVDA (Yahoo, 1 min, solo velas cerradas) y BTC (Binance, cada 60 s). Notifica cada evento al instante y guarda en git las velas usadas en cada decisión. |
+| `vigilante.yml` | Cada 5–10 min en horario de mercado | **Respaldo**: solo actúa si el continuo no está corriendo. |
+| `btc.yml` | Cada 15 min, 24/7 | Plan de BTC fuera del horario del continuo. |
+
+Automatismos sin Claude:
+- **Festivos y cierres anticipados** de la NYSE (`config.json` → `mercado`): no se opera; si la sesión cierra a las 13:00, se queda plano a las 12:55.
+- **Señal de respaldo**: si a las **9:27 NY** no hay señal, el vigilante la genera con la misma regla (Hércules = NO) y la notifica con el prefijo "[Respaldo automático]".
+- **Bitácora y resumen automáticos** al final de la sesión (`evaluar.py` + `ntfy.py resumen`), incluido el BTC del día anterior.
+- **Oráculo del blog**: aviso en cuanto se publica.
 
 ## Reglas permanentes
 - **Nunca** enviar órdenes ni conectar un bróker. Solo señal y bitácora.

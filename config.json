@@ -34,5 +34,35 @@
   "ntfy_servidor": "https://ntfy.sh",
   "zona_usuario": "Etc/GMT+3",
   "ntfy_nota": "El tema de ntfy NO está aquí: se lee del secreto NTFY_TEMA (GitHub Actions) o de config_privado.json (local, ignorado por git).",
-  "archivo_blog": "../oraculo-blog/data/blog/posts.jsonl.gz"
+  "archivo_blog": "../oraculo-blog/data/blog/posts.jsonl.gz",
+  "mercado": {
+    "festivos_nyse": [
+      "2026-01-01",
+      "2026-01-19",
+      "2026-02-16",
+      "2026-04-03",
+      "2026-05-25",
+      "2026-06-19",
+      "2026-07-03",
+      "2026-09-07",
+      "2026-11-26",
+      "2026-12-25",
+      "2027-01-01",
+      "2027-01-18",
+      "2027-02-15",
+      "2027-03-26",
+      "2027-05-31",
+      "2027-06-18",
+      "2027-07-05",
+      "2027-09-06",
+      "2027-11-25",
+      "2027-12-24"
+    ],
+    "cierre_anticipado_13h": [
+      "2026-11-27",
+      "2026-12-24",
+      "2027-11-26"
+    ],
+    "nota": "Calendario oficial de la NYSE. Revisar cada diciembre para el año siguiente."
+  }
 }

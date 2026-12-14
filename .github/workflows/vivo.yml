@@ -1,0 +1,30 @@
+name: Vigilante continuo (cada 20 s)
+
+# Dos turnos por día (límite de 6 h por trabajo): 8:40-12:35 y 12:30-16:05 NY.
+# Cada turno tiene dos horarios UTC (invierno y verano); el que sobra se pone en cola y sale enseguida.
+on:
+  schedule:
+    - cron: "50 12,13 * * 1-5"
+    - cron: "25 16,17 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vivo
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - name: Vigilar NVDA y BTC en continuo
+        env:
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+        run: |
+          git config user.name "vigilante-bot"
+          git config user.email "vigilante-bot@users.noreply.github.com"
+          python3 scripts/bucle.py

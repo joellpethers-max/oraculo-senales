@@ -297,11 +297,12 @@ def a_markdown(s):
                   f"- Tamaño: {p['acciones']} acciones (riesgo {p['riesgo_usd']} USD, capital {p['capital_usd']} USD)", f"- {p['gestion']}"]
     L += ["", "<details><summary>Escalera de niveles</summary>", "", "| Nivel | Precio |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in n["escalera"].items()]
-    L += ["", "</details>", "", "## Bitcoin — Call de Bitcoin", "", f"### ➡️ {b['decision']}", "",
-          f"- Estructura 1H: {b['estructura_1h']['estado']} (precio {b['estructura_1h']['precio']}, EMA50 {b['estructura_1h']['ema50']}, EMA200 {b['estructura_1h']['ema200']}, SAR {b['estructura_1h']['sar']})",
-          f"- Estructura 3D: {b['estructura_3d']['estado']} (EMA50 {b['estructura_3d']['ema50']}, EMA200 {b['estructura_3d']['ema200']}, SAR {b['estructura_3d']['sar']})",
-          f"- Vela mensual: {b['vela_mensual']['lectura']} (retroceso {b['vela_mensual']['retroceso']}%; máx {b['vela_mensual']['maximo']}, mín {b['vela_mensual']['minimo']})",
-          f"- Rango 24h: {b['rango_24h']['minimo']} – {b['rango_24h']['maximo']} · tercio {b['rango_24h']['tercio']}"]
+    L += ["", "</details>", "", "## Bitcoin — Call de Bitcoin", "", f"### ➡️ {b['decision']}", ""]
+    if b.get("estructura_1h"):
+        L += [f"- Estructura 1H: {b['estructura_1h']['estado']} (precio {b['estructura_1h']['precio']}, EMA50 {b['estructura_1h']['ema50']}, EMA200 {b['estructura_1h']['ema200']}, SAR {b['estructura_1h']['sar']})",
+              f"- Estructura 3D: {b['estructura_3d']['estado']} (EMA50 {b['estructura_3d']['ema50']}, EMA200 {b['estructura_3d']['ema200']}, SAR {b['estructura_3d']['sar']})",
+              f"- Vela mensual: {b['vela_mensual']['lectura']} (retroceso {b['vela_mensual']['retroceso']}%; máx {b['vela_mensual']['maximo']}, mín {b['vela_mensual']['minimo']})",
+              f"- Rango 24h: {b['rango_24h']['minimo']} – {b['rango_24h']['maximo']} · tercio {b['rango_24h']['tercio']}"]
     if b["plan1"]:
         p = b["plan1"]
         L += [f"- Plan: {p['direccion'].upper()} · {p['gatillo']} · Stop {p['stop']} · O1 {p['objetivo1']} · O2 {p['objetivo2']} · {p['cantidad_btc']} BTC (riesgo {p['riesgo_usd']} USD)", f"- {p['gestion']}"]
@@ -314,11 +315,11 @@ def a_markdown(s):
     return "\n".join(L) + "\n"
 
 
-if __name__ == "__main__":
-    fecha = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().isoformat()
+def generar(fecha, respaldo=False):
     carpeta = os.path.join(RAIZ, "data/diario", fecha)
     os.makedirs(carpeta, exist_ok=True)
-    s = {"fecha": fecha, "nvda": nvda(fecha, carpeta)}
+    s = {"fecha": fecha, "origen": "respaldo automático (GitHub Actions, sin triaje de noticias)" if respaldo else "Claude 9:20 NY",
+         "generada_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "nvda": nvda(fecha, carpeta)}
     try:
         s["btc"] = btc(fecha)
     except Exception as e:
@@ -327,5 +328,12 @@ if __name__ == "__main__":
     json.dump(s, open(os.path.join(carpeta, "senal.json"), "w"), ensure_ascii=False, indent=1)
     os.makedirs(os.path.join(RAIZ, "senales"), exist_ok=True)
     md = a_markdown(s)
+    if respaldo:
+        md = md.replace("\n", "\n> ⚠️ **Señal de respaldo automática**: Claude no publicó la señal a tiempo. Hércules = NO por defecto (sin triaje de noticias).\n", 1)
     open(os.path.join(RAIZ, "senales", f"{fecha}.md"), "w").write(md)
-    print(md)
+    return s, md
+
+
+if __name__ == "__main__":
+    fecha = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().isoformat()
+    print(generar(fecha)[1])

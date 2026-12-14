@@ -60,7 +60,7 @@ def fmt_plan(p, activo="NVDA"):
             f"Stop {p['stop']} · O1 {p['objetivo1']} · O2 {p['objetivo2']} · {p['acciones']} acciones (riesgo {p['riesgo_usd']} USD)")
 
 
-def senal(fecha):
+def senal(fecha, prefijo=""):
     s = json.load(open(os.path.join(RAIZ, "data/diario", fecha, "senal.json")))
     n, b = s["nvda"], s["btc"]
     L = [f"NVDA: {n['decision']}"]
@@ -75,7 +75,7 @@ def senal(fecha):
         L += ["", "Triángulos semanales: " + ", ".join(tri)]
     L += ["", f"Plano {hora_usuario('15:55')}. Solo estudio, no asesoramiento."]
     tag = "chart_with_downwards_trend" if "CORTO" in n["decision"] else "chart_with_upwards_trend" if "COMPRAR" in n["decision"] else "pause_button"
-    return enviar(f"Señal {fecha}: NVDA {n['decision']}", "\n".join(L), [tag], 4, f"{REPO}/senales/{fecha}.md")
+    return enviar(f"{prefijo}Señal {fecha}: NVDA {n['decision']}", "\n".join(L), [tag], 4, f"{REPO}/senales/{fecha}.md")
 
 
 def resumen(fecha):

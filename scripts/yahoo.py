@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 NY = ZoneInfo("America/New_York")
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(__file__))
-from datos import escribir
+from datos import escribir, leer
 
 
 def velas(simbolo, intervalo="5m", rango="1d", prepost=True, ahora=None):
@@ -31,6 +31,29 @@ def velas(simbolo, intervalo="5m", rango="1d", prepost=True, ahora=None):
         out.append({"datetime": t.strftime("%Y-%m-%d %H:%M:%S"), "open": q["open"][i], "high": q["high"][i],
                     "low": q["low"][i], "close": q["close"][i], "volume": float(q["volume"][i] or 0)})
     return out
+
+
+def diario(simbolo="NVDA", hasta=None):
+    """Añade a data/mercado/<SIM>_1day.csv los días que falten (sesión regular), sin tocar los existentes.
+    hasta: solo días anteriores a esta fecha (la vela de hoy aún no está cerrada)."""
+    ruta = os.path.join(RAIZ, f"data/mercado/{simbolo}_1day.csv")
+    previas = leer(ruta)
+    tengo = {x["datetime"][:10] for x in previas}
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{simbolo}?interval=1d&range=1mo"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        d = json.load(r)["chart"]["result"][0]
+    q = d["indicators"]["quote"][0]
+    nuevas = []
+    for i, ts in enumerate(d.get("timestamp") or []):
+        f = dt.datetime.fromtimestamp(ts, NY).strftime("%Y-%m-%d")
+        if f in tengo or (hasta and f >= hasta) or None in (q["open"][i], q["close"][i]):
+            continue
+        nuevas.append({"datetime": f, "open": round(q["open"][i], 4), "high": round(q["high"][i], 4), "low": round(q["low"][i], 4),
+                       "close": round(q["close"][i], 4), "volume": float(q["volume"][i] or 0)})
+    if nuevas:
+        escribir(ruta, previas + nuevas)
+    return [x["datetime"] for x in nuevas]
 
 
 def premercado(fecha, simbolo="NVDA"):
