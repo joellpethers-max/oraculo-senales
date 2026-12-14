@@ -13,9 +13,11 @@ from motor import eventos, resultado
 import mercado
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_CFG = json.load(open(os.path.join(RAIZ, "config.json")))
+CAP = {"NVDA": _CFG["capital_usd"], "BTC": _CFG["btc"]["capital_usd"]}
 BIT = os.path.join(RAIZ, "data/bitacora.csv")
 CAMPOS = ["fecha", "activo", "plan", "decision", "direccion", "puerta", "stop", "objetivo1", "objetivo2", "cantidad",
-          "disparo", "hora_entrada", "precio_entrada", "salida", "resultado_R", "resultado_usd", "nota"]
+          "disparo", "hora_entrada", "precio_entrada", "acciones_reales", "salida", "resultado_R", "resultado_usd", "nota"]
 
 
 def simular(p, velas5, velas1, plano="15:55", limite_entrada="11:30", inicio="09:35", **kw):
@@ -47,7 +49,14 @@ def resumen(todo):
         L += [f"## {activo}", "", f"- Días con señal evaluada: {len(dias)} · operaciones disparadas: {len(ops)}",
               f"- Acierto: {len(gan)}/{len(ops)} ({(len(gan)/len(ops)*100 if ops else 0):.1f}%) — el reglamento exige ≥ 65%",
               f"- Resultado total: {sum(R):.2f} R · media por operación: {(sum(R)/len(R) if R else 0):.2f} R · peor racha acumulada: {dd:.2f} R",
-              f"- Resultado en USD (tamaño del plan): {sum(float(f['resultado_usd'] or 0) for f in ops):.2f}", ""]
+              f"- Resultado en USD (tamaño real): {sum(float(f['resultado_usd'] or 0) for f in ops):.2f} · cortafuegos: −{CAP[activo] * _CFG.get('cortafuegos_pct', 33) / 100:.0f} USD", ""]
+        meses = {}
+        for f in ops:
+            meses[f["fecha"][:7]] = meses.get(f["fecha"][:7], 0) + float(f["resultado_usd"] or 0)
+        if meses:
+            L += ["| Mes | USD | % del capital | Eficiencia mínima +1 % |", "|---|---|---|---|"]
+            L += [f"| {m} | {u:.2f} | {u / CAP[activo] * 100:.2f}% | {'✅' if u / CAP[activo] >= 0.01 else '❌'} |" for m, u in sorted(meses.items())]
+            L.append("")
     L += ["## Últimas 20 filas", "", "| Fecha | Activo | Plan | Decisión | Disparo | Entrada | Salida | R |", "|---|---|---|---|---|---|---|---|"]
     for f in todo[-20:]:
         L.append(f"| {f['fecha']} | {f['activo']} | {f['plan']} | {f['decision']} | {f['disparo']} | {f['precio_entrada']} | {f['salida']} | {f['resultado_R']} |")

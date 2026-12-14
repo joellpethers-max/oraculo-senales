@@ -25,8 +25,10 @@ HORA_RESPALDO = "09:27"
 
 TEXTO = {"entrada": ("🔔 ENTRADA", 5), "objetivo1": ("🎯 OBJETIVO 1: cierra la mitad y stop a la entrada", 4),
          "objetivo2": ("🏁 OBJETIVO 2: cierra el resto", 4), "stop": ("🛑 STOP", 5), "breakeven": ("⚖️ STOP EN LA ENTRADA (break-even)", 4),
-         "plano": ("⏰ PLANO: cierra lo que quede", 4), "sin_gatillo": ("⏸️ Sin gatillo hoy: no se opera", 2)}
-FINALES = {"objetivo2", "stop", "breakeven", "plano", "sin_gatillo"}
+         "plano": ("⏰ PLANO: cierra lo que quede", 4), "sin_gatillo": ("⏸️ Sin gatillo hoy: no se opera", 2),
+         "no_persigue": ("✋ Gatillo demasiado lejos: NO entrar, se espera retroceso", 4),
+         "trailing": ("📉 TRAILING: cierra el resto (vela 5 min cruzó la EMA 9)", 4)}
+FINALES = {"objetivo2", "stop", "breakeven", "plano", "sin_gatillo", "trailing"}
 
 
 def revisar_blog():
@@ -138,9 +140,13 @@ def main(ahora=None):
         titulo, prio = TEXTO[e["tipo"]]
         if e["tipo"] == "entrada":
             cuerpo = (f"NVDA {p['direccion'].upper()} a {e['precio']} (vela cerrada a las {hora_usuario(e['hora'])})\n"
-                      f"Stop {p['stop']} · O1 {p['objetivo1']} · O2 {p['objetivo2']} · {p['acciones']} acciones")
+                      f"Stop {p['stop']}{' (por cierre 5m)' if (p.get('ejecucion') or {}).get('stop_por_cierre_min') else ''} · O1 {p['objetivo1']} · O2 {p['objetivo2']} · "
+                      f"{e.get('acciones', p['acciones'])} acciones" + (f" (riesgo real {e['riesgo_usd']} USD)" if 'riesgo_usd' in e else ""))
         elif e["tipo"] == "sin_gatillo":
-            cuerpo = f"Ninguna vela de 5 min cerró más allá de {p['puerta']} antes de las {hora_usuario(limite)}."
+            cuerpo = f"Ninguna vela de 5 min cerró más allá de {p['puerta']} (dentro de 1R) antes de las {hora_usuario(limite)}."
+        elif e["tipo"] == "no_persigue":
+            cuerpo = (f"La vela cerró a {e['precio']} ({hora_usuario(e['hora'])}), demasiado lejos de la puerta {p['puerta']}. "
+                      f"Solo se entra si una vela posterior cierra entre la puerta y 1R antes de las {hora_usuario(limite)}.")
         else:
             cuerpo = f"NVDA {e['precio']} a las {hora_usuario(e['hora'])}"
         enviar(titulo, cuerpo, ["rotating_light"] if prio == 5 else None, prio, f"{REPO}/data/diario/{fecha}/vivo.json")

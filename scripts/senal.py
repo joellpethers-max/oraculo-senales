@@ -27,8 +27,11 @@ def cargar_json(p, defecto=None):
 
 
 def tamano(capital, riesgo_pct, techo, precio, d):
+    """Tamaño orientativo con la distancia puerta-stop; el definitivo se recalcula en la entrada (motor.tamano_real)."""
     riesgo = capital * riesgo_pct / 100
     n = math.floor(riesgo / d) if d > 0 else 0
+    if n and n * d >= riesgo:  # pérdida estrictamente por debajo del 1 %
+        n -= 1
     n = min(n, math.floor(techo / precio))
     return {"acciones": n, "riesgo_usd": round(n * d, 2), "capital_usd": round(n * precio, 2)}
 
@@ -51,11 +54,20 @@ def plan(direccion, puerta, d, escalera, precio_ref, cap):
     niveles = sorted([v for v in escalera.values() if v is not None and s * (v - puerta) > 0], key=lambda v: s * (v - puerta))
     o1 = next((v for v in niveles if s * (v - puerta) >= d), puerta + s * 1.5 * d)
     o2 = next((v for v in niveles if s * (v - puerta) >= 2 * d and s * (v - o1) >= 0.5 * d), max(puerta + s * 3 * d, o1 + s * d, key=lambda x: s * x))
-    t = tamano(cap["capital_usd"], cap["riesgo_por_operacion_pct"], cap["techo_capital_usd"], precio_ref, d)
-    return {"direccion": direccion, "gatillo": f"vela de 5 min que CIERRE {'por encima' if s > 0 else 'por debajo'} de {puerta:.2f} entre 9:35 y 11:30",
+    techo = cap["techo_capital_usd"] * cap.get("fraccion_por_disparo", 1)
+    t = tamano(cap["capital_usd"], cap["riesgo_por_operacion_pct"], techo, precio_ref, d)
+    x = dict(CFG["nvda"].get("ejecucion", {}))
+    x.update(riesgo_max_usd=cap["capital_usd"] * cap["riesgo_por_operacion_pct"] / 100, techo_disparo_usd=techo)
+    lim = x.get("no_perseguir_R")
+    return {"direccion": direccion,
+            "gatillo": f"vela de 5 min que CIERRE {'por encima' if s > 0 else 'por debajo'} de {puerta:.2f} entre 9:35 y 11:30"
+                       + (f", sin pasar de {puerta + s * lim * d:.2f} (no se persigue: si cierra más lejos o más allá del O1, se espera retroceso)" if lim else ""),
             "puerta": r2(puerta), "stop": r2(stop), "objetivo1": r2(o1), "objetivo2": r2(o2),
-            "riesgo_por_accion": r2(d), **t,
-            "gestion": "En Objetivo 1 cerrar la mitad y subir el stop a la entrada (break-even). El resto se sigue con el stop detrás de la EMA 9 de 5 min o se cierra en Objetivo 2. Plano a las 15:55."}
+            "riesgo_por_accion": r2(d), **t, "ejecucion": x,
+            "gestion": (f"Stop por CIERRE de vela de {x.get('stop_por_cierre_min', 5)} min al otro lado de {stop:.2f}. "
+                        f"En Objetivo 1 cerrar la mitad y subir el stop a la entrada (break-even); el resto sale en Objetivo 2 "
+                        f"o si una vela de 5 min cierra al otro lado de la EMA {x.get('trailing_ema', 9)} (trailing). "
+                        f"Acciones recalculadas en la entrada con el riesgo real (< 1 %) y como mucho {techo:,.0f} USD por disparo. Plano a las 15:55.")}
 
 
 def nvda(fecha, carpeta):
@@ -118,7 +130,8 @@ def nvda(fecha, carpeta):
     hercules = noticias.get("hercules", "NO")
     herc_dir = noticias.get("direccion")
     d = max(p * c["stop_min_pct"] / 100, rango * c["stop_frac_rango"])
-    cap = {"capital_usd": CFG["capital_usd"], "riesgo_por_operacion_pct": CFG["riesgo_por_operacion_pct"], "techo_capital_usd": CFG["techo_capital_usd"]}
+    cap = {"capital_usd": CFG["capital_usd"], "riesgo_por_operacion_pct": CFG["riesgo_por_operacion_pct"], "techo_capital_usd": CFG["techo_capital_usd"],
+           "fraccion_por_disparo": CFG.get("fraccion_por_disparo", 1)}
     largo = plan("largo", max(p, ant["close"]), d, escalera, p, cap)
     corto = plan("corto", min(p, ant["close"]), d, escalera, p, cap)
     motivo = []
@@ -294,7 +307,7 @@ def a_markdown(s):
     for titulo, p in (("Plan #1", n["plan1"]), ("Plan #2 (contingencia)", n["plan2_contingencia"])):
         if p:
             L += ["", f"### {titulo}: {p['direccion'].upper()}", f"- Gatillo: {p['gatillo']}", f"- Stop: **{p['stop']}** · Objetivo 1: **{p['objetivo1']}** · Objetivo 2: **{p['objetivo2']}**",
-                  f"- Tamaño: {p['acciones']} acciones (riesgo {p['riesgo_usd']} USD, capital {p['capital_usd']} USD)", f"- {p['gestion']}"]
+                  f"- Tamaño orientativo: {p['acciones']} acciones (riesgo {p['riesgo_usd']} USD, capital {p['capital_usd']} USD); se recalcula en la entrada", f"- {p['gestion']}"]
     L += ["", "<details><summary>Escalera de niveles</summary>", "", "| Nivel | Precio |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in n["escalera"].items()]
     L += ["", "</details>", "", "## Bitcoin — Call de Bitcoin", "", f"### ➡️ {b['decision']}", ""]
@@ -315,6 +328,23 @@ def a_markdown(s):
     return "\n".join(L) + "\n"
 
 
+def cortafuegos(s):
+    """Reglamento: pérdida acumulada > 33 % del capital descalifica el portafolio -> no se opera más ese activo."""
+    import csv
+    ruta = os.path.join(RAIZ, "data/bitacora.csv")
+    filas = list(csv.DictReader(open(ruta))) if os.path.exists(ruta) else []
+    for clave, activo, capital in (("nvda", "NVDA", CFG["capital_usd"]), ("btc", "BTC", CFG["btc"]["capital_usd"])):
+        usd = sum(float(f["resultado_usd"] or 0) for f in filas if f["activo"] == activo and f["plan"] == "1" and f["disparo"] == "si")
+        lim = capital * CFG.get("cortafuegos_pct", 33) / 100
+        s[clave]["cuenta"] = {"resultado_acumulado_usd": round(usd, 2), "cortafuegos_usd": -lim}
+        if usd <= -lim:
+            s[clave]["decision"] = "NO OPERAR (cortafuegos 33% superado)"
+            s[clave]["plan1"] = None
+            s[clave].setdefault("motivos", []).append(f"Cortafuegos: pérdida acumulada {usd:.2f} USD ≤ -{lim:.0f} USD (33 % del capital). Portafolio descalificado.")
+            if clave == "nvda":
+                s[clave]["plan2_contingencia"] = None
+
+
 def generar(fecha, respaldo=False):
     carpeta = os.path.join(RAIZ, "data/diario", fecha)
     os.makedirs(carpeta, exist_ok=True)
@@ -325,6 +355,7 @@ def generar(fecha, respaldo=False):
     except Exception as e:
         s["btc"] = {"activo": "BTC", "decision": f"sin datos ({e})", "estructura_1h": {}, "estructura_3d": {}, "vela_mensual": {}, "rango_24h": {}, "plan1": None}
     s["triangulos"] = triangulos(fecha)
+    cortafuegos(s)
     json.dump(s, open(os.path.join(carpeta, "senal.json"), "w"), ensure_ascii=False, indent=1)
     os.makedirs(os.path.join(RAIZ, "senales"), exist_ok=True)
     md = a_markdown(s)

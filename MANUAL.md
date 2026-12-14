@@ -70,3 +70,17 @@ Cómo lo aplica el código:
 ## E. Lo que no se ha codificado
 - La "Ley Quero" (proyección entre medias 10→20→30), las notas de "Milton" y las lecturas fractales de cada clase cambian de una sesión a otra.
 - Claude las lee en `data/blog/nuevas.md` y las comenta en la señal, pero **no cambian los números** sin una revisión explícita del manual. Así la bitácora mide siempre la misma regla.
+
+## Reglas de ejecución y de capital aprobadas por el usuario (14-dic-2026)
+
+Tras la auditoría (backtest de 59 días y comparación con el blog), el usuario aprobó acercar la ejecución al manual. Se aplican a todas las señales de NVDA desde el 15-dic-2026 (`config.json` → `nvda.ejecucion`, `fraccion_por_disparo`, `cortafuegos_pct`):
+
+1. **No perseguir el precio.** Si la vela de 5 min del gatillo cierra más allá del Objetivo 1, o a más de 1R de la puerta, no se entra. Se espera a que una vela posterior cierre entre la puerta y 1R antes de las 11:30 NY.
+2. **Tamaño con el riesgo real.** Las acciones se recalculan en la entrada con la distancia real entre la entrada y el stop, para que la pérdida al stop quede estrictamente por debajo del 1 % del capital (Ley del 1 %, Postales).
+3. **Fraccionar.** Cada disparo usa como mucho el 50 % del techo (2.500 USD): "prohibido agotar el poder de compra en un solo disparo".
+4. **Stop por cierre de vela de 5 min.** El stop salta cuando una vela de 5 min cierra al otro lado, no con una mecha, como en el "Límite de Protección" del blog. La salida es al cierre de esa vela, así que la pérdida puede superar 1R.
+5. **Trailing tras el Objetivo 1 (U4.4).** Se cobra la mitad en O1 y el stop pasa a la entrada. El resto sale en O2 o cuando una vela de 5 min cierra al otro lado de la EMA 9 de 5 min.
+6. **Cortafuegos del 33 %.** Si la pérdida acumulada de un activo en la bitácora llega a −33 % de su capital, la señal pasa a NO OPERAR (portafolio descalificado).
+7. **Eficiencia mínima +1 % mensual.** `BITACORA.md` muestra cada mes el resultado en USD y en % del capital, y si llega al +1 %.
+
+Las señales anteriores (sin el campo `ejecucion`) se siguen evaluando con la regla antigua: toque del stop, break-even y O2.

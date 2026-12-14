@@ -9,7 +9,12 @@
     "umbral_alerta95_pct": 0.15,
     "umbral_entrelazado_pct": 2.0,
     "stop_min_pct": 0.3,
-    "stop_frac_rango": 0.1
+    "stop_frac_rango": 0.1,
+    "ejecucion": {
+      "no_perseguir_R": 1.0,
+      "stop_por_cierre_min": 5,
+      "trailing_ema": 9
+    }
   },
   "btc": {
     "simbolo": "BTCUSDT",
@@ -64,5 +69,7 @@
       "2027-11-26"
     ],
     "nota": "Calendario oficial de la NYSE. Revisar cada diciembre para el año siguiente."
-  }
+  },
+  "fraccion_por_disparo": 0.5,
+  "nota_reglas": "Ejecución de NVDA (no perseguir, stop por cierre de 5 min, trailing EMA 9, tamaño con riesgo real), fraccionar (50% del techo por disparo), cortafuegos 33% y +1% mensual: aprobados por el usuario el 2026-12-14."
 }
