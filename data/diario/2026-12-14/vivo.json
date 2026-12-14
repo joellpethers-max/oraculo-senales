@@ -1,0 +1,12 @@
+{
+ "notificados": [
+  "sin_gatillo@11:30"
+ ],
+ "eventos": [
+  {
+   "tipo": "sin_gatillo",
+   "hora": "11:30"
+  }
+ ],
+ "fuente": "Yahoo Finance 1m (sesión regular), solo velas cerradas"
+}
