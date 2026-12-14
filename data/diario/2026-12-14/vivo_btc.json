@@ -1,4 +1,12 @@
 {
- "notificados": [],
- "eventos": []
+ "notificados": [
+  "entrada@17:00"
+ ],
+ "eventos": [
+  {
+   "tipo": "entrada",
+   "hora": "17:00",
+   "precio": 46849.0
+  }
+ ]
 }
