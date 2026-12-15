@@ -1,0 +1,9 @@
+{
+ "hercules": "NO",
+ "direccion": null,
+ "propio": [],
+ "comun": [],
+ "ruido": [
+  "Respaldo automático: sin triaje de noticias (Hércules = NO por defecto)"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "notificados": [
+  "respaldo"
+ ],
+ "plan": {
+  "direccion": "corto",
+  "gatillo": "vela de 5 min que CIERRE por debajo de 123.55 entre 9:35 y 11:30, sin pasar de 122.94 (no se persigue: si cierra más lejos o más allá del O1, se espera retroceso)",
+  "puerta": 123.55,
+  "stop": 124.16,
+  "objetivo1": 122.69,
+  "objetivo2": 122.11,
+  "riesgo_por_accion": 0.61,
+  "acciones": 20,
+  "riesgo_usd": 12.25,
+  "capital_usd": 2483.0,
+  "ejecucion": {
+   "no_perseguir_R": 1.0,
+   "stop_por_cierre_min": 5,
+   "trailing_ema": 9,
+   "riesgo_max_usd": 50.0,
+   "techo_disparo_usd": 2500.0
+  },
+  "gestion": "Stop por CIERRE de vela de 5 min al otro lado de 124.16. En Objetivo 1 cerrar la mitad y subir el stop a la entrada (break-even); el resto sale en Objetivo 2 o si una vela de 5 min cierra al otro lado de la EMA 9 (trailing). Acciones recalculadas en la entrada con el riesgo real (< 1 %) y como mucho 2,500 USD por disparo. Plano a las 15:55 NY."
+ }
+}
