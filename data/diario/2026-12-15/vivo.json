@@ -3,7 +3,8 @@
   "respaldo",
   "no_persigue@09:35",
   "entrada@09:45",
-  "objetivo1@09:48"
+  "objetivo1@09:48",
+  "objetivo2@09:57"
  ],
  "plan": {
   "direccion": "corto",
@@ -45,6 +46,12 @@
    "hora": "09:48",
    "ts": "2026-12-15 09:48",
    "precio": 122.69
+  },
+  {
+   "tipo": "objetivo2",
+   "hora": "09:57",
+   "ts": "2026-12-15 09:57",
+   "precio": 122.11
   }
  ],
  "fuente": "Yahoo Finance 1m (sesión regular), solo velas cerradas"
