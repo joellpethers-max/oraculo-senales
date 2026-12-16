@@ -1,0 +1,28 @@
+{
+ "notificados": [
+  "entrada@2026-12-16 16:00",
+  "objetivo1@2026-12-16 16:00",
+  "breakeven@2026-12-16 16:01",
+  "cerrado"
+ ],
+ "eventos": [
+  {
+   "tipo": "entrada",
+   "hora": "16:00",
+   "ts": "2026-12-16 16:00",
+   "precio": 42846.71
+  },
+  {
+   "tipo": "objetivo1",
+   "hora": "16:00",
+   "ts": "2026-12-16 16:00",
+   "precio": 42980.68
+  },
+  {
+   "tipo": "breakeven",
+   "hora": "16:01",
+   "ts": "2026-12-16 16:01",
+   "precio": 42846.71
+  }
+ ]
+}
