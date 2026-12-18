@@ -1,0 +1,51 @@
+{
+ "notificados": [
+  "respaldo",
+  "no_persigue@09:35",
+  "entrada@11:10",
+  "stop@12:05"
+ ],
+ "plan": {
+  "direccion": "corto",
+  "gatillo": "vela de 5 min que CIERRE por debajo de 137.76 entre 9:35 y 11:30, sin pasar de 136.95 (no se persigue: si cierra más lejos o más allá del O1, se espera retroceso)",
+  "puerta": 137.76,
+  "stop": 138.57,
+  "objetivo1": 136.6,
+  "objetivo2": 135.76,
+  "riesgo_por_accion": 0.81,
+  "acciones": 18,
+  "riesgo_usd": 14.6,
+  "capital_usd": 2479.68,
+  "ejecucion": {
+   "no_perseguir_R": 1.0,
+   "stop_por_cierre_min": 5,
+   "trailing_ema": 9,
+   "riesgo_max_usd": 50.0,
+   "techo_disparo_usd": 2500.0
+  },
+  "gestion": "Stop por CIERRE de vela de 5 min al otro lado de 138.57. En Objetivo 1 cerrar la mitad y subir el stop a la entrada (break-even); el resto sale en Objetivo 2 o si una vela de 5 min cierra al otro lado de la EMA 9 (trailing). Acciones recalculadas en la entrada con el riesgo real (< 1 %) y como mucho 2,500 USD por disparo. Plano a las 15:55 NY."
+ },
+ "eventos": [
+  {
+   "tipo": "no_persigue",
+   "hora": "09:35",
+   "ts": "2026-12-18 09:35",
+   "precio": 135.99
+  },
+  {
+   "tipo": "entrada",
+   "hora": "11:10",
+   "ts": "2026-12-18 11:10",
+   "precio": 137.46,
+   "acciones": 18,
+   "riesgo_usd": 19.98
+  },
+  {
+   "tipo": "stop",
+   "hora": "12:05",
+   "ts": "2026-12-18 12:05",
+   "precio": 139.04
+  }
+ ],
+ "fuente": "Yahoo Finance 1m (sesión regular), solo velas cerradas"
+}

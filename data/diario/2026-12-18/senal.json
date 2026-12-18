@@ -1,0 +1,339 @@
+{
+ "fecha": "2026-12-18",
+ "origen": "respaldo automático (GitHub Actions, sin triaje de noticias)",
+ "generada_utc": "2026-12-18 17:54:42",
+ "nvda": {
+  "activo": "NVDA",
+  "fecha": "2026-12-18",
+  "decision": "VENDER EN CORTO",
+  "motivos": [],
+  "datos": {
+   "dia_previo": "2026-12-17",
+   "apertura_T1": 130.41,
+   "maximo_T1": 138.46,
+   "minimo_T1": 130.35,
+   "cierre_T1": 137.77,
+   "premercado": 137.76,
+   "hora_premercado": "09:30",
+   "gap": -0.01,
+   "gap_pct": -0.01,
+   "rango_T1": 8.11,
+   "tercio": 2.7,
+   "pctB": 46.51,
+   "premercado_max": 137.98,
+   "hora_max": "09:25",
+   "premercado_min": 134.5,
+   "hora_min": "04:00",
+   "rango_ext": 3.48,
+   "tercio_ext": 1.16,
+   "base_tercio_ext": "pre-mercado",
+   "fuente_premercado": "Yahoo Finance 5m (pre-mercado)",
+   "macd": -13.73,
+   "macd_senal": -14.84,
+   "doji_T1": null
+  },
+  "ecosistema": {
+   "estado": "negativo",
+   "detalle": "SAR encima del precio y precio bajo EMA 20"
+  },
+  "hercules": {
+   "estado": "NO",
+   "direccion": null,
+   "propio": [],
+   "comun": [],
+   "ruido": [
+    "Respaldo automático: sin triaje de noticias (Hércules = NO por defecto)"
+   ]
+  },
+  "alertas95": [
+   {
+    "nivel": "Cierre T-1",
+    "valor": 137.77,
+    "sesgo": "bajista",
+    "distancia": -0.01
+   }
+  ],
+  "radares": {
+   "radar_2_3": "Precio al 93.7% del rango del pre-mercado (134.50–137.98): Zona de Compra Activa (tercio superior)",
+   "radar_1_mandinga": "Sin señal Mandinga estricta"
+  },
+  "escalera": {
+   "EMA 200": 191.15,
+   "Banda Bollinger superior": 166.37,
+   "EMA 50": 165.98,
+   "SAR": 152.37,
+   "Giro extremo superior (+100% rango ext.)": 141.24,
+   "EMA 20": 141.04,
+   "Apertura + Tercio Oficial": 140.46,
+   "+66% (2 tercios ext.)": 140.08,
+   "Media Bollinger (SMA20)": 139.63,
+   "+33% (1 tercio ext.)": 138.92,
+   "Máximo T-1": 138.46,
+   "Lechuga (máximo pre-mercado)": 137.98,
+   "Cierre T-1": 137.77,
+   "-33% (1 tercio ext.)": 136.6,
+   "Zona superior tercio oficial (máx - 1/3)": 135.76,
+   "-66% (2 tercios ext.)": 135.44,
+   "Apertura - Tercio Oficial": 135.06,
+   "Barrido (mínimo pre-mercado)": 134.5,
+   "Giro extremo inferior (-100% rango ext.)": 134.28,
+   "Zona inferior tercio oficial (mín + 1/3)": 133.05,
+   "EMA 9": 130.85,
+   "Apertura T-1": 130.41,
+   "Mínimo T-1": 130.35,
+   "Banda Bollinger inferior": 112.88
+  },
+  "plan1": {
+   "direccion": "corto",
+   "gatillo": "vela de 5 min que CIERRE por debajo de 137.76 entre 9:35 y 11:30, sin pasar de 136.95 (no se persigue: si cierra más lejos o más allá del O1, se espera retroceso)",
+   "puerta": 137.76,
+   "stop": 138.57,
+   "objetivo1": 136.6,
+   "objetivo2": 135.76,
+   "riesgo_por_accion": 0.81,
+   "acciones": 18,
+   "riesgo_usd": 14.6,
+   "capital_usd": 2479.68,
+   "ejecucion": {
+    "no_perseguir_R": 1.0,
+    "stop_por_cierre_min": 5,
+    "trailing_ema": 9,
+    "riesgo_max_usd": 50.0,
+    "techo_disparo_usd": 2500.0
+   },
+   "gestion": "Stop por CIERRE de vela de 5 min al otro lado de 138.57. En Objetivo 1 cerrar la mitad y subir el stop a la entrada (break-even); el resto sale en Objetivo 2 o si una vela de 5 min cierra al otro lado de la EMA 9 (trailing). Acciones recalculadas en la entrada con el riesgo real (< 1 %) y como mucho 2,500 USD por disparo. Plano a las 15:55 NY."
+  },
+  "plan2_contingencia": {
+   "direccion": "largo",
+   "gatillo": "vela de 5 min que CIERRE por encima de 137.77 entre 9:35 y 11:30, sin pasar de 138.58 (no se persigue: si cierra más lejos o más allá del O1, se espera retroceso)",
+   "puerta": 137.77,
+   "stop": 136.96,
+   "objetivo1": 138.92,
+   "objetivo2": 139.63,
+   "riesgo_por_accion": 0.81,
+   "acciones": 18,
+   "riesgo_usd": 14.6,
+   "capital_usd": 2479.68,
+   "ejecucion": {
+    "no_perseguir_R": 1.0,
+    "stop_por_cierre_min": 5,
+    "trailing_ema": 9,
+    "riesgo_max_usd": 50.0,
+    "techo_disparo_usd": 2500.0
+   },
+   "gestion": "Stop por CIERRE de vela de 5 min al otro lado de 136.96. En Objetivo 1 cerrar la mitad y subir el stop a la entrada (break-even); el resto sale en Objetivo 2 o si una vela de 5 min cierra al otro lado de la EMA 9 (trailing). Acciones recalculadas en la entrada con el riesgo real (< 1 %) y como mucho 2,500 USD por disparo. Plano a las 15:55 NY."
+  },
+  "cuenta": {
+   "resultado_acumulado_usd": -1.69,
+   "cortafuegos_usd": -1650.0
+  }
+ },
+ "btc": {
+  "activo": "BTC",
+  "fecha": "2026-12-18",
+  "decision": "VENDER EN CORTO",
+  "estructura_1h": {
+   "estado": "negativo",
+   "precio": 44106.18,
+   "ema50": 44960.01,
+   "ema200": 46273.91,
+   "sar": 45539.01
+  },
+  "estructura_3d": {
+   "estado": "negativo",
+   "precio": 45737.83,
+   "ema50": 67673.07,
+   "ema200": 77681.38,
+   "sar": 54103.23
+  },
+  "vela_mensual": {
+   "apertura": 59612.77,
+   "maximo": 61500.0,
+   "minimo": 40832.87,
+   "actual": 45737.83,
+   "lectura": "bajista sin retroceso de 1/3",
+   "retroceso": 23.73
+  },
+  "rango_24h": {
+   "maximo": 46493.32,
+   "minimo": 43817.8,
+   "tercio": 891.84
+  },
+  "plan1": {
+   "direccion": "corto",
+   "gatillo": "vela de 1H que CIERRE por debajo de 44,106",
+   "puerta": 44106.18,
+   "stop": 44998.02,
+   "objetivo1": 43214.34,
+   "objetivo2": 42322.5,
+   "trailing_callback": 891.84,
+   "cantidad_btc": 0.05606,
+   "riesgo_usd": 50.0,
+   "gestion": "En Objetivo 1 cerrar la mitad y subir el stop a la entrada; el resto en Objetivo 2, en el stop o al caducar (validez 24h). (El trailing de 1/3 de la Unidad 27 está pendiente de aprobación.)"
+  },
+  "cuenta": {
+   "resultado_acumulado_usd": 66.99,
+   "cortafuegos_usd": -1650.0
+  }
+ },
+ "triangulos": [
+  {
+   "simbolo": "NVDA",
+   "1week": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-12-07"
+    ],
+    "cierre": 127.53
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 152.55
+   },
+   "sma10_vs_sma20": "sma10 < sma20 (venta)",
+   "accion_blog_2012": "Triángulo Rojo Semanal → ABRIR COMPRA (cerrar cortos)"
+  },
+  {
+   "simbolo": "AMD",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "rojo",
+     "2026-11-23"
+    ],
+    "cierre": 420.28
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 451.14001
+   }
+  },
+  {
+   "simbolo": "AVGO",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "rojo",
+     "2026-11-23"
+    ],
+    "cierre": 350.79999
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 317.17999
+   }
+  },
+  {
+   "simbolo": "MU",
+   "1week": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-12-07"
+    ],
+    "cierre": 756.75
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 727.080017
+   },
+   "accion_blog_2012": "Triángulo Verde Semanal → ABRIR VENTA EN CORTO (cerrar compras)"
+  },
+  {
+   "simbolo": "TSM",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "rojo",
+     "2026-11-16"
+    ],
+    "cierre": 330.97
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 358.41
+   }
+  },
+  {
+   "simbolo": "AAPL",
+   "1week": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-12-07"
+    ],
+    "cierre": 338.64999
+   },
+   "1month": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-11-01"
+    ],
+    "cierre": 345.87
+   },
+   "accion_blog_2012": "Triángulo Rojo Semanal → ABRIR COMPRA (cerrar cortos)"
+  },
+  {
+   "simbolo": "MSFT",
+   "1week": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-12-07"
+    ],
+    "cierre": 439.91
+   },
+   "1month": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-11-01"
+    ],
+    "cierre": 450.0
+   },
+   "accion_blog_2012": "Triángulo Rojo Semanal → ABRIR COMPRA (cerrar cortos)"
+  },
+  {
+   "simbolo": "TSLA",
+   "1week": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-12-07"
+    ],
+    "cierre": 349.17001
+   },
+   "1month": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-11-01"
+    ],
+    "cierre": 410.64999
+   },
+   "accion_blog_2012": "Triángulo Rojo Semanal → ABRIR COMPRA (cerrar cortos)"
+  }
+ ]
+}
