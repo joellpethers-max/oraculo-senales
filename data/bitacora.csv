@@ -8,5 +8,8 @@ fecha,activo,plan,decision,direccion,puerta,stop,objetivo1,objetivo2,cantidad,di
 2026-12-16,BTC,1,VENDER EN CORTO,corto,43798.37,44616.06,42980.68,42162.98,0.06115,si,16:00,42846.71,0.06115,breakeven 16:01 a 42846.71,-0.04,-4.1,Tocó O1: mitad cobrada
 2026-12-16,NVDA,1,VENDER EN CORTO,corto,119.22,119.67,115.13,114.68,20,si,11:05,118.96,21,stop 12:05 a 119.85,-1.25,-18.69,
 2026-12-16,NVDA,2,VENDER EN CORTO,largo,121.59,121.14,122.08,123.08,20,si,09:55,121.68,20,trailing 10:15 a 121.75,0.44,4.7,Tocó O1: mitad cobrada
+2026-12-17,BTC,1,NO OPERAR (Sidelines),,,,,,,sidelines,,,,,0,,
 2026-12-17,NVDA,1,VENDER EN CORTO,corto,123.28,123.9,122.38,121.57,19,no,,,,sin gatillo,0.0,0.0,El precio no cerró una vela de 5 min más allá de la puerta
 2026-12-17,NVDA,2,VENDER EN CORTO,largo,130.4,129.78,132.46,134.9,19,no,,,,sin gatillo,0.0,0.0,La vela del gatillo cerró demasiado lejos (no se persigue) y no hubo retroceso
+2026-12-18,NVDA,1,VENDER EN CORTO,corto,137.76,138.57,136.6,135.76,18,si,11:10,137.46,18,stop 12:05 a 139.04,-1.42,-28.44,
+2026-12-18,NVDA,2,VENDER EN CORTO,largo,137.77,136.96,138.92,139.63,18,no,,,,sin gatillo,0.0,0.0,El precio no cerró una vela de 5 min más allá de la puerta
