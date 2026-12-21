@@ -1,0 +1,11 @@
+{
+ "hercules": "NO",
+ "direccion": null,
+ "propio": [],
+ "comun": [],
+ "ruido": [
+  "18-dic 12:04 NY: Hagens Berman, aviso de demanda colectiva (bufete)",
+  "18-dic 08:00 NY: Callosum/Normal Computing, acuerdo de racks de inferencia (no es de NVIDIA)"
+ ],
+ "macro_hoy": []
+}
