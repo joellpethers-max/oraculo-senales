@@ -1,4 +1,13 @@
 {
- "notificados": [],
- "eventos": []
+ "notificados": [
+  "entrada@2026-12-21 18:00"
+ ],
+ "eventos": [
+  {
+   "tipo": "entrada",
+   "hora": "18:00",
+   "ts": "2026-12-21 18:00",
+   "precio": 44869.59
+  }
+ ]
 }
