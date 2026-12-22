@@ -19,5 +19,7 @@
    "techo_disparo_usd": 2500.0
   },
   "gestion": "Stop por CIERRE de vela de 5 min al otro lado de 140.87. En Objetivo 1 cerrar la mitad y subir el stop a la entrada (break-even); el resto sale en Objetivo 2 o si una vela de 5 min cierra al otro lado de la EMA 9 (trailing). Acciones recalculadas en la entrada con el riesgo real (< 1 %) y como mucho 2,500 USD por disparo. Plano a las 15:55 NY."
- }
+ },
+ "eventos": [],
+ "fuente": "Yahoo Finance 1m (sesión regular), solo velas cerradas"
 }
