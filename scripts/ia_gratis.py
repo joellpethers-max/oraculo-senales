@@ -8,7 +8,11 @@ VALE = {"propio", "comun", "ruido"}
 def _post(url, cuerpo, cab):
     r = urllib.request.Request(url, json.dumps(cuerpo).encode(), {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0", **cab})
     with urllib.request.urlopen(r, timeout=60) as f:
-        return json.load(f)
+        t = f.read().decode("utf-8", "replace")
+        try:
+            return json.loads(t)
+        except ValueError:
+            raise RuntimeError(f"respuesta {f.status} sin JSON desde {f.url[:80]}: {t[:120]!r}")
 
 
 def _chat(url, clave, modelo, texto):
@@ -44,7 +48,7 @@ def pedir(texto, valida):
         except urllib.error.HTTPError as x:
             err.append(f"{nombre}: HTTP {x.code}")
         except Exception as x:
-            err.append(f"{nombre}: {type(x).__name__}")
+            err.append(f"{nombre}: {type(x).__name__} {str(x)[:230]}")
     return None, "; ".join(err) or "no hay ninguna IA configurada"
 
 
