@@ -1,4 +1,12 @@
 {
- "notificados": [],
- "eventos": []
+ "notificados": [
+  "sin_gatillo@99:99",
+  "cerrado"
+ ],
+ "eventos": [
+  {
+   "tipo": "sin_gatillo",
+   "hora": "99:99"
+  }
+ ]
 }
