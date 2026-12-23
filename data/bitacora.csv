@@ -17,5 +17,8 @@ fecha,activo,plan,decision,direccion,puerta,stop,objetivo1,objetivo2,cantidad,di
 2026-12-21,BTC,1,VENDER EN CORTO,corto,45167.11,45894.78,44439.44,43711.78,0.06871,si,18:00,44869.59,0.06871,stop 04:08 a 45894.78,-1.0,-70.44,
 2026-12-21,NVDA,1,NO OPERAR (Sidelines),,,,,,,sidelines,,,,,0,,Unidad 3.1: ecosistema en transición → Sidelines obligatorio
 2026-12-21,NVDA,2,NO OPERAR (Sidelines),,,,,,,sidelines,,,,,0,,Unidad 3.1: ecosistema en transición → Sidelines obligatorio
+2026-12-22,BTC,1,VENDER EN CORTO,corto,44951.04,45434.09,44468.0,43984.96,0.10351,no,,,,sin gatillo,0.0,0.0,El precio no cerró una vela de 5 min más allá de la puerta
 2026-12-22,NVDA,1,COMPRAR (largo),largo,141.44,140.87,142.1,144.02,18,no,,,,sin gatillo,0.0,0.0,El precio no cerró una vela de 5 min más allá de la puerta
 2026-12-22,NVDA,2,COMPRAR (largo),corto,134.84,135.41,133.79,133.35,18,no,,,,sin gatillo,0.0,0.0,El precio no cerró una vela de 5 min más allá de la puerta
+2026-12-23,NVDA,1,NO OPERAR (Sidelines),,,,,,,sidelines,,,,,0,,Unidad 3.1: ecosistema en transición → Sidelines obligatorio
+2026-12-23,NVDA,2,NO OPERAR (Sidelines),,,,,,,sidelines,,,,,0,,Unidad 3.1: ecosistema en transición → Sidelines obligatorio
