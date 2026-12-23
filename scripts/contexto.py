@@ -84,7 +84,7 @@ def main(fecha):
     try: post = fuera_de_hora(fecha)
     except Exception as ex: post = {"error": str(ex)[:120]}
     c = {"generado_ny": dt.datetime.now(NY).strftime("%Y-%m-%d %H:%M"), "mercado": m, "posterior_al_cierre": post,
-         "sesion_nocturna": None, "falta": ["sesión nocturna 21:00-04:00 (sin fuente gratuita conectada)"], "titulares": titulares()}
+         "sesion_nocturna": "ver nocturna.json (scripts/nocturna.py)", "titulares": titulares()}
     carpeta = os.path.join(RAIZ, "data/diario", fecha); os.makedirs(carpeta, exist_ok=True)
     json.dump(c, open(os.path.join(carpeta, "contexto.json"), "w"), ensure_ascii=False, indent=1)
     for s, d in m.items():

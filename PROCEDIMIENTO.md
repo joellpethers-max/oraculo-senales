@@ -34,7 +34,9 @@ Twelve Data admite como máximo **8 consultas por minuto**. Si salta el límite,
    - un recordatorio: es una interpretación mecánica, en estudio, y no es asesoramiento.
 
 ### Contexto de mercado (añadido el 23-dic-2026; solo informa, no cambia la señal)
-Antes de escribir `noticias.json`, ejecutar `python3 scripts/contexto.py FECHA`: sector (SOXX, XSD), bonos, petróleo, futuros, dólar, sesión posterior al cierre (16:00–20:00) y titulares generales. Los titulares deciden qué buscar; Hércules se decide leyendo la noticia, no el titular. Falta la sesión nocturna (21:00–04:00): no hay fuente gratuita conectada.
+Antes de escribir `noticias.json`, ejecutar `python3 scripts/contexto.py FECHA`: sector (SOXX, XSD), bonos, petróleo, futuros, dólar, sesión posterior al cierre (16:00–20:00) y titulares generales. Los titulares deciden qué buscar; Hércules se decide leyendo la noticia, no el titular. Después de `yahoo.py premercado`, ejecutar `python3 scripts/nocturna.py FECHA`: máximo y mínimo de 21:00 a 04:00 NY y distancia a los récords del pre-mercado. Se usa `sip` (Nasdaq y NYSE Arca); `boats` es solo contraste.
+- Validación del 23-dic-2026 contra 18 valores publicados por el blog en 11 noches: 8 iguales al centavo y 12 a 5 centavos o menos. Los desvíos grandes salen sobre todo del primer minuto (21:00); si `dudoso_por_primer_minuto` no está vacío, decirlo en el Contexto.
+- Clave de datos en los secretos de red del entorno. Solo `data.alpaca.markets`; **nunca** los servidores de órdenes de Alpaca.
 
 ## B. Evaluación de las 16:35 (lunes a viernes)
 

@@ -34,7 +34,10 @@ def noche(fecha, feed):
     if not v: return {"feed": feed, "velas": 0}
     h = lambda x: dt.datetime.fromisoformat(x["t"].replace("Z", "+00:00")).astimezone(NY).strftime("%H:%M")
     hi, lo = max(v, key=lambda x: x["h"]), min(v, key=lambda x: x["l"])
-    return {"feed": feed, "apertura": v[0]["o"], "hora_apertura": h(v[0]), "maximo": hi["h"], "hora_maximo": h(hi),
+    aviso = [k for k, x in (("maximo", hi), ("minimo", lo)) if h(x) == "21:00"]   # el primer minuto trae picos sueltos
+    resto = [x for x in v if h(x) != "21:00"] or v
+    return {"feed": feed, "dudoso_por_primer_minuto": aviso, "maximo_sin_21_00": max(x["h"] for x in resto),
+            "minimo_sin_21_00": min(x["l"] for x in resto), "apertura": v[0]["o"], "hora_apertura": h(v[0]), "maximo": hi["h"], "hora_maximo": h(hi),
             "minimo": lo["l"], "hora_minimo": h(lo), "cierre": v[-1]["c"], "velas": len(v), "volumen": sum(x["v"] for x in v)}
 
 
@@ -44,6 +47,12 @@ def main(fecha):
         try: r[feed] = noche(fecha, feed)
         except urllib.error.HTTPError as ex: r[feed] = {"feed": feed, "error": f"HTTP {ex.code}: {ex.read()[:160].decode(errors='replace')}"}
         except Exception as ex: r[feed] = {"feed": feed, "error": str(ex)[:160]}
+    pm = os.path.join(RAIZ, "data/diario", fecha, "premercado.json")
+    if os.path.exists(pm) and r["sip"].get("velas"):   # "Coincidencia de Récords" del blog (22-dic-2026): se muestra la distancia, sin decidir nada
+        p = json.load(open(pm))
+        r["coincidencia_records"] = {"distancia_maximos": round(abs(r["sip"]["maximo"] - p["maximo"]), 2),
+                                     "distancia_minimos": round(abs(r["sip"]["minimo"] - p["minimo"]), 2),
+                                     "nota": "el blog pide que el récord se repita; no da tolerancia. Solo informa"}
     print(json.dumps(r, ensure_ascii=False, indent=1))
     if any(x.get("velas") for x in r.values()):
         c = os.path.join(RAIZ, "data/diario", fecha); os.makedirs(c, exist_ok=True)

@@ -1,0 +1,26 @@
+{
+ "sip": {
+  "feed": "sip",
+  "apertura": 141.6,
+  "hora_apertura": "21:00",
+  "maximo": 141.99,
+  "hora_maximo": "21:09",
+  "minimo": 134.21,
+  "hora_minimo": "03:02",
+  "cierre": 135.28,
+  "velas": 420,
+  "volumen": 8627115
+ },
+ "boats": {
+  "feed": "boats",
+  "apertura": 141.58,
+  "hora_apertura": "21:00",
+  "maximo": 141.95,
+  "hora_maximo": "21:09",
+  "minimo": 134.25,
+  "hora_minimo": "03:02",
+  "cierre": 135.3,
+  "velas": 393,
+  "volumen": 1324560
+ }
+}
