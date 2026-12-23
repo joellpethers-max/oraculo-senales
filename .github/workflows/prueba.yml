@@ -29,6 +29,8 @@ jobs:
       - name: Versión en prueba
         env:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          ALPACA_ID: ${{ secrets.ALPACA_ID }}
+          ALPACA_SECRETO: ${{ secrets.ALPACA_SECRETO }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |

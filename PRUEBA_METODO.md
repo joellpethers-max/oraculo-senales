@@ -1,6 +1,31 @@
-# Versión en prueba, al pie de la letra (NVDA)
+# Versiones en prueba
 
 Corre sola en GitHub (`prueba.yml`), sin Claude y al lado de la señal oficial, que **no cambia**. Solo simula: nunca envía órdenes. Resultado diario en `PRUEBA.md`.
+
+## Versión ZONAS (la que avisa desde el 24-dic-2026)
+Todo a la vez, y solo en un nivel exacto (`scripts/zonas.py`):
+1. **Dirección:** ecosistema diario (U3.1). Sin dirección clara, no se opera. Noticias: Hércules en contra, no se opera. Récord repetido en contra (22-dic-2026), no se opera, si hay datos de la noche.
+2. **Zona:** el precio toca un nivel (a 0,15 % o menos) en las 3 últimas velas de 15 min, lo respeta y la entrada queda a 0,5 % o menos **[fijado]**. Largos en soporte; cortos en resistencia. Niveles: máximo, mínimo, cierre y tercios de ayer; máximo, mínimo y 4:00 del pre-mercado; noche; EMA 20/50/200, bandas y SAR diarios; EMA 50 de 15 min.
+3. **Confirmación:** cruce de la EMA 3 con la 9 en 15 min, o doji libélula/lápida, en esa zona.
+4. **No entrar:** en zona zombie (entre las EMA 20 y 50 de 15 min, o pegado a la 20), fuera de Bollinger, con otro nivel pegado delante, antes de las 9:45, ni cerca de un dato fuerte.
+5. **Salida:** stop en el extremo de la mecha; mitad en la siguiente zona y stop a la entrada; vela de salida o doji contrario con ganancia; como mucho 3 velas de 15 min.
+
+**Bitcoin en zonas** (`scripts/btc_zonas.py`): misma entrada en niveles de 24 h, día anterior, mes y EMA 50/200 de 1 h. Stop detrás de la zona; el stop móvil de un tercio se activa solo al llegar a la siguiente zona. Se anota **sin avisos**.
+
+| Prueba (R media por operación, con costos) | 2021–2024 | 2025–2026 |
+|---|---|---|
+| **NVDA, todo y solo en zonas** | 71 op. · 38 % · −0,19 R | 29 op. · 48 % · +0,09 R |
+| NVDA, solo cruce 3/9 en cualquier sitio | 371 op. · 50 % · −0,03 R | 181 op. · 46 % · −0,06 R |
+| NVDA, solo cruce 3/9 pegado a la zona | 158 op. · 50 % · −0,06 R | 118 op. · 52 % · +0,02 R |
+| Bitcoin, regla oficial | 206 op. · 56 % · +0,02 R | 91 op. · 47 % · −0,05 R |
+| **Bitcoin, todo y solo en zonas** | 176 op. · 30 % · −0,27 R | 84 op. · 24 % · −0,31 R |
+
+**Lectura:** no demuestra ventaja. En NVDA, 100 operaciones en 6 años son pocas y el total es negativo (−10,5 R). En Bitcoin empeora la regla oficial en los dos periodos.
+
+Límites: no hay archivo de titulares antiguos. Para las noticias se usó el Hércules del propio autor en los 36 días que lo publicó y, en el resto, que NVDA se separara 2 puntos de SOXX. Datos fuertes: solo los de calendario fijo (ISM, confianza del consumidor) y la Fed. Noche: desde sep-2024. No se programaron la Ley Quero, las notas de Milton ni las lecturas fractales, porque el autor las decide a ojo, ni promediar pérdidas, porque choca con la Ley del 1 %.
+
+---
+# Versión anterior, sin exigir zona (se anota sin avisar)
 
 ## En qué se diferencia de la señal oficial
 | Regla del blog | Señal oficial | Versión en prueba |

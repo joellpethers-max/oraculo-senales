@@ -3,13 +3,13 @@
     python3 scripts/prueba.py            # bucle del turno
     python3 scripts/prueba.py --una      # una sola pasada
 
-Cada día: 9:20-9:31 noticias (IA gratuita) y agenda; 9:31 plan con el precio real de apertura; 9:45-11:30 busca entrada;
-gestiona hasta el cierre; anota data/prueba/bitacora.csv y PRUEBA.md. Cada 30 min mira el blog y avisa si enseña una regla nueva.
+Versión que avisa: ZONAS (zonas.py): solo entra en un nivel exacto, con cruce 3/9 o doji de 15 min. La anterior (letra_*.py) se anota sin avisar.
+Cada día: 9:15 noticias (IA gratuita) y agenda; 9:31 zonas con el precio real de apertura; 9:45-11:30 busca entrada; gestiona hasta el cierre; anota data/prueba/bitacora.csv y PRUEBA.md. Cada 30 min mira el blog y avisa si enseña una regla nueva.
 SOLO SIMULA: nunca envía órdenes. Los avisos llevan "[EN PRUEBA]".
 """
 import csv, datetime as dt, json, os, re, subprocess, sys, time, traceback, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import blog, contexto, ia_gratis, letra_motor, mercado, yahoo
+import blog, btc_zonas, contexto, ia_gratis, letra_motor, mercado, nocturna, yahoo, zonas
 from datos import leer
 from letra_plan import REGLAS, UMBRAL_HERCULES, indicadores, plan
 from ntfy import enviar, hora_usuario
@@ -18,11 +18,10 @@ from yahoo import NY, RAIZ
 BASE = os.path.join(RAIZ, "data/prueba")
 BIT = os.path.join(BASE, "bitacora.csv")
 VISTOS = os.path.join(BASE, "blog_vistos.json")
-CAMPOS = ["fecha", "decision", "noticias_revisadas", "hercules", "disparo", "hora_entrada", "entrada", "salida", "acciones", "R", "usd", "R_oficial"]
+CAMPOS = ["fecha", "decision", "noticias_revisadas", "hercules", "disparo", "hora_entrada", "entrada", "stop", "zona", "gatillo", "salida", "acciones", "R", "usd", "R_letra", "R_oficial"]
+MIN = lambda h: int(h[:2]) * 60 + int(h[3:5])
+HORA = lambda m: f"{m // 60:02d}:{m % 60:02d}"
 FINALES = {"objetivo2", "stop", "breakeven", "trailing", "vela3", "plano", "sin_gatillo"}
-TEXTO = {"entrada": "ENTRADA", "objetivo1": "Objetivo 1: cierra la mitad, stop a la entrada", "objetivo2": "Objetivo 2: cierra el resto",
-         "stop": "STOP: cierra", "breakeven": "Stop en la entrada: cierra el resto", "trailing": "Cruzó la EMA 9: cierra el resto",
-         "vela3": "3.ª vela con ganancia: cierra lo que quede", "plano": "Fin de sesión: cierra", "sin_gatillo": "Sin entrada hoy", "no_persigue": "Se alejó demasiado: no entrar todavía"}
 CFG = json.load(open(os.path.join(RAIZ, "config.json")))
 
 
@@ -89,6 +88,23 @@ def preparar(fecha):
     return r
 
 
+def minuto(v):
+    return [MIN(v["datetime"][11:16]), v["open"], v["high"], v["low"], v["close"]]
+
+
+def operar_zonas(dia, reg, plano, limite, fin_dato):
+    """Entrada y salidas de la versión ZONAS con las velas cerradas hasta ahora."""
+    P, d = dia["plan"], dia["datos"]; s = 1 if P["direccion"] == "largo" else -1
+    V1 = [minuto(v) for v in reg]; V = [v for v in zonas.quince(V1) if v[0] + 15 <= fin_dato]
+    x = {"veta": [(MIN(a), MIN(b)) for a, b in dia["previo"]["veta"]]}; fin = min(MIN(plano), MIN(P["ejecucion"].get("plano", plano)))
+    en = zonas.entrada(V, s, list(d["zonas"].values()), 585, MIN(limite), x, d["previas"])
+    if not en:
+        return {"entrada": None, "salidas": [], "abierta": 0}
+    S, q = zonas.gestion(V1, V, en, s, fin, x)
+    en["zona_nombre"] = min(d["zonas"], key=lambda k: abs(d["zonas"][k] - en["zona"])) if min(abs(v - en["zona"]) for v in d["zonas"].values()) < .02 else "EMA 50 de 15 min"
+    return {"entrada": en, "salidas": S, "abierta": q}
+
+
 def hacer_plan(fecha, dia, pre, reg):
     p = reg[0]["close"]; hi = max(x["high"] for x in pre); lo = min(x["low"] for x in pre)
     i = indicadores(diario(fecha)); c = CFG["nvda"]
@@ -106,10 +122,25 @@ def hacer_plan(fecha, dia, pre, reg):
             h = "SI"
     d = {"precio_931": round(p, 2), "maximo_pm": round(hi, 2), "minimo_pm": round(lo, 2), "gap_pct": round(gap, 2), "soxx_pct": sox,
          "ecosistema": eco, "detalle": txt, "hercules": h, "hercules_direccion": n.get("direccion") if h == "SI" else None}
+    a4 = pre[0]["open"]; noche = None
+    try:  # opcional: hace falta la clave de datos de Alpaca
+        x = cargar(os.path.join(RAIZ, "data/diario", fecha, "nocturna.json"), None) or ({"sip": nocturna.noche(fecha, "sip")} if os.environ.get("ALPACA_ID") else {})
+        x = x.get("sip") or {}; noche = (x["maximo_sin_21_00"], x["minimo_sin_21_00"]) if x.get("velas") else None
+    except Exception as e:
+        print("Sesión nocturna no disponible:", e)
+    d["noche"] = noche; d["coincidencia"] = 0
+    if noche:  # regla del 22-dic-2026: récord repetido = dirección marcada
+        x, y = abs(noche[0] - hi) <= .001 * p, abs(noche[1] - lo) <= .001 * p; d["coincidencia"] = 1 if x and not y else -1 if y and not x else 0
+    if P:
+        h15 = [v for v in yahoo.velas("NVDA", "15m", "1mo", True) if v["datetime"][:10] < fecha and "04:00" <= v["datetime"][11:16] < "16:00"]
+        d["zonas"] = {k: round(v, 2) for k, v in zonas.niveles(i, hi, lo, a4, noche).items()}
+        d["previas"] = [round(v["close"], 4) for v in h15][-400:] + [q[4] for q in zonas.quince([minuto(v) for v in pre])]
     if not P:
         return d, "NO OPERAR (medias entrelazadas o sin dirección)", None
     if h == "SI" and (n["direccion"] == "alcista") != (P["direccion"] == "largo"):
         return d, "NO OPERAR (Hércules en contra)", None
+    if d["coincidencia"] == (-1 if P["direccion"] == "largo" else 1):
+        return d, "NO OPERAR (el récord repetido marca la dirección contraria)", None
     P = {k: (round(v, 2) if isinstance(v, float) else v) for k, v in P.items()}
     P["ejecucion"] = dict(REGLAS, veta=dia["previo"]["veta"])
     if dia["previo"]["fed"]:
@@ -126,13 +157,15 @@ def acciones(pe, stop):
 
 
 def anotar(fecha, dia, ultimo):
-    ev = dia.get("eventos", []); P = dia.get("plan"); en = next((e for e in ev if e["tipo"] == "entrada"), None)
+    P, Z = dia.get("plan"), dia.get("zonas") or {}; en = Z.get("entrada")
     f = dict.fromkeys(CAMPOS, ""); f.update(fecha=fecha, decision=dia["decision"], noticias_revisadas="si" if dia["previo"]["noticias"]["revisado"] else "no",
-                                            hercules=dia["datos"]["hercules"], disparo="si" if en else "no", R=0, usd=0)
+                                            hercules=dia["datos"]["hercules"], disparo="si" if en else "no", R=0, usd=0, R_letra="no operó")
+    if P and any(e["tipo"] == "entrada" for e in dia.get("eventos", [])):
+        f["R_letra"] = round(letra_motor.en_r(P, dia["eventos"], ultimo), 2)
     if en:
-        R = letra_motor.en_r(P, ev, ultimo); n = acciones(en["precio"], en["stop"]); u = ev[-1]
-        f.update(hora_entrada=en["hora"], entrada=round(en["precio"], 2), salida=f"{u['tipo']} {u['hora']} a {u['precio']:.2f}", acciones=n,
-                 R=round(R, 2), usd=round(R * n * abs(en["precio"] - en["stop"]), 2))
+        s = 1 if P["direccion"] == "largo" else -1; R = zonas.en_r(en, Z["salidas"], s, 0, Z["abierta"], ultimo); n = acciones(en["pe"], en["stop"])
+        f.update(hora_entrada=HORA(en["t"]), entrada=round(en["pe"], 2), stop=round(en["stop"], 2), zona=en["zona_nombre"], gatillo=en["gatillo"], acciones=n,
+                 salida=" + ".join(f"{m} {HORA(h)} a {p:.2f}" for _, p, m, h in Z["salidas"]) or "sin cerrar", R=round(R, 2), usd=round(R * n * abs(en["pe"] - en["stop"]), 2))
     F = [x for x in (csv.DictReader(open(BIT)) if os.path.exists(BIT) else []) if x["fecha"] != fecha] + [f]
     ofi = os.path.join(RAIZ, "data/bitacora.csv")
     O = {x["fecha"]: x for x in csv.DictReader(open(ofi)) if x["activo"] == "NVDA" and x["plan"] == "1"} if os.path.exists(ofi) else {}
@@ -142,12 +175,15 @@ def anotar(fecha, dia, ultimo):
     F.sort(key=lambda x: x["fecha"])
     with open(BIT, "w", newline="") as fh:
         w = csv.DictWriter(fh, CAMPOS); w.writeheader(); w.writerows(F)
-    ops = [float(x["R"]) for x in F if x["disparo"] == "si"]; of = [float(x["R_oficial"]) for x in F if x["R_oficial"] not in ("", "no operó")]
+    num = lambda k: [float(x[k]) for x in F if x[k] not in ("", "no operó")]
     fila = lambda n, R: f"| {n} | {len(R)} | {sum(r > 0 for r in R) / len(R):.0%} | {sum(R):+.2f} |" if R else f"| {n} | 0 | — | 0 |"
-    L = ["# Comparación: versión en prueba y señal oficial (NVDA)", "", "Mismos días. Solo simulación, sin comisiones. Con menos de 30 operaciones no demuestra nada; el blog pide 900 con 65 % de acierto.", "",
-         "| Versión | Operaciones | Acierto | Total en R |", "|---|---|---|---|", fila("En prueba (al pie de la letra)", ops), fila("Señal oficial", of), "",
-         "| Fecha | Decisión | Noticias revisadas | Entrada | Salida | R en prueba | R oficial |", "|---|---|---|---|---|---|---|"]
-    L += [f"| {x['fecha']} | {x['decision']} | {x['noticias_revisadas']} | {x['hora_entrada']} {x['entrada']} | {x['salida']} | {x['R'] if x['disparo'] == 'si' else 'no operó'} | {x['R_oficial'] or 'pendiente'} |" for x in F[-60:]]
+    B = list(csv.DictReader(open(btc_zonas.CSV))) if os.path.exists(btc_zonas.CSV) else []
+    L = ["# Comparación: versiones en prueba y señal oficial", "", "Mismos días. Solo simulación, sin comisiones. Con menos de 30 operaciones no demuestra nada; el blog pide 900 con 65 % de acierto.", "",
+         "| Versión | Operaciones | Acierto | Total en R |", "|---|---|---|---|", fila("NVDA solo en zonas (la que avisa)", [float(x["R"]) for x in F if x["disparo"] == "si"]),
+         fila("NVDA al pie de la letra, sin exigir zona", num("R_letra")), fila("NVDA señal oficial", num("R_oficial")),
+         fila("Bitcoin solo en zonas", [float(x["R"]) for x in B if x["disparo"] == "si"]), "",
+         "| Fecha | Decisión | Zona y gatillo | Entrada | Salida | R zonas | R sin zona | R oficial |", "|---|---|---|---|---|---|---|---|"]
+    L += [f"| {x['fecha']} | {x['decision']} | {x['zona']} {x['gatillo']} | {x['hora_entrada']} {x['entrada']} | {x['salida']} | {x['R'] if x['disparo'] == 'si' else 'no operó'} | {x['R_letra']} | {x['R_oficial'] or 'pendiente'} |" for x in F[-60:]]
     open(os.path.join(RAIZ, "PRUEBA.md"), "w").write("\n".join(L) + "\n")
     return f
 
@@ -208,8 +244,10 @@ def pasada(ahora=None, velas=None):
     if "plan" not in dia["avisos"]:
         c = [f"NVDA: {dia['decision']}"]
         if P:
-            c += [f"Entra si una vela de 5 min cierra {'sobre' if P['direccion'] == 'largo' else 'bajo'} {P['puerta']} ({hora_usuario('09:45')}–{hora_usuario(limite)})",
-                  f"Stop {P['stop']} · O1 {P['objetivo1']} · O2 {P['objetivo2']} · cierra en la 3.ª vela si hay ganancia"]
+            largo = P["direccion"] == "largo"; pr = dia["datos"]["precio_931"]
+            cerca = sorted(((k, v) for k, v in dia["datos"]["zonas"].items() if (v <= pr) == largo), key=lambda z: abs(z[1] - pr))[:3]
+            c += [f"Solo se entra si toca una zona {'de soporte' if largo else 'de resistencia'} y la confirma una vela de 15 min con cruce 3/9 o doji ({hora_usuario('09:45')}–{hora_usuario(limite)}).",
+                  "Zonas más cercanas: " + (", ".join(f"{v} ({k})" for k, v in cerca) or "ninguna")]
         c += ["Noticias: " + ("revisadas por IA gratuita" if n["revisado"] else "SIN revisar") + f" · Hércules {dia['datos']['hercules']}"]
         c += ["Hoy: " + ", ".join(dia["previo"]["agenda"])] if dia["previo"]["agenda"] else [] if dia["previo"]["agenda_ok"] else ["Agenda económica SIN revisar"]
         if avisar(f"NVDA {dia['decision']}", "\n".join(c) + "\nSolo simulación."):
@@ -221,20 +259,28 @@ def pasada(ahora=None, velas=None):
         for x in pre:
             m = int(x["datetime"][11:13]) * 60 + int(x["datetime"][14:16]); sem[m // 5] = x["close"]
         ev = letra_motor.simular(P, reg, [sem[k] for k in sorted(sem)], plano, limite, fin_dato)
-        for e in ev:
-            k = f"{e['tipo']}@{e['hora']}"
+        Z = operar_zonas(dia, reg, plano, limite, fin_dato); en = Z["entrada"]; M = []
+        if en:
+            M.append((f"entrada@{en['t']}", "ENTRADA " + P["direccion"].upper(), f"NVDA a {en['pe']:.2f} ({hora_usuario(HORA(en['t']))}) · {en['gatillo']} en {en['zona_nombre']} ({en['zona']:.2f})\n"
+                      f"Stop {en['stop']:.2f} · O1 {en['o1']:.2f} · O2 {en['o2']:.2f} · {acciones(en['pe'], en['stop'])} acciones simuladas · como mucho 3 velas de 15 min", 4))
+            for q, p, m, h in Z["salidas"]:
+                M.append((f"{m}@{h}", ("Cierra la mitad: " if q == .5 and m == "objetivo 1" else "Cierra: ") + m, f"NVDA {p:.2f} a las {hora_usuario(HORA(h))}" + (" · stop a la entrada" if m == "objetivo 1" else ""), 4))
+        elif fin_dato >= MIN(limite):
+            M.append(("sin_entrada", "Sin entrada hoy", "Ninguna vela de 15 min confirmó en una zona exacta.", 2))
+        for k, t, c, pr in M:
             if k in dia["avisos"]:
                 continue
-            c = f"NVDA {e['precio']:.2f} a las {hora_usuario(e['hora'])}" if "precio" in e else "Ninguna vela cumplió la regla."
-            if e["tipo"] == "entrada":
-                c = f"NVDA {P['direccion'].upper()} a {e['precio']:.2f} ({hora_usuario(e['hora'])}) · Stop {e['stop']:.2f} · {acciones(e['precio'], e['stop'])} acciones simuladas"
-            if not avisar(TEXTO[e["tipo"]], c):
+            if not avisar(t, c, pr):
                 break
             dia["avisos"].append(k); cambio = True
+        Z = json.loads(json.dumps(Z))
+        if Z != dia.get("zonas"):
+            dia["zonas"] = Z; cambio = True
         if ev != dia.get("eventos"):
             dia["eventos"] = ev; cambio = True
     pm = int(plano[:2]) * 60 + int(plano[3:])
-    if not P or (ev and ev[-1]["tipo"] in FINALES) or fin_dato > pm or hm >= "16:05":
+    z_fin = P and (not dia["zonas"]["abierta"] if dia["zonas"]["entrada"] else fin_dato >= MIN(limite))
+    if not P or (z_fin and ev and ev[-1]["tipo"] in FINALES) or fin_dato > pm or hm >= "16:05":
         dia["resultado"] = anotar(fecha, dia, reg[-1]["close"]); dia["cerrado"] = True; cambio = True
         dia["velas_1m"] = [[x["datetime"][11:16]] + [round(x[k], 3) for k in ("open", "high", "low", "close")] for x in reg]
     if cambio:
@@ -271,6 +317,11 @@ def bucle():
                 cambio, fin = pasada()
         except (Exception, SystemExit):
             traceback.print_exc()
+        try:
+            if time.time() - blog_t > 1800:
+                cambio |= btc_zonas.anotar()
+        except (Exception, SystemExit) as e:
+            print("BTC en prueba:", e)
         try:
             if time.time() - blog_t > 1800:
                 blog_t = time.time(); cambio |= mirar_blog()
