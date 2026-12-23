@@ -9,7 +9,7 @@ SOLO SIMULA: nunca envía órdenes. Los avisos llevan "[EN PRUEBA]".
 """
 import csv, datetime as dt, json, os, re, subprocess, sys, time, traceback, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import blog, btc_zonas, contexto, ia_gratis, letra_motor, mercado, nocturna, yahoo, zonas
+import blog, btc_zonas, contexto, ia_gratis, letra_motor, mercado, multi, nocturna, yahoo, zonas
 from datos import leer
 from letra_plan import REGLAS, UMBRAL_HERCULES, indicadores, plan
 from ntfy import enviar, hora_usuario
@@ -307,7 +307,7 @@ def subir(msg):
 
 def bucle():
     git("pull", "-q", "--rebase")  # un flujo que esperó en cola arranca con archivos viejos
-    t0, blog_t, fin, pendiente = time.time(), 0, False, False
+    t0, blog_t, fin, pendiente, fin_m = time.time(), 0, False, False, False
     while time.time() - t0 < 4.9 * 3600:
         h = dt.datetime.now(NY); hm = h.strftime("%H:%M"); cambio = False
         if hm >= "16:10" or not mercado.abierto(h.date().isoformat()):
@@ -315,6 +315,11 @@ def bucle():
         try:
             if not fin:
                 cambio, fin = pasada()
+        except (Exception, SystemExit):
+            traceback.print_exc()
+        try:
+            if not fin_m:  # oro, euro, yen y Nasdaq
+                c, fin_m = multi.pasada(); cambio |= c
         except (Exception, SystemExit):
             traceback.print_exc()
         try:
@@ -329,7 +334,7 @@ def bucle():
             print("Blog no disponible:", e)
         if cambio or pendiente:
             pendiente = not subir(f"Versión en prueba {h:%Y-%m-%d %H:%M} NY")
-        time.sleep(300 if fin else 30)
+        time.sleep(300 if fin and fin_m else 30)
 
 
 def comprobar():
@@ -338,6 +343,9 @@ def comprobar():
     print("noticias revisadas:", n["noticias"]["revisado"], "|", n["noticias"].get("ia") or n["noticias"].get("error"))
     print("agenda:", n["agenda_ok"], n["agenda"])
     print("velas de hoy:", len(yahoo.velas("NVDA", "1m", "1d", True)))
+    for m, c in multi.M.items():
+        n = multi.noticias(m); v = yahoo.velas(c["y"], "15m", "5d", True)
+        print(m, "| velas:", len(v), "| noticias revisadas:", n["revisado"], n["dir"], "fuerte" if n["fuerte"] else "", n["motivo"], "| ajuste:", round(multi.ajuste(m, v[-1]["close"]), 2))
     p = blog.entrada(blog.pagina(1, intentos=1, timeout=15)["entry"][0]); r, q = ia_gratis.entrada_blog(p["titulo"], p["texto"]); print("blog leído:", bool(r), "|", q)
     print("tema de ntfy configurado:", bool(os.environ.get("NTFY_TEMA")))
     if not os.path.exists(VISTOS): mirar_blog()

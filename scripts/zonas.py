@@ -26,12 +26,12 @@ def entrada(V,s,niveles,ini,fin,x,previas):
         t=v[0]+15
         if t<ini or t>fin: continue
         if any(a<=t<=b for a,b in x.get('veta',())): continue
-        i=n0+j; c=v[4]; e3,e9,e20,e50=(E[n][i] for n in(3,9,20,50)); tol=TOL*c
+        i=n0+j; c=v[4]; e3,e9,e20,e50=(E[n][i] for n in(3,9,20,50)); kv=x.get('k',1.); tol=TOL*kv*c; mst=TOL*max(kv,.4)*c   # k: cuanto se mueve el activo frente a NVDA (1 = NVDA)
         rec=V[max(0,j-2):j+1]
         zona=None
         if x.get('zona',1):   # el precio toco un nivel (soporte en largos, resistencia en cortos) en las ultimas 3 velas y lo respeto
             for q in niveles+([e50] if x.get('ema50',1) else []):
-                if 0<s*(c-q)<=x.get('cerca',CERCA)*c and any(abs((w[3] if s>0 else w[2])-q)<=tol for w in rec): zona=q if zona is None or abs(c-q)<abs(c-zona) else zona
+                if 0<s*(c-q)<=x.get('cerca',CERCA)*kv*c and any(abs((w[3] if s>0 else w[2])-q)<=tol for w in rec): zona=q if zona is None or abs(c-q)<abs(c-zona) else zona
             if zona is None: continue
         g=None
         if x.get('cruce',1) and s*(e3-e9)>0 and s*(c-e9)>0 and any(s*(E[3][k]-E[9][k])<=0 for k in range(max(0,i-3),i)): g='cruce 3/9'
@@ -41,7 +41,7 @@ def entrada(V,s,niveles,ini,fin,x,previas):
         lo,hi=banda(C,i)
         if x.get('bandas',1) and (c>=hi if s>0 else c<=lo): continue
         ext=min(w[3] for w in rec) if s>0 else max(w[2] for w in rec)
-        st=ext if s*(c-ext)>=TOL*c else c-s*TOL*c      # fase 1: extremo de la mecha; minimo 0,15 % para que el spread no pese
+        st=ext if s*(c-ext)>=mst else c-s*mst      # fase 1: extremo de la mecha; minimo 0,15 % para que el spread no pese
         d=abs(c-st)
         if d>x.get('max_riesgo',.02)*c: continue
         nv=sorted((q for q in niveles if s*(q-c)>0),key=lambda q:s*q)

@@ -24,6 +24,18 @@ Todo a la vez, y solo en un nivel exacto (`scripts/zonas.py`):
 
 Límites: no hay archivo de titulares antiguos. Para las noticias se usó el Hércules del propio autor en los 36 días que lo publicó y, en el resto, que NVDA se separara 2 puntos de SOXX. Datos fuertes: solo los de calendario fijo (ISM, confianza del consumidor) y la Fed. Noche: desde sep-2024. No se programaron la Ley Quero, las notas de Milton ni las lecturas fractales, porque el autor las decide a ojo, ni promediar pérdidas, porque choca con la Ley del 1 %.
 
+## Oro, EURUSD, USDJPY y Nasdaq (desde el 24-dic-2026)
+`scripts/multi.py`: mismas reglas que NVDA, con aviso de entrada y de salida. El autor no publica planes de estos mercados: se les aplica su método de NVDA. **[fijado]** Las distancias se escalan con el rango diario de cada mercado, y el día va de 18:00 a 17:00 de Nueva York. Noticia fuerte en contra (IA gratuita sobre titulares de las últimas 20 h): no se opera. Datos: futuros y divisas de Yahoo; el oro se pasa a contado (error de unos 3 USD).
+
+| Prueba 2021–2026 con fondos equivalentes, solo en zonas (cuenta de 5.000 USD, sin titulares) | Operaciones | Acierto | Resultado |
+|---|---|---|---|
+| Oro (GLD) | 113 | 58 % | +64 USD |
+| Nasdaq (QQQ) | 139 | 50 % | +58 USD |
+| Euro (FXE, 436 días con datos) | 21 | 38 % | −24 USD |
+| Yen (FXY, 790 días con datos) | 62 | 48 % | −19 USD |
+
+Ninguno demuestra ventaja: los intervalos incluyen el cero.
+
 ---
 # Versión anterior, sin exigir zona (se anota sin avisar)
 
