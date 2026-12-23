@@ -33,6 +33,9 @@ Twelve Data admite como máximo **8 consultas por minuto**. Si salta el límite,
    - lo nuevo del blog;
    - un recordatorio: es una interpretación mecánica, en estudio, y no es asesoramiento.
 
+### Contexto de mercado (añadido el 23-dic-2026; solo informa, no cambia la señal)
+Antes de escribir `noticias.json`, ejecutar `python3 scripts/contexto.py FECHA`: sector (SOXX, XSD), bonos, petróleo, futuros, dólar, sesión posterior al cierre (16:00–20:00) y titulares generales. Los titulares deciden qué buscar; Hércules se decide leyendo la noticia, no el titular. Falta la sesión nocturna (21:00–04:00): no hay fuente gratuita conectada.
+
 ## B. Evaluación de las 16:35 (lunes a viernes)
 
 1. `git pull`: trae `vivo.json` y `vivo_1m.csv` del vigilante. Si falta `vivo_1m.csv`, usar Twelve Data `get_time_series` con NVDA, 5min, de 09:30 a 16:00, y guardarlo en `data/diario/FECHA/nvda_5min.csv`. Comprobar que el resultado de `evaluar.py` coincide con los eventos de `vivo.json`: salen del mismo motor.

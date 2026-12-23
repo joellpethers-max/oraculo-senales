@@ -1,0 +1,253 @@
+{
+ "generado_ny": "2026-12-23 09:13",
+ "mercado": {
+  "SOXX": {
+   "nombre": "Semiconductores (SOXX)",
+   "precio": 138.76,
+   "hora_ny": "2026-12-23 09:13",
+   "cierre_previo": 140.61,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -1.32,
+   "dato_de_hoy": true
+  },
+  "XSD": {
+   "nombre": "Semiconductores (XSD)",
+   "precio": 437.49,
+   "hora_ny": "2026-12-22 19:15",
+   "cierre_previo": 432.59,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "SPY": {
+   "nombre": "S&P 500 (SPY)",
+   "precio": 728.791,
+   "hora_ny": "2026-12-23 09:13",
+   "cierre_previo": 728.7,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": 0.01,
+   "dato_de_hoy": true
+  },
+  "QQQ": {
+   "nombre": "Nasdaq 100 (QQQ)",
+   "precio": 668.12,
+   "hora_ny": "2026-12-23 09:13",
+   "cierre_previo": 669.19,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -0.16,
+   "dato_de_hoy": true
+  },
+  "AMD": {
+   "nombre": "AMD",
+   "precio": 468.95,
+   "hora_ny": "2026-12-23 09:13",
+   "cierre_previo": 475.64,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -1.41,
+   "dato_de_hoy": true
+  },
+  "MU": {
+   "nombre": "Micron",
+   "precio": 764.29,
+   "hora_ny": "2026-12-23 09:13",
+   "cierre_previo": 773.915,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -1.24,
+   "dato_de_hoy": true
+  },
+  "AVGO": {
+   "nombre": "Broadcom",
+   "precio": 384.52,
+   "hora_ny": "2026-12-23 09:13",
+   "cierre_previo": 388.94,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -1.14,
+   "dato_de_hoy": true
+  },
+  "TSM": {
+   "nombre": "TSMC",
+   "precio": 338.8,
+   "hora_ny": "2026-12-23 09:13",
+   "cierre_previo": 347.09,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -2.39,
+   "dato_de_hoy": true
+  },
+  "NQ=F": {
+   "nombre": "Futuro Nasdaq",
+   "precio": 27781.25,
+   "hora_ny": "2026-12-23 09:03",
+   "cierre_previo": 27814.5,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -0.12,
+   "dato_de_hoy": true
+  },
+  "ES=F": {
+   "nombre": "Futuro S&P",
+   "precio": 7386.25,
+   "hora_ny": "2026-12-23 09:03",
+   "cierre_previo": 7383.5,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": 0.04,
+   "dato_de_hoy": true
+  },
+  "^TNX": {
+   "nombre": "Bono EE. UU. 10 años (%)",
+   "precio": 5.024,
+   "hora_ny": "2026-12-23 08:58",
+   "cierre_previo": 5.01,
+   "fecha_cierre_previo": "2026-12-21",
+   "cambio_pct": 0.28,
+   "dato_de_hoy": true
+  },
+  "^VIX": {
+   "nombre": "VIX",
+   "precio": 17.27,
+   "hora_ny": "2026-12-23 08:58",
+   "cierre_previo": 17.0,
+   "fecha_cierre_previo": "2026-12-21",
+   "cambio_pct": 1.59,
+   "dato_de_hoy": true
+  },
+  "CL=F": {
+   "nombre": "Petróleo WTI",
+   "precio": 81.75,
+   "hora_ny": "2026-12-23 09:03",
+   "cierre_previo": 84.34,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -3.07,
+   "dato_de_hoy": true
+  },
+  "BZ=F": {
+   "nombre": "Petróleo Brent",
+   "precio": 88.74,
+   "hora_ny": "2026-12-23 09:03",
+   "cierre_previo": 93.9,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -5.5,
+   "dato_de_hoy": true
+  },
+  "DX-Y.NYB": {
+   "nombre": "Dólar (DXY)",
+   "precio": 106.426,
+   "hora_ny": "2026-12-23 09:03",
+   "cierre_previo": 106.16,
+   "fecha_cierre_previo": "2026-12-21",
+   "cambio_pct": 0.25,
+   "dato_de_hoy": true
+  },
+  "GC=F": {
+   "nombre": "Oro",
+   "precio": 3592.2,
+   "hora_ny": "2026-12-23 09:03",
+   "cierre_previo": 3607.3,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -0.42,
+   "dato_de_hoy": true
+  },
+  "BTC-USD": {
+   "nombre": "Bitcoin",
+   "precio": 46895.609,
+   "hora_ny": "2026-12-23 09:13",
+   "cierre_previo": 47983.52,
+   "fecha_cierre_previo": "2026-12-22",
+   "cambio_pct": -2.27,
+   "dato_de_hoy": true
+  },
+  "^N225": {
+   "nombre": "Nikkei",
+   "precio": 60196.629,
+   "hora_ny": "2026-12-23 01:30",
+   "cierre_previo": 61438.762,
+   "fecha_cierre_previo": "2026-12-21",
+   "cambio_pct": -2.02,
+   "dato_de_hoy": true
+  },
+  "^KS11": {
+   "nombre": "KOSPI",
+   "precio": 5223.44,
+   "hora_ny": "2026-12-23 01:00",
+   "cierre_previo": 5290.34,
+   "fecha_cierre_previo": "2026-12-21",
+   "cambio_pct": -1.26,
+   "dato_de_hoy": true
+  }
+ },
+ "posterior_al_cierre": {
+  "dia": "2026-12-22",
+  "maximo": 136.91,
+  "hora_maximo": "18:10",
+  "minimo": 134.7,
+  "hora_minimo": "16:00",
+  "ultimo": 135.88,
+  "hora_ultimo": "19:55",
+  "velas": 48,
+  "nota": "el corte de las 20:00 del blog es el último precio de esta sesión; aproximado si la última vela es anterior a las 19:55"
+ },
+ "sesion_nocturna": null,
+ "falta": [
+  "sesión nocturna 21:00-04:00 (sin fuente gratuita conectada)"
+ ],
+ "titulares": [
+  {
+   "hora_ny": "2026-12-23 08:50",
+   "medio": "Trefis",
+   "titulo": "Why Is AMD Stock Falling?",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/why-amd-stock-falling-135012680.html"
+  },
+  {
+   "hora_ny": "2026-12-23 08:47",
+   "medio": "24/7 Wall St.",
+   "titulo": "Forget Nvidia. This Stock Could Surprise Investors in 2027",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/forget-nvidia-stock-could-surprise-134747057.html"
+  },
+  {
+   "hora_ny": "2026-12-23 08:42",
+   "medio": "TIKR",
+   "titulo": "Warning for Nvidia: Schumer Calls Its $13 Billion Hugging Face Deal a Bid to Be “the Singular Dominant Force”",
+   "enlace": "https://finance.yahoo.com/technology/ai/articles/warning-nvidia-schumer-calls-13-134245541.html"
+  },
+  {
+   "hora_ny": "2026-12-23 08:33",
+   "medio": "24/7 Wall St.",
+   "titulo": "Trump Says the China Chip Bill Could Send Chip Stocks “Down Very Substantially.”",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/trump-says-china-chip-bill-133315249.html"
+  },
+  {
+   "hora_ny": "2026-12-23 08:33",
+   "medio": "TIKR",
+   "titulo": "Meta’s Muse Is “Rate Limited Literally on Cost to Serve.” Cheaper Chips Would Speed Meta’s Payoff",
+   "enlace": "https://finance.yahoo.com/technology/ai/articles/meta-muse-rate-limited-literally-133304736.html"
+  },
+  {
+   "hora_ny": "2026-12-23 08:13",
+   "medio": "24/7 Wall St.",
+   "titulo": "S&P Just Cut Nvidia’s Credit Rating, and It’s Not About the Money",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/p-just-cut-nvidia-credit-131316672.html"
+  },
+  {
+   "hora_ny": "2026-12-23 08:07",
+   "medio": "TIKR",
+   "titulo": "Navitas Semiconductor Just Gained 18% in a Month: Take Profits, or Buy More?",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/navitas-semiconductor-just-gained-18-130702780.html"
+  },
+  {
+   "hora_ny": "2026-12-23 06:12",
+   "medio": "Investing.com",
+   "titulo": "Trump says chip export bill will likely cause trade war: WSJ",
+   "enlace": "https://finance.yahoo.com/economy/policy/articles/trump-says-chip-export-bill-111200615.html"
+  },
+  {
+   "hora_ny": "2026-12-23 03:47",
+   "medio": "Investing.com",
+   "titulo": "Jefferies warns of growing U.S.-China friction in 2027, flags key investment risks",
+   "enlace": "https://finance.yahoo.com/economy/policy/articles/jefferies-warns-growing-u-china-084724436.html"
+  },
+  {
+   "hora_ny": "2026-12-22 16:34",
+   "medio": "Barchart",
+   "titulo": "Stocks Retreat as Chipmakers Fall on US Chip Export Restrictions",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/stocks-retreat-chipmakers-fall-us-213418379.html"
+  }
+ ]
+}
