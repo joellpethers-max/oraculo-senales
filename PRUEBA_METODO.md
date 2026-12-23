@@ -30,3 +30,6 @@ Ecosistema, puerta, stop, objetivos, tamaño (1 % y 2.500 USD por disparo) y seg
 - **Dojis (U3.2):** no se usan para entrar, por el resultado de la tabla.
 - **Coincidencia de récords (22-dic-2026):** en 569 noches coincidió 265 veces y acertó la dirección del día el 53 %, casi como una moneda. No se usa.
 - **Bitcoin, trailing de un tercio (U27):** 297 operaciones, sin mejora clara frente a la regla actual. No se cambia.
+
+## Clave de la IA gratuita
+Las noticias y el blog los lee una IA gratuita si existe el secreto `GROQ_API_KEY` o `GEMINI_API_KEY` (Settings → Secrets and variables → Actions). Sin clave, todo lo demás funciona, los avisos dicen "Noticias: SIN revisar" y Hércules queda en NO.

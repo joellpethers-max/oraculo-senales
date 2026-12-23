@@ -1,5 +1,5 @@
 """IA gratuita para lo que requiere leer: clasificar noticias (U2.2) y resumir el blog. Nunca decide sola una operación.
-Orden: GitHub Models (GITHUB_TOKEN del propio flujo, sin clave extra), Gemini (GEMINI_API_KEY) y Groq (GROQ_API_KEY)."""
+Orden: Groq (GROQ_API_KEY) y Gemini (GEMINI_API_KEY), secretos del repositorio. GitHub Models ya no da servicio (comprobado el 23-dic-2026)."""
 import json, os, re, urllib.error, urllib.request
 
 VALE = {"propio", "comun", "ruido"}
@@ -31,14 +31,11 @@ def pedir(texto, valida):
     """Devuelve (objeto, modelo) de la primera IA que conteste un JSON que pase `valida`; si ninguna, (None, errores)."""
     E, err = os.environ, []
     L = []
-    if E.get("MODELS_TOKEN"):
-        L += [("github:" + m, lambda m=m: _chat("https://models.github.ai/inference/chat/completions", E["MODELS_TOKEN"], m, texto))
-              for m in ("openai/gpt-4.1-mini", "openai/gpt-4o-mini", "meta/llama-3.3-70b-instruct")]
-    if E.get("GEMINI_API_KEY"):
-        L += [("gemini:" + m, lambda m=m: _gemini(E["GEMINI_API_KEY"], m, texto)) for m in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")]
     if E.get("GROQ_API_KEY"):
         L += [("groq:" + m, lambda m=m: _chat("https://api.groq.com/openai/v1/chat/completions", E["GROQ_API_KEY"], m, texto))
-              for m in ("openai/gpt-oss-120b", "llama-3.3-70b-versatile")]
+              for m in ("openai/gpt-oss-120b", "openai/gpt-oss-20b")]
+    if E.get("GEMINI_API_KEY"):
+        L += [("gemini:" + m, lambda m=m: _gemini(E["GEMINI_API_KEY"], m, texto)) for m in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")]
     for nombre, f in L:
         try:
             o = json.loads(re.search(r"\{.*\}", f(), re.S).group(0))
