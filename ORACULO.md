@@ -1,0 +1,50 @@
+# Señal principal de NVDA: el Oráculo calculado con las fórmulas del autor
+
+Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `scripts/oraculo_vivo.py` (proceso y avisos). **Solo señal y bitácora: nunca envía órdenes.**
+
+## Qué se descubrió
+- Sus medias 20/50/200 son **EMA de velas de 1 minuto**, no diarias. Con 12 tablas publicadas, la diferencia típica es de 0,002 a 0,02 USD.
+- Su "campana 9:31" es la **subasta de apertura**. Él publica el plan entre las 11:30 y las 14:30; aquí se calcula a las 9:31.
+- La dirección del plan principal coincide en **13 de 16** días de diciembre. En 2 de los otros 3 esta versión se abstiene. Ojo: la regla se dedujo mirando esos mismos días, así que solo los días nuevos dirán si acierta.
+
+## Reglas programadas
+| Regla | Fuente | Cómo se aplica |
+|---|---|---|
+| Tabla y escalera: tercios del 33 % (pre-mercado, oficial, extendido), tercios del gap, medias, imanes, bandas, SAR, Lechuga, Barrido, corte de las 20:00, giros extremos | Oráculos, dic-2026 | Unos 45 niveles exactos |
+| Sincronía de los dos ecosistemas (16:00 y pre-mercado) | Observación #1 | Fija el ticket #1 |
+| Exceso fuera de banda (%B > 100) sin sincronía | 18 y 21-dic-2026 | Ticket #1 corto |
+| Radar 3: posición en el rango extendido | Módulo 5 | ≤ 34 % corto, ≥ 66 % largo |
+| Mitad del rango: no operar | Postal 1467 | NO OPERAR |
+| Hércules SÍ | U2.2; 6 y 18-nov-2026 | Fija la dirección y anula el ticket contrario |
+| Tres bloques de noticias alineados (3/3) | Módulo 6; 10-nov-2026 | Igual que Hércules |
+| Sentimiento: sector (SOXX) y chips de Asia | Postal 1466 | Cuenta en el bloque común **[fijado]**: SOXX ±0,5 %, KOSPI ±1 % |
+| Dos tickets, principal y contingencia; ruptura confirmada de la parada | Módulo 7 | Cierre de 5 min más allá del máximo o mínimo del pre-mercado. El primero anula al otro (OCO) |
+| Stop detrás del siguiente nivel, por cierre de 5 min | Módulo 7 | Entre 0,25 % y 1,2 % **[fijado]** |
+| Cobrar la mitad en el objetivo 1 y stop a la entrada | Módulo 7, U4.4 | Sí |
+| Asegurar beneficio al cierre de la 3.ª vela | U3.3 | Si va ganando, cierra todo |
+| Nada en el ruido 9:30–9:45; volumen bajo tras las 11:30 | U27; 23-dic-2026 | Entradas de 9:45 a 11:30 |
+| Resultados de NVIDIA o decisión de la Fed | U27 | Día de resultados: no se opera. Fed: plano a las 13:55 |
+| Datos económicos fuertes | U2 | Sin entradas de 5 min antes a 15 después |
+| Coincidencia de récords | 22-dic-2026 | Anula el ticket contrario. Tolerancia de 0,1 % **[fijado]** |
+| 1 % de riesgo, 5.000 USD de techo, no gastar todo en un disparo, cortafuegos del 33 % | U4 | Sí |
+
+## Prueba con precios pasados (feb-2021 a dic-2026, costo del 0,02 %)
+| Versión | Operaciones | Acierto | Media por operación | Margen de error |
+|---|---|---|---|---|
+| Regla antigua | 617 | 54 % | −0,10 R | −0,19 a −0,00 |
+| Oráculo, solo ticket #1 | 525 | 66 % | +0,00 R | −0,08 a +0,09 |
+| **Oráculo, los dos tickets (la activa)** | 811 | 64 % | −0,01 R | −0,08 a +0,06 |
+| Igual, con el doble de costo | 811 | 61 % | −0,05 R | −0,12 a +0,03 |
+
+**Lectura: no demuestra que gane dinero.** Es más fiel y pierde menos que la regla antigua, pero el resultado es casi cero. La prueba no incluye noticias, resultados, Fed ni récords, porque no hay archivo fiable de todo ello.
+
+## Lo que NO está programado
+- **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.
+- **Objetivos 5 y 6 (promedio extendido):** no publica la fórmula y no se ha podido deducir.
+- **Notas de Milton, Ley Quero, efemérides y Coliseo (porcentaje de alcistas):** él mismo llama al Coliseo "solo psicológico"; las demás no tienen fórmula pública.
+- **Trailing por ATR y spread menor del 10 % del stop (U27):** el primero choca con la 3.ª vela; para el segundo no hay fuente gratuita de compra y venta.
+- **Escalar o promediar la posición:** choca con la Ley del 1 %.
+
+## Comparación diaria con el autor
+| Fecha | Dirección propia | Dirección del autor | Diferencia máxima en medias |
+|---|---|---|---|

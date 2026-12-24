@@ -35,6 +35,8 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.prueba == 'si' }}
         env:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          ALPACA_ID: ${{ secrets.ALPACA_ID }}
+          ALPACA_SECRETO: ${{ secrets.ALPACA_SECRETO }}
         run: python3 scripts/ntfy.py texto "Prueba desde GitHub Actions" "El vigilante en la nube funciona y lee tu tema secreto."
       - name: ¿Está corriendo el vigilante continuo?
         id: continuo
@@ -45,6 +47,8 @@ jobs:
         if: ${{ steps.continuo.outputs.n == '0' }}
         env:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          ALPACA_ID: ${{ secrets.ALPACA_ID }}
+          ALPACA_SECRETO: ${{ secrets.ALPACA_SECRETO }}
         run: python3 scripts/vigilante.py
       - name: Guardar estado (auditoría)
         if: ${{ always() && steps.continuo.outputs.n == '0' }}

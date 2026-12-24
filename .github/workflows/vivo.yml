@@ -28,6 +28,8 @@ jobs:
       - name: Vigilar NVDA y BTC en continuo
         env:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          ALPACA_ID: ${{ secrets.ALPACA_ID }}
+          ALPACA_SECRETO: ${{ secrets.ALPACA_SECRETO }}
         run: |
           git config user.name "vigilante-bot"
           git config user.email "vigilante-bot@users.noreply.github.com"

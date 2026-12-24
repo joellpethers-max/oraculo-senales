@@ -9,7 +9,7 @@ SOLO SIMULA: nunca envía órdenes. Los avisos llevan "[EN PRUEBA]".
 """
 import csv, datetime as dt, json, os, re, subprocess, sys, time, traceback, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import blog, btc_zonas, contexto, ia_gratis, letra_motor, mercado, multi, nocturna, yahoo, zonas
+import blog, btc_zonas, contexto, ia_gratis, letra_motor, mercado, multi, nocturna, oraculo_vivo, yahoo, zonas
 from datos import leer
 from letra_plan import REGLAS, UMBRAL_HERCULES, indicadores, plan
 from ntfy import enviar, hora_usuario
@@ -35,6 +35,10 @@ def guardar(r, o):
 
 
 def avisar(titulo, cuerpo, prio=3):
+    if titulo.startswith("Blog"):
+        return oraculo_vivo.avisar(titulo, cuerpo, prio)
+    if oraculo_vivo.activo(dt.datetime.now(NY).date().isoformat()):
+        return True  # desde que manda el Oráculo, la versión ZONAS de NVDA solo se anota
     try:
         enviar("[EN PRUEBA] " + titulo, cuerpo, ["test_tube"], prio); return True
     except (Exception, SystemExit) as e:
@@ -302,7 +306,7 @@ def git(*a):
 
 
 def subir(msg):
-    git("add", "-A", "--", *[p for p in ("data/prueba", "PRUEBA.md") if os.path.exists(os.path.join(RAIZ, p))])
+    git("add", "-A", "--", *[p for p in ("data/prueba", "data/oraculo", "PRUEBA.md") if os.path.exists(os.path.join(RAIZ, p))])
     if git("diff", "--cached", "--quiet").returncode:
         git("commit", "-q", "-m", msg)
     for i in range(5):
@@ -316,14 +320,19 @@ def subir(msg):
 
 def bucle():
     git("pull", "-q", "--rebase")  # un flujo que esperó en cola arranca con archivos viejos
-    t0, blog_t, fin, pendiente, fin_m = time.time(), 0, False, False, False
+    t0, blog_t, fin, pendiente, fin_m, fin_o = time.time(), 0, False, False, False, False
     while time.time() - t0 < 4.9 * 3600:
         h = dt.datetime.now(NY); hm = h.strftime("%H:%M"); cambio = False
         if hm >= "16:10" or not mercado.abierto(h.date().isoformat()):
             break
         try:
+            if not fin_o:  # la señal principal va primero
+                cambio, fin_o = oraculo_vivo.pasada()
+        except (Exception, SystemExit):
+            traceback.print_exc()
+        try:
             if not fin:
-                cambio, fin = pasada()
+                c, fin = pasada(); cambio |= c
         except (Exception, SystemExit):
             traceback.print_exc()
         try:
@@ -337,13 +346,13 @@ def bucle():
         except (Exception, SystemExit) as e:
             print("BTC en prueba:", e)
         try:
-            if time.time() - blog_t > 1800:
+            if time.time() - blog_t > 600:
                 blog_t = time.time(); cambio |= mirar_blog()
         except (Exception, SystemExit) as e:
             print("Blog no disponible:", e)
         if cambio or pendiente:
             pendiente = not subir(f"Versión en prueba {h:%Y-%m-%d %H:%M} NY")
-        time.sleep(300 if fin and fin_m else 30)
+        time.sleep(300 if fin and fin_m and fin_o else 20)
 
 
 def comprobar():
@@ -351,6 +360,7 @@ def comprobar():
     n = preparar(dt.datetime.now(NY).date().isoformat())
     print("noticias revisadas:", n["noticias"]["revisado"], "|", n["noticias"].get("ia") or n["noticias"].get("error"))
     print("agenda:", n["agenda_ok"], n["agenda"])
+    print("bloques:", n["noticias"].get("bloques"), "| clave de Alpaca:", bool(os.environ.get("ALPACA_ID")))
     print("velas de hoy:", len(yahoo.velas("NVDA", "1m", "1d", True)))
     for m, c in multi.M.items():
         n = multi.noticias(m); v = yahoo.velas(c["y"], "15m", "5d", True)
@@ -363,7 +373,9 @@ def comprobar():
 
 
 if __name__ == "__main__":
-    if "--comprobar" in sys.argv:
+    if "--blog" in sys.argv:
+        mirar_blog()
+    elif "--comprobar" in sys.argv:
         git("pull", "-q", "--rebase"); comprobar()
     elif "--una" in sys.argv:
         git("pull", "-q", "--rebase")

@@ -71,9 +71,12 @@ def senal(fecha, prefijo=""):
     s = json.load(open(os.path.join(RAIZ, "data/diario", fecha, "senal.json")))
     n, b = s["nvda"], s["btc"]
     L = [f"NVDA: {n['decision']}"]
-    if n.get("plan1"):
+    nuevo = fecha >= CFG["oraculo"]["activo_desde"]
+    if nuevo:
+        L = [f"NVDA: los tickets del Oráculo llegan a las {hora_usuario('09:31')}, con el precio real de apertura."]
+    elif n.get("plan1"):
         L.append(fmt_plan(n["plan1"]))
-    L += [f"Ecosistema {n['ecosistema']['estado']} · Hércules {n['hercules']['estado']}"] + n.get("motivos", [])
+    L += [] if nuevo else [f"Ecosistema {n['ecosistema']['estado']} · Hércules {n['hercules']['estado']}"] + n.get("motivos", [])
     L += ["", f"BTC: {b['decision']}"]
     if b.get("plan1"):
         L.append(fmt_plan(b["plan1"], "BTC"))
@@ -82,6 +85,8 @@ def senal(fecha, prefijo=""):
         L += ["", "Triángulos semanales: " + ", ".join(tri)]
     import mercado
     L += ["", f"Plano {hora_usuario(mercado.horas(fecha)[1])}. Solo estudio, no asesoramiento."]
+    if nuevo:
+        return enviar(f"{prefijo}Señal {fecha}: BTC {b['decision']}", "\n".join(L), ["chart_with_upwards_trend"], 3, f"{REPO}/senales/{fecha}.md")
     tag = "chart_with_downwards_trend" if "CORTO" in n["decision"] else "chart_with_upwards_trend" if "COMPRAR" in n["decision"] else "pause_button"
     return enviar(f"{prefijo}Señal {fecha}: NVDA {n['decision']}", "\n".join(L), [tag], 4, f"{REPO}/senales/{fecha}.md")
 
@@ -91,7 +96,8 @@ def resumen(fecha):
     hoy = [f for f in filas if f["fecha"] == fecha and f["plan"] == "1"]
     ops = [f for f in filas if f["plan"] == "1" and f["disparo"] == "si"]
     R = [float(f["resultado_R"]) for f in ops]
-    L = [f"{f['activo']}: {f['decision']} · {f['disparo']} · {f['salida']} · {f['resultado_R']} R ({f['resultado_usd'] or 0} USD)" for f in hoy] or ["Sin filas para hoy"]
+    viejo = " (regla antigua)" if fecha >= CFG["oraculo"]["activo_desde"] else ""
+    L = [f"{f['activo']}{viejo if f['activo'] == 'NVDA' else ''}: {f['decision']} · {f['disparo']} · {f['salida']} · {f['resultado_R']} R ({f['resultado_usd'] or 0} USD)" for f in hoy] or ["Sin filas para hoy"]
     gan = sum(1 for r in R if r > 0)
     L += ["", f"Acumulado: {len(ops)} operaciones · acierto {gan}/{len(ops)} ({(gan / len(ops) * 100 if ops else 0):.0f}%, meta 65%) · {sum(R):.2f} R"]
     if len(ops) < 30:

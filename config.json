@@ -71,5 +71,12 @@
     "nota": "Calendario oficial de la NYSE. Revisar cada diciembre para el año siguiente."
   },
   "fraccion_por_disparo": 0.5,
+  "oraculo": {
+    "activo_desde": "2026-12-28",
+    "resultados_nvda": ["2027-02-24"],
+    "tolerancia_record_pct": 0.1,
+    "costo_pct": 0.02,
+    "nota": "Señal principal de NVDA (oraculo.py), pedida por el usuario el 24-dic-2026. resultados_nvda: fechas estimadas (FMP), se revisan cada mañana; sin una fecha futura no se opera."
+  },
   "nota_reglas": "Ejecución de NVDA (no perseguir, stop por cierre de 5 min, trailing EMA 9, tamaño con riesgo real), fraccionar (50% del techo por disparo), cortafuegos 33% y +1% mensual: aprobados por el usuario el 2026-12-14."
 }

@@ -1,5 +1,7 @@
 # Manual destilado: *Invertir en América*
 
+> **Desde el 28-dic-2026 la señal de NVDA sigue `ORACULO.md`**, pedida por el usuario el 24-dic-2026. La sección B de este manual (medias diarias y puerta a las 9:20) queda como regla antigua, solo para comparar.
+
 Resume las reglas del blog invertirenamerica.blogspot.com (3.851 entradas, de nov-2011 a dic-2026, guardadas en `data/blog/posts.jsonl.gz`) y explica cómo las aplica el código. Lo que el blog deja a criterio del autor se ha fijado con un número concreto, marcado con **[fijado]**, para que la señal sea reproducible. Cada número fijado se puede cambiar en `config.json`.
 
 ## A. Reglamento central (Unidades 1 a 5, "Handbook & Canvas Operativo", 29-oct-2026)

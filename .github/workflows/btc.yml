@@ -29,6 +29,14 @@ jobs:
         env:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
         run: python3 scripts/btc_vigilante.py
+      - name: Entradas nuevas del blog (todos los días)
+        if: ${{ steps.continuo.outputs.n == '0' }}
+        continue-on-error: true
+        env:
+          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 scripts/prueba.py --blog
       - name: Guardar estado
         if: ${{ always() && steps.continuo.outputs.n == '0' }}
         run: |

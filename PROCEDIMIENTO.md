@@ -7,18 +7,20 @@ Twelve Data admite como máximo **8 consultas por minuto**. Si salta el límite,
 ## A. Señal de las 9:20 (lunes a viernes)
 
 0. **Si ya existe `data/diario/FECHA/senal.json` con `"origen": "respaldo automático..."`** (Claude llegó después de las 9:27 NY), **no se regenera la señal**: el vigilante ya la está aplicando. Solo se añade el "Contexto" (blog y noticias) a `senales/FECHA.md`. Si el triaje encuentra un Hércules en contra, se avisa por ntfy con el título "Aviso de Claude", sin cambiar el plan.
+0a. **Señal principal de NVDA desde el 28-dic-2026: el Oráculo (`ORACULO.md`)**, que sale solo a las 9:31 desde `prueba.yml`. A las 9:20 Claude prepara lo que ese proceso lee y lo sube **antes de las 9:30**: `noticias.json` (con `bloques`) y `nocturna.json`. Comprobar `config.json` → `oraculo.resultados_nvda` con FMP (`earnings-company`, NVDA) y corregir la fecha si cambió. Comprobar que `prueba.yml` está corriendo; si no, `gh workflow run prueba.yml -R joellpethers-max/oraculo-senales --ref main`. La señal de `senal.py` para NVDA se sigue generando solo como comparación: al usuario se le da la del Oráculo.
 0b. **Vigilante en marcha:** `gh run list -R joellpethers-max/oraculo-senales --workflow vivo.yml --status in_progress` y `--status queued`. Si no hay ninguno, lanzarlo con `gh workflow run vivo.yml -R joellpethers-max/oraculo-senales --ref main` (los crons de GitHub pueden no llegar; cada turno lanza el siguiente él mismo).
 1. **¿Hay mercado hoy?** Si es festivo de la NYSE, solo se hacen los pasos de Bitcoin y del blog, y se avisa de que no hay sesión.
 2. **Blog:** `python3 scripts/blog.py`, luego leer `data/blog/nuevas.md`.
    - Resumir en 3 a 6 viñetas lo que aporta cada entrada nueva: reglas, niveles, cambios en el método.
-   - Si una entrada **cambia una regla** del MANUAL, proponer el cambio al usuario. **No se edita `MANUAL.md` ni `config.json` sin su aprobación**, para que la bitácora mida siempre la misma regla.
+   - Si una entrada **cambia o añade una regla** (el usuario pidió el 24-dic-2026 que el bot se actualice con lo nuevo del blog): si la regla es literal y tiene números suficientes, programarla, probarla con el historial, anotarla en `ORACULO.md` con fecha y enlace, y avisar al usuario de qué cambió. Si es ambigua o le falta un número, **no inventarlo**: preguntarle. Nunca se tocan el riesgo del 1 %, el techo de capital ni "solo señal" sin su aprobación expresa.
 3. **Datos de NVDA:** Twelve Data `get_time_series` con NVDA, 1day y outputsize 5. Guardar con
    `python3 scripts/datos.py guardar data/mercado/NVDA_1day.csv` (pasando el texto por stdin con un heredoc).
 4. **Pre-mercado:** `python3 scripts/yahoo.py premercado FECHA`. Guarda las velas de 5 minutos desde las 4:00, la Lechuga (máximo), el Barrido (mínimo) y el precio de la última vela cerrada en `premercado.json`. Si Yahoo falla, usar como respaldo FMP `aftermarket-quote` (media de bid y ask), que solo da el precio.
 5. **Noticias (Unidad 2):** Twelve Data `get_company_news` de NVDA, más la agenda macro de la semana (`https://nfs.faireconomy.media/ff_calendar_thisweek.json`, solo eventos USD de impacto alto).
    - Clasificar cada titular de Mundo 1 (ayer 14:00–23:59) y Mundo 2 (hoy 00:01–09:20) como **propio**, **común** o **ruido**.
    - Escribir `data/diario/FECHA/noticias.json`:
-     `{"hercules": "SI"|"NO", "direccion": "alcista"|"bajista"|null, "propio": [...], "comun": [...], "ruido": [...], "macro_hoy": [...]}`
+     `{"hercules": "SI"|"NO", "direccion": "alcista"|"bajista"|null, "propio": [...], "comun": [...], "ruido": [...], "macro_hoy": [...], "bloques": {"propio": 1|0|-1, "comun": 1|0|-1, "ruido": 1|0|-1}}`
+     `bloques` = sentido de cada grupo (1 alcista, −1 bajista, 0 neutro o dudoso). Hércules = SI o los tres iguales **fijan la dirección** del ticket principal.
    - **Hércules = SI** solo con un fundamento propio que separe a NVDA de su sector. En la duda, **NO**.
 6. **Señal:** `python3 scripts/senal.py FECHA`. Genera `senales/FECHA.md` y `data/diario/FECHA/senal.json`.
 7. **Añadir a `senales/FECHA.md`** una sección **"Contexto"** con:
@@ -48,9 +50,10 @@ Antes de escribir `noticias.json`, ejecutar `python3 scripts/contexto.py FECHA`:
    - qué decía el Plan #1 del blog;
    - qué pasó en el mercado.
 5. Triángulos: Twelve Data 1week con outputsize 1 para AMD, AVGO, MU, TSM, AAPL, MSFT y TSLA (7 consultas; esperar 1 minuto si hace falta). Guardar cada uno en `data/mercado/<SIM>_1week.csv`.
+5b. **Comparar el Oráculo propio con el publicado:** `data/oraculo/FECHA.json` (tabla, dirección y tickets) frente a la entrada del día. Anotar en `ORACULO.md` si coincidió la dirección, y revisar la fórmula si la tabla se separa más de 0,10 USD.
 6. `git add -A && git commit -m "Evaluación FECHA" && git push`. Si `vivo.json` ya contiene `"bitacora"`, el vigilante ya anotó el día y envió el resumen: **no se reenvía**. En ese caso solo se añade la comparación con el blog. Si no lo contiene, `python3 scripts/ntfy.py resumen FECHA`.
 7. **Responder al usuario** con:
-   - el resultado del día en R y en USD;
+   - el resultado del día en R y en USD (NVDA: `data/oraculo/bitacora.csv`);
    - el acumulado de `BITACORA.md`: acierto frente al 65 % exigido y R total;
    - el aviso: con menos de 30 operaciones, la muestra no demuestra nada.
 
@@ -70,4 +73,4 @@ Automatismos sin Claude:
 ## Reglas permanentes
 - **Nunca** enviar órdenes ni conectar un bróker. Solo señal y bitácora.
 - No inventar datos. Si falta un dato, la señal lo dice; con datos insuficientes, la decisión es NO OPERAR.
-- No cambiar parámetros sin aprobación del usuario.
+- Cambios de reglas: solo los que publique el blog, según el paso A.2. Cualquier otro parámetro, con aprobación del usuario.

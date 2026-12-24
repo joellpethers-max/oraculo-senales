@@ -30,7 +30,33 @@ def velas(simbolo, intervalo="5m", rango="1d", prepost=True, ahora=None):
             continue
         out.append({"datetime": t.strftime("%Y-%m-%d %H:%M:%S"), "open": q["open"][i], "high": q["high"][i],
                     "low": q["low"][i], "close": q["close"][i], "volume": float(q["volume"][i] or 0)})
-    return out
+    return completar(out, minutos, prepost, ahora) if simbolo == "NVDA" and minutos <= 30 else out
+
+
+def completar(out, n, prepost, ahora):
+    """Si Yahoo se queda atrás más de 10 min en NVDA, añade lo que falte con los DATOS de Alpaca (nunca órdenes).
+    sip: todas las bolsas con 15 min de retraso; iex: el último cuarto de hora."""
+    import mercado
+    f, hm = ahora.strftime("%Y-%m-%d"), ahora.strftime("%H:%M"); ult = out[-1]["datetime"] if out else ""
+    tope = min(ahora, ahora.replace(hour=16, minute=0, second=0, microsecond=0)); ini = "04:00" if prepost else "09:30"
+    if not mercado.abierto(f) or hm < ("04:20" if prepost else "09:40") or ult >= (tope - dt.timedelta(minutes=10 + n)).strftime("%Y-%m-%d %H:%M:%S"):
+        return out
+    try:
+        import nocturna
+        a = dt.datetime.fromisoformat(f"{f} {ini}").replace(tzinfo=NY); z = ahora.replace(tzinfo=NY); m = z - dt.timedelta(minutes=16); V = {}
+        for x, y, feed in ((a, min(m, z), "sip"), (max(a, m - dt.timedelta(minutes=1)), z, "iex")):
+            for b in nocturna.barras(x, y, feed) if y > x else []:
+                V.setdefault(dt.datetime.fromisoformat(b["t"].replace("Z", "+00:00")).astimezone(NY).replace(tzinfo=None), b)
+        G = {}
+        for t in sorted(V):
+            k = t.replace(minute=t.minute // n * n, second=0); b = V[t]
+            if k.strftime("%Y-%m-%d %H:%M:%S") <= ult or k + dt.timedelta(minutes=n) > ahora: continue
+            g = G.setdefault(k, {"datetime": k.strftime("%Y-%m-%d %H:%M:%S"), "open": b["o"], "high": b["h"], "low": b["l"], "close": b["c"], "volume": 0.})
+            g["high"] = max(g["high"], b["h"]); g["low"] = min(g["low"], b["l"]); g["close"] = b["c"]; g["volume"] += b["v"]
+        if G: print(f"Yahoo atrasado (último {ult}): {len(G)} velas añadidas de Alpaca")
+        return [x for x in out if x["datetime"][:10] == f or n * len(out) > 960 or not G] + [G[k] for k in sorted(G)]
+    except Exception as e:
+        print("Yahoo atrasado y Alpaca no disponible:", str(e)[:120]); return out
 
 
 def diario(simbolo="NVDA", hasta=None):

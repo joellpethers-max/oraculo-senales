@@ -18,6 +18,7 @@ from datos import escribir, agrupar
 from motor import eventos
 from ntfy import enviar, hora_usuario, REPO
 import yahoo, blog, mercado
+from ntfy import CFG
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NY = ZoneInfo("America/New_York")
@@ -105,6 +106,7 @@ def main(ahora=None):
     ahora = ahora or dt.datetime.now(NY).replace(tzinfo=None, second=0, microsecond=0)
     fecha = ahora.date().isoformat()
     hm = ahora.strftime("%H:%M")
+    callar = fecha >= CFG["oraculo"]["activo_desde"]  # la regla antigua de NVDA solo se anota: avisa oraculo_vivo.py
     if not mercado.abierto(fecha):
         print("Mercado cerrado (fin de semana o festivo NYSE)"); return False
     limite, plano = mercado.horas(fecha)
@@ -138,7 +140,7 @@ def main(ahora=None):
     if p and vivo.get("plan") and vivo["plan"] != p:
         if any(k.startswith("entrada@") for k in vivo["notificados"]):
             p = vivo["plan"]
-        elif avisar("🔄 Plan actualizado", f"Nuevo plan NVDA: {p['direccion'].upper()} si vela 5m cierra "
+        elif callar or avisar("🔄 Plan actualizado", f"Nuevo plan NVDA: {p['direccion'].upper()} si vela 5m cierra "
                     f"{'>' if p['direccion'] == 'largo' else '<'} {p['puerta']} · Stop {p['stop']} · O1 {p['objetivo1']} · O2 {p['objetivo2']}", ["arrows_counterclockwise"], 4):
             vivo["plan"] = p; cambios = True
         else:
@@ -178,7 +180,7 @@ def main(ahora=None):
                       f"Solo se entra si una vela posterior cierra entre la puerta y 1R antes de las {hora_usuario(limite)}.")
         else:
             cuerpo = f"NVDA {e['precio']} a las {hora_usuario(e['hora'])}"
-        if not avisar(titulo, cuerpo, ["rotating_light"] if prio == 5 else None, prio, f"{REPO}/data/diario/{fecha}/vivo.json"):
+        if not callar and not avisar(titulo, cuerpo, ["rotating_light"] if prio == 5 else None, prio, f"{REPO}/data/diario/{fecha}/vivo.json"):
             break  # ntfy caído: se reintenta en la próxima pasada, pero el resto (estado, bitácora) sigue
         vivo["notificados"].append(clave); cambios = True
         guardar(ruta_vivo, vivo, True)  # guardado tras cada aviso: si algo falla después, no se repite

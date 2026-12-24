@@ -67,12 +67,13 @@ def noticias(titulares):
     if o is None:
         return {"revisado": False, "error": quien, "propio": [], "comun": [], "ruido": [], "direccion": None}
     r = {"revisado": True, "ia": quien, "propio": [], "comun": [], "ruido": []}
-    votos = 0
+    votos = 0; bl = {"propio": 0, "comun": 0, "ruido": 0}
     for x in o["items"]:
+        bl[x["clase"]] += {"alcista": 1, "bajista": -1}.get(x.get("efecto"), 0)
         r[x["clase"]].append(T[x["n"]]["titulo"])
         if x["clase"] == "propio":
             votos += {"alcista": 1, "bajista": -1}.get(x.get("efecto"), 0)
-    r["ruido"] = len(r["ruido"])
+    r["ruido"] = len(r["ruido"]); r["bloques"] = {k: (v > 0) - (v < 0) for k, v in bl.items()}  # sentido de cada bloque (Módulo 6 del Oráculo)
     r["direccion"] = "alcista" if votos > 0 else "bajista" if votos < 0 else None
     return r
 
