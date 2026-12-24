@@ -18,7 +18,7 @@ CAMPOS = ["fecha", "mercado", "decision", "noticias", "hora_entrada", "entrada",
 M = {"XAUUSD": dict(y="GC=F", dec=2, pais={"USD"}, q=("gold price", "gold bullion fed"), nom="el precio del oro (XAUUSD)", clave=r"gold|bullion|fed\b|inflation|dollar|treasur|war|iran", lote=100),
      "EURUSD": dict(y="EURUSD=X", dec=5, pais={"USD", "EUR"}, q=("euro dollar", "ECB euro"), nom="el par EURUSD (euro frente al dólar)", clave=r"euro|ecb|dollar|fed\b|inflation", lote=100000),
      "USDJPY": dict(y="JPY=X", dec=3, pais={"USD", "JPY"}, q=("yen dollar", "Bank of Japan"), nom="el par USDJPY (sube si el yen se debilita)", clave=r"yen|japan|boj|dollar|fed\b", lote=100000),
-     "NASDAQ": dict(y="NQ=F", dec=2, pais={"USD"}, q=("nasdaq futures", "stock market today"), nom="el índice Nasdaq 100", clave=r"nasdaq|stocks|futures|fed\b|tech|nvidia|tariff", lote=1)}
+     "NASDAQ": dict(y="NQ=F", dec=2, pais={"USD"}, q=("nasdaq 100 stocks", "stock market today wall street"), nom="el índice Nasdaq 100", clave=r"nasdaq|stocks|stock market|futures|fed\b|wall street|tariff|chip", lote=1)}
 MIN = lambda h: int(h[:2]) * 60 + int(h[3:5])
 HORA = lambda m: f"{m // 60:02d}:{m % 60:02d}"
 
@@ -70,7 +70,7 @@ def noticias(m):
         try:
             x = urllib.request.urlopen(urllib.request.Request("https://news.google.com/rss/search?" + urllib.parse.urlencode(dict(q=q + " when:1d", hl="en-US", gl="US", ceid="US:en")), headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()
             for n in ET.fromstring(x).findall(".//item")[:40]:
-                t = n.findtext("title")
+                t = re.sub(r"\s+-\s+[^-]+$", "", n.findtext("title"))  # sin el nombre del medio
                 if parsedate_to_datetime(n.findtext("pubDate")) >= desde and re.search(M[m]["clave"], t, re.I) and t not in T: T.append(t)
         except Exception as e:
             print("titulares Google", m, e)
@@ -141,8 +141,9 @@ def pasada(ahora=None, avisa=avisar):
         try: dia["agenda"] = agenda(fecha); dia["agenda_ok"] = True
         except Exception as e: dia["agenda"] = []; dia["agenda_ok"] = False; print("agenda", e)
     for m in M:
-        if m in dia["m"]: continue
-        dia["m"][m] = {"noticias": noticias(m)}
+        x = dia["m"].get(m)
+        if x and (x["noticias"]["revisado"] or hm >= "09:31" or x.get("intentos", 1) >= 6): continue  # reintenta si la IA estaba saturada
+        dia["m"][m] = {"noticias": noticias(m), "intentos": (x or {}).get("intentos", 0) + 1}
     fin = hm >= "16:05"
     if hm >= "09:31":
         for m, x in dia["m"].items():
