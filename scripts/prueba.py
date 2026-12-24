@@ -188,6 +188,9 @@ def anotar(fecha, dia, ultimo):
     return f
 
 
+FALLOS = {}
+
+
 def mirar_blog():
     """Entradas nuevas: resumen solo por ntfy; en el repositorio público, título y enlace."""
     E = [blog.entrada(e) for e in blog.pagina(1, intentos=1, timeout=15).get("entry", [])]
@@ -197,6 +200,10 @@ def mirar_blog():
     ya = {x["url"] for x in v}; nuevas = [p for p in reversed(E) if p["url"] not in ya][:4]
     for p in nuevas:
         r, quien = ia_gratis.entrada_blog(p["titulo"], p["texto"])
+        if not r:  # IA saturada: no se da por vista; se reintenta en la próxima ronda, hasta 3 veces
+            FALLOS[p["url"]] = FALLOS.get(p["url"], 0) + 1
+            if FALLOS[p["url"]] < 3:
+                print("blog sin leer, se reintentará:", quien[:150]); break
         x = {"url": p["url"], "titulo": p["titulo"], "fecha": p["fecha"], "leida_por_ia": bool(r)}
         por_titulo = bool(re.search(r"\b(regla|reglas|unidad|gu[ií]a|manual|ley|reglamento|estrategia)\b", p["titulo"], re.I))  # no depende de la IA
         if r:
@@ -229,6 +236,8 @@ def pasada(ahora=None, velas=None):
     cambio = False
     if "previo" not in dia:
         dia["previo"] = preparar(fecha); guardar(ruta, dia); cambio = True
+    elif hm < "09:31" and dia.get("intentos", 1) < 6 and not (dia["previo"]["noticias"]["revisado"] and dia["previo"]["agenda_ok"]):
+        dia["previo"] = preparar(fecha); dia["intentos"] = dia.get("intentos", 1) + 1; guardar(ruta, dia); cambio = True
     if hm < "09:31":
         return cambio, False
     limite, plano = mercado.horas(fecha)
@@ -346,6 +355,7 @@ def comprobar():
     for m, c in multi.M.items():
         n = multi.noticias(m); v = yahoo.velas(c["y"], "15m", "5d", True)
         print(m, "| velas:", len(v), "| noticias revisadas:", n["revisado"], n["dir"], "fuerte" if n["fuerte"] else "", n["motivo"], "| ajuste:", round(multi.ajuste(m, v[-1]["close"]), 2))
+    time.sleep(61)  # cupo por minuto de la IA gratuita
     p = blog.entrada(blog.pagina(1, intentos=1, timeout=15)["entry"][0]); r, q = ia_gratis.entrada_blog(p["titulo"], p["texto"]); print("blog leído:", bool(r), "|", q)
     print("tema de ntfy configurado:", bool(os.environ.get("NTFY_TEMA")))
     if not os.path.exists(VISTOS): mirar_blog()
