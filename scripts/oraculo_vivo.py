@@ -57,12 +57,13 @@ def tramos(V, fecha, noche):
     d = {ant: [], fecha: []}
     for v in V:
         if v["datetime"][:10] in d: d[v["datetime"][:10]].append(f(v))
-    A, H = d[ant], d[fecha]; reg = [v for v in H if 570 <= v[0] < 960]; pre = [v for v in H if 240 <= v[0] < 570]
-    antes = [f(v) for v in V if v["datetime"][:10] < fecha]
-    ra = [v for v in A if 570 <= v[0] < 960]; N = [[0, noche[1], noche[0], noche[1], noche[1]]] if noche else None
+    A, H = d[ant], d[fecha]; reg = [v for v in H if 570 <= v[0] < mercado.fin_sesion(fecha)]; pre = [v for v in H if 240 <= v[0] < 570]
+    antes = [f(v) for v in V if v["datetime"][:10] < fecha]; c = mercado.fin_sesion(ant)  # con cierre anticipado, «las 16:00» son las 13:00 (comprobado con su tabla del 30-nov-2026)
+    ra = [v for v in A if 570 <= v[0] < c]; sr = [f(v) for v in V if v["datetime"][:10] < fecha and 570 <= MIN(v["datetime"][11:16]) < mercado.fin_sesion(v["datetime"][:10])]
+    N = [[0, noche[1], noche[0], noche[1], noche[1]]] if noche else None
     if len(ra) < 180 or len(pre) < 60 or not reg or reg[0][0] != 570 or pre[-1][0] < 565:  # sin el final del pre-mercado la tabla no vale
         return None, reg, pre
-    T = oraculo.tabla(ra, [v for v in A if 960 <= v[0] < 1200], N, pre, reg[0][1], [v for v in antes if 570 <= v[0] < 960][-1200:], (antes + pre)[-1200:])
+    T = oraculo.tabla(ra, [v for v in A if c <= v[0] < 1200], N, pre, reg[0][1], sr[-1200:], (antes + pre)[-1200:])
     return T, reg, pre
 
 
@@ -139,6 +140,10 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
             if hm >= "09:45" and "sin_datos" not in dia["avisos"] and avisa("NVDA: sin datos, no operar", "Faltan velas de hoy. Se sigue intentando; si llegan, sale el plan.", 4):
                 dia["avisos"].append("sin_datos"); os.makedirs(BASE, exist_ok=True); json.dump(dia, open(ruta, "w"), ensure_ascii=False, indent=1); return True, False
             return False, hm > "16:05"
+        if prep is None and hm < "09:44":  # sin agenda se espera: hasta las 9:45 no se entra
+            import prueba
+            try: prueba.agenda(fecha)
+            except Exception as e: print(hm, "Oráculo: esperando la agenda:", str(e)[:100]); return False, False
         P = prep or previo(fecha); P["noche"] = bool(noche); P["coincidencia"] = 0
         if noche:
             a, c = (round(abs(noche[i] - T[k]), 2) <= O["tolerancia_record_usd"] for i, k in ((0, "max_pm"), (1, "min_pm")))

@@ -4,6 +4,7 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 
 ## Qué se descubrió
 - Sus medias 20/50/200 son **EMA de velas de 1 minuto**, no diarias. Con 12 tablas publicadas, la diferencia típica es de 0,002 a 0,02 USD.
+- Tras un cierre anticipado, sus medias "de las 16:00" acaban a las 13:00: con ese corte salen 149,47 / 149,19 / 148,46 y él publicó 149,45 / 149,19 / 148,45 (30-nov-2026).
 - Su "campana 9:31" es la **subasta de apertura**. Él publica el plan entre las 11:30 y las 14:30; aquí se calcula a las 9:31.
 - La dirección del plan principal coincide en **13 de 16** días de diciembre. En 2 de los otros 3 esta versión se abstiene. Ojo: la regla se dedujo mirando esos mismos días, así que solo los días nuevos dirán si acierta.
 

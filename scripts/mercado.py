@@ -17,11 +17,44 @@ def horas(fecha):
     return "11:30", "15:55"
 
 
+def fin_sesion(fecha):
+    """Minuto en que cierra la sesión regular: 16:00, o 13:00 con cierre anticipado."""
+    return 780 if fecha in M["cierre_anticipado_13h"] else 960
+
+
 def dia_habil_anterior(fecha):
     d = dt.date.fromisoformat(fecha) - dt.timedelta(days=1)
     while not abierto(d.isoformat()):
         d -= dt.timedelta(days=1)
     return d.isoformat()
+
+
+AGENDA = os.path.join(RAIZ, "data/prueba/agenda_semana.json"); _fallo = [0.]
+
+
+def agenda_semana(fecha, ahora=None):
+    """Datos económicos de la semana de `fecha`. La fuente gratuita limita las consultas (error 429) y solo trae una semana (domingo a sábado):
+    se guarda una copia y se renueva cada 6 h; si no responde, vale la copia de esa misma semana. Sin la semana correcta falla, y sin agenda no se opera."""
+    import time, urllib.request
+    s = lambda x: (dt.date.fromisoformat(x[:10]) + dt.timedelta(days=1)).isocalendar()[:2]
+    sirve = lambda E: any(s(e["date"]) == s(fecha) for e in E); t = ahora or time.time(); c = {}
+    if os.path.exists(AGENDA):
+        try: c = json.load(open(AGENDA))
+        except ValueError: c = {}
+    copia = c.get("eventos") if sirve(c.get("eventos") or []) else None
+    if copia and t - c["leido"] < 6 * 3600: return copia
+    try:
+        if t - _fallo[0] < 150: raise RuntimeError("agenda: se espera antes de volver a pedirla")
+        r = urllib.request.Request("https://nfs.faireconomy.media/ff_calendar_thisweek.json", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(r, timeout=20) as f: E = json.load(f)
+        if not sirve(E): raise ValueError(f"la agenda económica no trae la semana del {fecha}")
+    except Exception:
+        if t - _fallo[0] >= 150: _fallo[0] = t
+        if copia: return copia
+        raise
+    E = [{k: e.get(k) for k in ("date", "country", "impact", "title")} for e in E]
+    os.makedirs(os.path.dirname(AGENDA), exist_ok=True); json.dump({"leido": t, "eventos": E}, open(AGENDA, "w"), ensure_ascii=False)
+    return E
 
 
 def pausa_btc(t_utc):

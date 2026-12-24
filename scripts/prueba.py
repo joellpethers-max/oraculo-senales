@@ -47,9 +47,7 @@ def avisar(titulo, cuerpo, prio=3):
 
 def agenda(fecha):
     """Datos de EE. UU. de impacto alto de hoy. Devuelve (vetos, dia_de_Fed, lista)."""
-    r = urllib.request.Request("https://nfs.faireconomy.media/ff_calendar_thisweek.json", headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(r, timeout=20) as f:
-        E = json.load(f)
+    E = mercado.agenda_semana(fecha)
     veta, fed, lista = [], False, []
     for e in E:
         if e.get("country") != "USD" or e.get("impact") != "High":

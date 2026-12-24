@@ -54,8 +54,7 @@ def calcular(i, pre, previas, v1, fin_dato, limite, plano, veta):
 
 
 def agenda(fecha):
-    r = urllib.request.Request("https://nfs.faireconomy.media/ff_calendar_thisweek.json", headers={"User-Agent": "Mozilla/5.0"})
-    E = json.load(urllib.request.urlopen(r, timeout=20)); out = []
+    E = mercado.agenda_semana(fecha); out = []
     for e in E:
         t = dt.datetime.fromisoformat(e["date"]).astimezone(NY)
         if e.get("impact") == "High" and t.date().isoformat() == fecha:
@@ -146,7 +145,7 @@ def pasada(ahora=None, avisa=avisar):
     if dia.get("cerrado"): return False, True
     if hm < "09:15": return False, False
     antes = json.dumps(dia, sort_keys=True); limite, plano = (MIN(x) for x in mercado.horas(fecha))
-    if "agenda" not in dia:
+    if not dia.get("agenda_ok") and ("agenda" not in dia or hm < "09:45"):  # se reintenta hasta la hora de entrar
         try: dia["agenda"] = agenda(fecha); dia["agenda_ok"] = True
         except Exception as e: dia["agenda"] = []; dia["agenda_ok"] = False; print("agenda", e)
     for m in M:
@@ -175,6 +174,9 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
     v1 = bruto(yahoo.velas(c["y"], "1m", "1d", True, ahora), fecha); reg = [v for v in v1 if 570 <= v[0] < 960]
     if not reg or reg[-1][0] < 571: return
     if "decision" not in x:
+        if not dia.get("agenda_ok"):
+            if ahora.strftime("%H:%M") >= "09:45": x.update(decision="NO OPERAR (no se pudo revisar la agenda económica)", cerrado=True)
+            return
         D = [d for d in dias(yahoo.velas(c["y"], "60m", "2y", True, ahora)) if d["datetime"] < fecha]
         if (dt.date.fromisoformat(fecha) - dt.date.fromisoformat(D[-1]["datetime"])).days > 4: raise RuntimeError("diario atrasado")
         h = yahoo.velas(c["y"], "15m", "1mo", True, ahora); pre = [v for v in bruto(h, fecha) if 240 <= v[0] < 570]
