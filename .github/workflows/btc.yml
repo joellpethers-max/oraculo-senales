@@ -1,48 +1,43 @@
-name: Vigilante Bitcoin (cada 15 min, 24/7)
+name: Guardia 24/7 (Bitcoin, blog y arranque de vigilantes)
 
+# Un trabajo de 5,3 h que lanza su relevo. Los horarios solo son la red de seguridad: si la cadena se corta, la reanudan.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 concurrency:
   group: btc
   cancel-in-progress: false
 
 jobs:
-  vigilar:
+  guardia:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v5
-      - name: ¿Está corriendo el vigilante continuo? (ya vigila BTC cada minuto)
-        id: continuo
+        with:
+          ref: main
+      - name: Hora de inicio
+        run: echo "INICIO=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Guardia
         env:
           GH_TOKEN: ${{ github.token }}
-        run: echo "n=$(gh run list -R ${{ github.repository }} --workflow vivo.yml --status in_progress --json databaseId -q length || echo 0)" >> "$GITHUB_OUTPUT"
-      - name: Revisar BTC y notificar
-        if: ${{ steps.continuo.outputs.n == '0' }}
-        env:
-          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
-        run: python3 scripts/btc_vigilante.py
-      - name: Entradas nuevas del blog (todos los días)
-        if: ${{ steps.continuo.outputs.n == '0' }}
-        continue-on-error: true
-        env:
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python3 scripts/prueba.py --blog
-      - name: Guardar estado
-        if: ${{ always() && steps.continuo.outputs.n == '0' }}
         run: |
           git config user.name "vigilante-bot"
           git config user.email "vigilante-bot@users.noreply.github.com"
-          git add -A data
-          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
-          git commit -m "BTC $(date -u +'%Y-%m-%d %H:%M') UTC"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          python3 -u scripts/guardia.py
+      - name: Lanzar el relevo
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # menos de 3 min = falló al arrancar: no se encadena, para no entrar en bucle
+          if [ $(( $(date +%s) - INICIO )) -gt 180 ]; then gh workflow run btc.yml -R ${{ github.repository }} --ref main; fi

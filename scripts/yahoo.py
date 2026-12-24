@@ -39,26 +39,27 @@ RESPALDO = set()  # símbolos cuyo precio reciente viene de otra fuente
 
 
 def completar_oro(out, n, ahora):
-    """Si el futuro del oro se atrasa más de 20 min en Yahoo, sigue con PAXG (token de oro, Binance) escalado a su último precio.
+    """El futuro del oro llega siempre unos 10 min tarde: los minutos que faltan se completan con PAXG (token de oro, Binance) escalado a su último precio.
     Medido del 18 al 23-dic-2026: desvío típico 0,08 % a las 10 h, y menos de 0,16 % el 95 % de las veces."""
     RESPALDO.discard("GC=F")
     if not out: return out
     ult = dt.datetime.fromisoformat(out[-1]["datetime"]); falta = (ahora - ult).total_seconds() / 60
-    if falta <= 20 + n or falta > 1440: return out
+    if falta <= (3 if n == 1 else 20) + n or falta > 1440: return out
     try:
         from datos import binance
         utc = lambda t: t.replace(tzinfo=NY).astimezone(dt.timezone.utc); ny = lambda s: dt.datetime.fromisoformat(s).replace(tzinfo=dt.timezone.utc).astimezone(NY).replace(tzinfo=None)
-        P = []; ini = int(utc(ult).timestamp() * 1000)
+        P = []; ini = int(utc(ult - dt.timedelta(minutes=30 * n)).timestamp() * 1000)
         for _ in range(2):  # 1440 min como mucho
             b = binance("PAXGUSDT", f"{n}m", 1000, start_ms=ini)
             P += b
             if len(b) < 1000: break
             ini = int(dt.datetime.fromisoformat(b[-1]["datetime"]).replace(tzinfo=dt.timezone.utc).timestamp() * 1000) + n * 60000
         P = [(ny(x["datetime"]), x) for x in P]
-        if not P or P[0][0] != ult or (ahora - P[-1][0]).total_seconds() > (15 + 2 * n) * 60: return out
-        k = out[-1]["close"] / P[0][1]["close"]
+        O = {x["datetime"]: x["close"] for x in out[-60:]}; Q = sorted(O[t] / x["close"] for t, x in ((str(t), x) for t, x in P) if t in O)
+        if len(Q) < 5 or (ahora - P[-1][0]).total_seconds() > (15 + 2 * n) * 60: return out
+        k = Q[len(Q) // 2]  # proporción mediana de las últimas velas comunes
         N = [{"datetime": t.strftime("%Y-%m-%d %H:%M:%S"), **{a: x[a] * k for a in ("open", "high", "low", "close")}, "volume": 0.} for t, x in P if t > ult and t + dt.timedelta(minutes=n) <= ahora]
-        if N: RESPALDO.add("GC=F"); print(f"Oro atrasado en Yahoo (último {ult}): {len(N)} velas de PAXG")
+        if N and falta > 20 + n: RESPALDO.add("GC=F"); print(f"Oro atrasado en Yahoo (último {ult}): {len(N)} velas de PAXG")
         return out + N
     except Exception as e:
         print("Oro atrasado y PAXG no disponible:", str(e)[:120]); return out

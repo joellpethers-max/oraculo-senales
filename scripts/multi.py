@@ -175,17 +175,21 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
         x["veta"] = [[t - 5, t + 15] for p, t, _ in dia["agenda"] if p in c["pais"]]; eco = x["estado"]["eco"]; n = x["noticias"]
         d = {"positivo": "LARGO", "negativo": "CORTO"}.get(eco)
         contra = d and n["fuerte"] and n["dir"] == ("bajista" if d == "LARGO" else "alcista")
+        if contra:  # un titular solo no basta: el precio debe acompañarlo [fijado: 1 % en NVDA, escalado a cada mercado]
+            mov = (x["precio"] / x["estado"]["ant"]["close"] - 1) * 100 * (1 if n["dir"] == "alcista" else -1); x["mov_noticia_pct"] = round(mov, 3); contra = mov >= x["estado"]["k"]
         x["decision"] = "NO OPERAR (sin dirección clara)" if not d else f"NO OPERAR (noticia fuerte en contra: {n['motivo']})" if contra else d
         if d is None or contra: x["cerrado"] = True
     if x.get("cerrado"): return
     if any(p == "USD" and re.search("Federal Funds|FOMC Statement", t) for p, _, t in dia["agenda"]): plano = min(plano, 835)
     fd = reg[-1][0] + 1; N, en, S, q = calcular(x["estado"], x["pre"], x["previas"], reg, fd, limite, plano, x["veta"])
+    if f"{m} entrada" in dia["avisos"]:  # la entrada avisada no se recalcula aunque luego se corrija una vela
+        en = x["entrada"]; S, q = zonas.gestion(reg, [v for v in zonas.quince(reg) if v[0] + 15 <= fd], en, 1 if x["decision"] == "LARGO" else -1, plano, {})
     x["zonas"] = {k: round(v, 5) for k, v in N.items()}; x.update(entrada=en, salidas=S, abierta=q, ultimo=reg[-1][4]); A = []
     if en:
         A.append((f"{m} entrada", f"{m}: ENTRADA {x['decision']}", f"{'COMPRA' if x['decision'] == 'LARGO' else 'VENDE'} {m} a {f(en['pe'])} ({hora_usuario(HORA(en['t']))})\nStop {f(en['stop'])}\nObjetivo 1: {f(en['o1'])} (cierra la mitad)\nObjetivo 2: {f(en['o2'])}\n"
                   f"{en['gatillo']} en {en['zona_nombre']} · {lotes(m, en['pe'], en['stop'])} lotes simulados · como mucho 3 velas de 15 min" + ("\nPrecio aproximado: Yahoo va atrasado y se usa el respaldo" if m == "XAUUSD" and "GC=F" in yahoo.RESPALDO else "") + ("\nEn JPYUSD es la dirección contraria" if m == "USDJPY" else ""), 4))
         for a, p, mo, h in S:
-            A.append((f"{m} {mo}@{h}", f"{m}: " + ("cierra la mitad" if a == .5 and mo == "objetivo 1" else f"cierra ({mo})"), f"{f(p)} a las {hora_usuario(HORA(h))}" + (" · stop a la entrada" if mo == "objetivo 1" else ""), 4))
+            A.append((f"{m} {mo}", f"{m}: " + ("cierra la mitad" if a == .5 and mo == "objetivo 1" else f"cierra ({mo})"), f"{f(p)} a las {hora_usuario(HORA(h))}" + (" · stop a la entrada" if mo == "objetivo 1" else ""), 4))
     for k, t, cu, p in A:
         if k not in dia["avisos"]:
             if not avisa(t, cu + "\nSolo simulación.", p): break

@@ -214,7 +214,7 @@ def mirar_blog():
             r["cambia_regla"] |= por_titulo; x["posible_regla_nueva"] = r["cambia_regla"]
             c = "\n".join("• " + z for z in r["resumen"])
             if r["cambia_regla"]:
-                c += (f"\n\nPosible regla nueva ({'cita comprobada' if r['literal'] else 'cita SIN comprobar'}): «{r['regla']}»" if r["regla"] else "\n\nPor el título, puede traer una regla.") + "\nNo se aplica sola: decide tú."
+                c += (f"\n\nPosible regla nueva ({'cita comprobada' if r['literal'] else 'cita SIN comprobar'}): «{r['regla']}»" if r["regla"] else "\n\nPor el título, puede traer una regla.") + "\nNo se aplica sola: Claude la revisa y la prueba, y te avisa de qué cambia."
         else:
             x["posible_regla_nueva"] = por_titulo
             c = "La IA gratuita no pudo resumirla: ábrela en el blog." + (" Por el título, puede traer una regla." if por_titulo else "")
