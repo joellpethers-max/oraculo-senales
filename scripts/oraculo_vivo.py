@@ -8,7 +8,7 @@ from yahoo import NY, RAIZ
 
 CFG = json.load(open(os.path.join(RAIZ, "config.json"))); O = CFG["oraculo"]
 BASE = os.path.join(RAIZ, "data/oraculo"); BIT = os.path.join(BASE, "bitacora.csv")
-CAMPOS = ["fecha", "decision", "motivo", "hercules", "bloques", "disparo", "ticket", "hora_entrada", "entrada", "stop", "salida", "acciones", "R", "usd", "volumen_rel"]
+CAMPOS = ["fecha", "decision", "motivo", "hercules", "bloques", "disparo", "ticket", "hora_entrada", "entrada", "stop", "salida", "acciones", "R", "usd", "volumen_rel", "alerta95"]
 MIN = lambda h: int(h[:2]) * 60 + int(h[3:5])
 FIN = {"doji", "objetivo2", "stop", "breakeven", "trailing", "vela3", "plano", "sin_gatillo"}
 TXT = {"objetivo1": "OBJETIVO 1: cierra la mitad y stop a la entrada", "objetivo2": "OBJETIVO 2: cierra el resto", "stop": "STOP: cierra todo",
@@ -149,7 +149,7 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
             a, c = (round(abs(noche[i] - T[k]), 2) <= O["tolerancia_record_usd"] for i, k in ((0, "max_pm"), (1, "min_pm")))
             P["coincidencia"] = 1 if a and not c else -1 if c and not a else 0
         d, por, X = decidir(T, P)
-        dia.update(decision=d, motivo=por, tickets={str(k): v for k, v in X.items()}, previo=P, calculado_ny=hm, escalera=dict(sorted(((k, round(v, 2)) for k, v in oraculo.escalera(T).items()), key=lambda z: -z[1])),
+        dia.update(decision=d, motivo=por, tickets={str(k): v for k, v in X.items()}, previo=P, alerta95=oraculo.alerta95(T), calculado_ny=hm, escalera=dict(sorted(((k, round(v, 2)) for k, v in oraculo.escalera(T).items()), key=lambda z: -z[1])),
                    tabla={k: ({a: round(b, 2) for a, b in v.items()} if isinstance(v, dict) else round(v, 2) if v is not None else None) for k, v in T.items()})
         cambio = True
     else:
@@ -163,6 +163,7 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
         nb = lambda v: {1: "a favor", -1: "en contra", 0: "neutro"}[v]; b = P["bloques"]
         c.append(f"Noticias: {P['quien'] or 'SIN revisar'} · Hércules {P.get('hercules', 'NO')}" + (f" · propias {nb(b.get('propio', 0))}, comunes {nb(b.get('comun', 0))}, ruido {nb(b.get('ruido', 0))}" if b else ""))
         s = P["sentimiento"]; c.append("Sentimiento: " + ", ".join(f"{a} {s[k]:+.1f}%" if s[k] is not None else f"{a} sin dato" for k, a in (("SOXX", "chips"), ("NQ=F", "Nasdaq"), ("^KS11", "Corea"), ("^N225", "Japón"))))
+        if dia.get("alerta95"): c.append("Alerta 95 % " + ("alcista" if dia["alerta95"] > 0 else "bajista") + ": abre pegada al " + ("máximo" if dia["alerta95"] > 0 else "mínimo") + " de la madrugada. Solo informa, no cambia el plan.")
         if P["agenda"]: c.append("Hoy: " + ", ".join(hora_usuario(z[:5]) + z[5:] for z in P["agenda"]))
         if not P["noche"]: c.append("Sin datos de la noche: Radar 3 calculado solo con el pre-mercado.")
         if avisa(f"NVDA {dia['decision']} · {fecha}", "\n".join(c) + "\nSolo señal, no asesoramiento.", 4): dia["avisos"].append("plan"); cambio = True
@@ -213,7 +214,7 @@ def volumen_rel(V, fecha, hora):
 
 def anotar(dia, k, ev, ultimo):
     f = dict.fromkeys(CAMPOS, ""); b = dia["previo"]["bloques"]
-    f.update(fecha=dia["fecha"], decision=dia["decision"], motivo=dia["motivo"], hercules=dia["previo"].get("hercules", ""), bloques=" ".join(f"{a}{v:+d}" for a, v in b.items()) if b else "sin revisar", disparo="no", R=0, usd=0)
+    f.update(fecha=dia["fecha"], decision=dia["decision"], motivo=dia["motivo"], hercules=dia["previo"].get("hercules", ""), bloques=" ".join(f"{a}{v:+d}" for a, v in b.items()) if b else "sin revisar", disparo="no", R=0, usd=0, alerta95=dia.get("alerta95", ""))
     if k:
         t = dia["tickets"][str(k)]; e = next(z for z in ev if z["tipo"] == "entrada"); n = acciones(e["precio"], t["stop"]); R = letra_motor.en_r(t, ev, ultimo, O["costo_pct"] / 100)
         f.update(disparo="si", volumen_rel=dia.get("volumen_rel", ""), ticket=t["numero"], hora_entrada=e["hora"], entrada=round(e["precio"], 2), stop=t["stop"], salida=" + ".join(f"{z['tipo']} {z['hora']} {z['precio']:.2f}" for z in ev if z["tipo"] not in ("entrada", "sin_gatillo")),

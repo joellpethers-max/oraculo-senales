@@ -78,7 +78,20 @@ Segunda tanda, sobre 710 operaciones y +0,015 R de partida:
 | "Vela de entrada" (mínimo mayor que el anterior) | 619 | −0,04 R |
 | Entrar en la segunda vela | 496 | −0,05 R |
 
+Tercera tanda, con el calendario económico real (dic-2021 a dic-2026, 583 operaciones, −0,013 R de partida):
+
+| Regla | Operaciones | Media |
+|---|---|---|
+| Vía B: rebote en el imán del pre-mercado, además de la ruptura **[fijado]** | 679 | −0,05 R |
+| Solo la vía B | 367 | −0,06 R |
+| Objetivo 1 en el primer escalón, como sus TP1 | 583 | −0,01 R |
+| Cobrar el 75 % en el objetivo 1 (8-nov-2026) | 583 | −0,02 R |
+| Alerta 95 % donde no hay dirección | 586 | −0,01 R |
+
+**Alerta 95 % (Radar 4):** no estaba en el bot. Desde el 24-dic-2026 sale en el aviso y en la bitácora (`alerta95`), sin cambiar el plan. Coincide con 7 de las 8 lecturas del autor revisadas en diciembre. Sola, acierta el sentido del resto del día en 456 días: 56 %, +0,28 % de media (±0,20), positiva los 6 años; barajando los días al azar se iguala el 1,3 % de las veces. Con tantas reglas probadas puede ser suerte: se decide con días nuevos.
+
 ## Lo que NO está programado
+- **Mapa de opciones (Max Pain, Put Wall, Call Wall, GEX):** el autor lo llama "nota pasiva" y no hay historial gratuito.
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.
 - **Objetivos 5 y 6 (promedio extendido):** no publica la fórmula y no se ha podido deducir.
 - **Notas de Milton, Ley Quero, efemérides y Coliseo (porcentaje de alcistas):** él mismo llama al Coliseo "solo psicológico"; las demás no tienen fórmula pública.

@@ -95,6 +95,14 @@ def direccion(T):
     return 0, f"mitad del rango ({T['radar3']:.0f} %) y ecosistemas sin sincronía"
 
 
+def alerta95(T, umbral=.0025):
+    """Radar 4 (8 al 23-dic-2026): la campana nace pegada a un extremo del pre-mercado o de la noche. +1 alcista, -1 bajista, 0 sin alerta.
+    [fijado] «pegada» = 0,25 % (0,30 USD con NVDA a 120); el 14-dic, a 0,46, el autor dijo que no había alerta. Solo informa: no fija la dirección."""
+    o = T["apertura"]; D = [(abs(o - T[k]), s) for k, s in (("max_pm", 1), ("max_noche", 1), ("min_pm", -1), ("min_noche", -1)) if T.get(k)]
+    d, s = min(D) if D else (o, 0)
+    return s if d <= umbral * o else 0
+
+
 def ticket(T, s, N=None, min_stop=.0025, max_stop=.012, holgura=.0004):
     """Ruptura confirmada de la parada del pre-mercado. Stop detrás del primer escalón que deja aire; objetivos, los siguientes escalones."""
     N = N or escalera(T); p = T["max_pm"] if s > 0 else T["min_pm"]
