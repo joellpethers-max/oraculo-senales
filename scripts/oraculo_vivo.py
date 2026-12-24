@@ -81,6 +81,8 @@ def decidir(T, P):
     if h is None:  # IA gratuita: además, NVDA debe separarse del sector en ese sentido
         x = P["sentimiento"]["SOXX"]; h = "SI" if n.get("propio") and hd and x is not None and hd * (T["gap"] / T["cierre_4pm"] * 100 - x) >= 1 else "NO"
     P["hercules"] = h; t3 = [b.get(k, 0) for k in ("propio", "comun", "ruido")]; tres = t3[0] if t3[0] and len(set(t3)) == 1 else 0
+    if tres and P.get("quien") != "Claude" and tres * T["gap"] / T["cierre_4pm"] * 100 < 1:  # leído solo por la IA gratuita: el precio debe confirmarlo [fijado: 1 %]
+        P["tres_sin_confirmar"] = tres; tres = 0
     P["tres_de_tres"] = tres; X = {}
     if h == "SI" and hd: s, por = hd, "Hércules SÍ: noticia propia " + ("alcista" if hd > 0 else "bajista")   # sus planes del 6 y 18-nov-2026
     elif tres: s, por = tres, "los 3 bloques de noticias " + ("a favor de subir" if tres > 0 else "a favor de bajar")  # su plan del 10-nov-2026

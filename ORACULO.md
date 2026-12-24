@@ -16,7 +16,7 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 | Radar 3: posición en el rango extendido | Módulo 5 | ≤ 34 % corto, ≥ 66 % largo |
 | Mitad del rango: no operar | Postal 1467 | NO OPERAR |
 | Hércules SÍ | U2.2; 6 y 18-nov-2026 | Fija la dirección y anula el ticket contrario |
-| Tres bloques de noticias alineados (3/3) | Módulo 6; 10-nov-2026 | Igual que Hércules |
+| Tres bloques de noticias alineados (3/3) | Módulo 6; 10-nov-2026 | Igual que Hércules. Si solo las leyó la IA gratuita, NVDA debe abrir además con un 1 % de movimiento en ese sentido **[fijado]** |
 | Sentimiento: sector (SOXX) y chips de Asia | Postal 1466 | Cuenta en el bloque común **[fijado]**: SOXX ±0,5 %, KOSPI ±1 % |
 | Dos tickets, principal y contingencia; ruptura confirmada de la parada | Módulo 7 | Cierre de 5 min más allá del máximo o mínimo del pre-mercado. El primero anula al otro (OCO) |
 | Stop detrás del siguiente nivel, por cierre de 5 min | Módulo 7 | Entre 0,25 % y 1,2 % **[fijado]** |
