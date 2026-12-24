@@ -1,7 +1,8 @@
 {
  "notificados": [
   "no_persigue@09:35",
-  "entrada@09:40"
+  "entrada@09:40",
+  "objetivo1@09:46"
  ],
  "plan": {
   "direccion": "largo",
@@ -37,6 +38,12 @@
    "precio": 141.41,
    "acciones": 17,
    "riesgo_usd": 23.29
+  },
+  {
+   "tipo": "objetivo1",
+   "hora": "09:46",
+   "ts": "2026-12-24 09:46",
+   "precio": 142.65
   }
  ],
  "fuente": "Yahoo Finance 1m (sesión regular), solo velas cerradas"
