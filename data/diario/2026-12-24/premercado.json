@@ -1,0 +1,11 @@
+{
+ "precio": 140.08,
+ "hora": "09:05",
+ "fuente": "Yahoo Finance 5m (pre-mercado)",
+ "apertura_4am": 140.87,
+ "maximo": 141.09,
+ "hora_maximo": "06:50",
+ "minimo": 139.81,
+ "hora_minimo": "04:30",
+ "velas": 61
+}

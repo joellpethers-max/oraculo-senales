@@ -1,0 +1,274 @@
+{
+ "generado_ny": "2026-12-24 09:20",
+ "mercado": {
+  "SOXX": {
+   "nombre": "Semiconductores (SOXX)",
+   "precio": 141.861,
+   "hora_ny": "2026-12-23 19:55",
+   "cierre_previo": 143.13,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "XSD": {
+   "nombre": "Semiconductores (XSD)",
+   "precio": 435.75,
+   "hora_ny": "2026-12-23 16:40",
+   "cierre_previo": 435.75,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "SPY": {
+   "nombre": "S&P 500 (SPY)",
+   "precio": 734.47,
+   "hora_ny": "2026-12-23 19:55",
+   "cierre_previo": 734.44,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "QQQ": {
+   "nombre": "Nasdaq 100 (QQQ)",
+   "precio": 676.078,
+   "hora_ny": "2026-12-23 19:55",
+   "cierre_previo": 677.26,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "AMD": {
+   "nombre": "AMD",
+   "precio": 482.7,
+   "hora_ny": "2026-12-23 19:55",
+   "cierre_previo": 487.62,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "MU": {
+   "nombre": "Micron",
+   "precio": 763.525,
+   "hora_ny": "2026-12-23 19:55",
+   "cierre_previo": 771.03,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "AVGO": {
+   "nombre": "Broadcom",
+   "precio": 398.5,
+   "hora_ny": "2026-12-23 19:55",
+   "cierre_previo": 399.65,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "TSM": {
+   "nombre": "TSMC",
+   "precio": 348.08,
+   "hora_ny": "2026-12-23 19:55",
+   "cierre_previo": 349.85,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "NQ=F": {
+   "nombre": "Futuro Nasdaq",
+   "precio": 28152.0,
+   "hora_ny": "2026-12-23 23:55",
+   "cierre_previo": 28142.5,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "ES=F": {
+   "nombre": "Futuro S&P",
+   "precio": 7454.75,
+   "hora_ny": "2026-12-23 23:55",
+   "cierre_previo": 7441.5,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "^TNX": {
+   "nombre": "Bono EE. UU. 10 años (%)",
+   "precio": 5.028,
+   "hora_ny": "2026-12-23 14:55",
+   "cierre_previo": 5.028,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "^VIX": {
+   "nombre": "VIX",
+   "precio": 15.4,
+   "hora_ny": "2026-12-24 09:05",
+   "cierre_previo": 15.68,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": -1.79,
+   "dato_de_hoy": true
+  },
+  "CL=F": {
+   "nombre": "Petróleo WTI",
+   "precio": 80.84,
+   "hora_ny": "2026-12-23 23:55",
+   "cierre_previo": 81.29,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "BZ=F": {
+   "nombre": "Petróleo Brent",
+   "precio": 87.79,
+   "hora_ny": "2026-12-23 23:55",
+   "cierre_previo": 90.65,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "DX-Y.NYB": {
+   "nombre": "Dólar (DXY)",
+   "precio": 106.262,
+   "hora_ny": "2026-12-23 23:55",
+   "cierre_previo": 106.37,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "GC=F": {
+   "nombre": "Oro",
+   "precio": 3657.5,
+   "hora_ny": "2026-12-23 23:55",
+   "cierre_previo": 3618.6,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "BTC-USD": {
+   "nombre": "Bitcoin",
+   "precio": 48465.949,
+   "hora_ny": "2026-12-24 09:20",
+   "cierre_previo": 46998.785,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": 3.12,
+   "dato_de_hoy": true
+  },
+  "^N225": {
+   "nombre": "Nikkei",
+   "precio": 60615.391,
+   "hora_ny": "2026-12-24 01:30",
+   "cierre_previo": 60196.629,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": 0.7,
+   "dato_de_hoy": true
+  },
+  "^KS11": {
+   "nombre": "KOSPI",
+   "precio": 5246.43,
+   "hora_ny": "2026-12-24 01:00",
+   "cierre_previo": 5223.44,
+   "fecha_cierre_previo": "2026-12-23",
+   "cambio_pct": 0.44,
+   "dato_de_hoy": true
+  }
+ },
+ "posterior_al_cierre": {
+  "dia": "2026-12-23",
+  "maximo": 141.35,
+  "hora_maximo": "18:20",
+  "minimo": 139.54,
+  "hora_minimo": "19:55",
+  "ultimo": 139.54,
+  "hora_ultimo": "19:55",
+  "velas": 48,
+  "nota": "el corte de las 20:00 del blog es el último precio de esta sesión; aproximado si la última vela es anterior a las 19:55"
+ },
+ "sesion_nocturna": "ver nocturna.json (scripts/nocturna.py)",
+ "titulares": [
+  {
+   "hora_ny": "2026-12-24 09:10",
+   "medio": "Yahoo Finance",
+   "titulo": "Nvidia's biggest fans keep buying the dip as the pros turn to Micron",
+   "enlace": "https://finance.yahoo.com/markets/article/nvidias-biggest-fans-keep-buying-the-dip-as-the-pros-turn-to-micron-141000669.html"
+  },
+  {
+   "hora_ny": "2026-12-24 09:03",
+   "medio": "24/7 Wall St.",
+   "titulo": "This Chip Stock Could Benefit as AI Moves Beyond the Data Center",
+   "enlace": "https://finance.yahoo.com/technology/ai/articles/chip-stock-could-benefit-ai-140319855.html"
+  },
+  {
+   "hora_ny": "2026-12-24 09:03",
+   "medio": "Investing.com",
+   "titulo": "Former Nvidia customer Megaspeed to be charged in Singapore",
+   "enlace": "https://finance.yahoo.com/technology/articles/former-nvidia-customer-megaspeed-charged-140310928.html"
+  },
+  {
+   "hora_ny": "2026-12-24 08:57",
+   "medio": "TIKR",
+   "titulo": "SpaceX’s Moat Is “100x the Nvidia Moat,” per Sequoia’s Shaun Maguire. Yet SpaceX Reportedly Is Nvidia’s Biggest Buyer",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/spacex-moat-100x-nvidia-moat-135701727.html"
+  },
+  {
+   "hora_ny": "2026-12-24 08:49",
+   "medio": "Motley Fool",
+   "titulo": "AI Infrastructure Sell-Off: The 3 Best Chip Stocks to Buy With $15,000 for 2027",
+   "enlace": "https://finance.yahoo.com/technology/ai/articles/ai-infrastructure-sell-off-3-134902733.html"
+  },
+  {
+   "hora_ny": "2026-12-24 08:41",
+   "medio": "GuruFocus.com",
+   "titulo": "Nvidia Has a Stronger Profit Shield Against a Brutal Slump",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stronger-profit-shield-against-134143661.html"
+  },
+  {
+   "hora_ny": "2026-12-24 08:32",
+   "medio": "Yahoo Finance",
+   "titulo": "Bradley Tusk wants Nvidia CEO Jensen Huang out, and Mohamed El-Erian says he should stop talking",
+   "enlace": "https://finance.yahoo.com/markets/stocks/article/bradley-tusk-wants-nvidia-ceo-jensen-huang-out-and-mohamed-el-erian-says-he-should-stop-talking-133253716.html"
+  },
+  {
+   "hora_ny": "2026-12-24 08:06",
+   "medio": "TIKR",
+   "titulo": "“Just Two Stocks,” Micron and Nvidia, Drive About Half of Expected S&P Earnings Growth, Sonders Says. Index Funds Ride Them",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/just-two-stocks-micron-nvidia-130633756.html"
+  },
+  {
+   "hora_ny": "2026-12-24 08:01",
+   "medio": "TIKR",
+   "titulo": "China Curbs Are “Economically Irrelevant for Nvidia at Worst,” per Gavin Baker. It Will Sell Every Rubin It Can Make",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/china-curbs-economically-irrelevant-nvidia-130109536.html"
+  },
+  {
+   "hora_ny": "2026-12-24 08:00",
+   "medio": "TIKR",
+   "titulo": "CoreWeave Has a SpaceX Problem: Same 1.7 GW Today, $250 Billion of Nvidia Chips Reportedly Coming",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/coreweave-spacex-problem-same-1-130047384.html"
+  },
+  {
+   "hora_ny": "2026-12-24 08:00",
+   "medio": "Moneywise",
+   "titulo": "‘What can I say, I got had’: Jim Cramer admits he was duped by Jensen Huang, says the move now is to ‘get out of Nvidia’",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/got-had-jim-cramer-admits-130000323.html"
+  },
+  {
+   "hora_ny": "2026-12-24 08:00",
+   "medio": "Yahoo Finance",
+   "titulo": "Moderna's 700% moonshot and Nvidia's $1.2 trillion free fall are making 2026 the stock market's wildest ride in years",
+   "enlace": "https://finance.yahoo.com/markets/article/modernas-700-moonshot-and-nvidias-12-trillion-free-fall-are-making-2026-the-stock-markets-wildest-ride-in-years-130000242.html"
+  },
+  {
+   "hora_ny": "2026-12-24 07:54",
+   "medio": "Insider Monkey",
+   "titulo": "Jim Cramer vs. Wall Street: 5 Stocks They Disagree On",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-vs-wall-street-125410113.html"
+  },
+  {
+   "hora_ny": "2026-12-23 15:32",
+   "medio": "24/7 Wall St.",
+   "titulo": "Chip Stocks Have Swung 5% or More in a Day 33 Times in 2026. In 2008, It Happened 23 Times",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/chip-stocks-swung-5-more-203222612.html"
+  }
+ ]
+}

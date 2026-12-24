@@ -1,0 +1,22 @@
+{
+ "hercules": "NO",
+ "direccion": null,
+ "propio": [
+  "Informe sin confirmar: SpaceX compraría chips de NVIDIA por 250.000 M USD. Favorable, pero NVDA ya subió 4,4 % ayer y hoy no se separa del sector (−0,5 % frente a −0,3 % de SOXX)",
+  "Megaspeed, antiguo cliente, será acusada en Singapur, y hay contratos con China en revisión. Desfavorable, sin efecto claro en el precio"
+ ],
+ "comun": [
+  "Sector casi plano antes de abrir: SOXX −0,3 %, TSMC +0,2 %, Micron −0,5 %; futuros de Asia: Nikkei +0,7 %, KOSPI +0,4 %"
+ ],
+ "ruido": [
+  "Artículos de opinión sobre NVIDIA y su director; demandas colectivas ya conocidas"
+ ],
+ "macro_hoy": [
+  "Sin datos de EE. UU. en la agenda. Media sesión: cierra a las 13:00 NY"
+ ],
+ "bloques": {
+  "propio": 0,
+  "comun": 0,
+  "ruido": 0
+ }
+}
