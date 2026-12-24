@@ -68,7 +68,7 @@ Se hace con cada entrada nueva del blog (A.2) y se repasa **los viernes en la se
 3. **Probarla** con costos, separando 2021-24 de 2025-26 (`oraculo-blog/data/blog/prueba_estrategia/noticias5/LEEME.md`).
 4. **Decidir:** regla literal y completa → se programa aunque no mejore, y se dice cuánto cambia el resultado. Ambigua o que solo es una interpretación nuestra → no se programa salvo que mejore en los dos periodos; si hay duda, se pregunta.
 5. **Anotar siempre** en `ORACULO.md`, también lo rechazado, y contar al usuario qué cambió.
-6. **Alerta 95 %:** contar los días nuevos de `alerta95` en `data/oraculo/bitacora.csv`. Con 60 días nuevos se decide; antes, no.
+6. **Alerta 95 %:** contar los días nuevos de `alerta95` en `data/oraculo/bitacora.csv`. Con 60 días nuevos con alerta calculada se decide; antes, no.
 
 No se buscan combinaciones hasta que el pasado salga en positivo: eso no predice el futuro. Nunca se promete beneficio. El dinero real no se plantea sin el 65 % de acierto en 900 operaciones que pide el autor.
 **EURUSD y USDJPY:** se anotan en la bitácora, pero **no se envían ni se dan al usuario** (pedido el 24-dic-2026).
@@ -81,7 +81,7 @@ No se buscan combinaciones hasta que el pasado salga en positivo: eso no predice
 | `btc.yml` | Cada 15 min, 24/7 | Plan de BTC fuera del horario del continuo. |
 
 Automatismos sin Claude:
-- **Festivos y cierres anticipados** de la NYSE (`config.json` → `mercado`): no se opera; si la sesión cierra a las 13:00, se queda plano a las 12:55.
+- **Festivos y cierres anticipados** de la NYSE (`config.json` → `mercado`): no se opera; si la sesión cierra a las 13:00, se queda plano a las 12:45.
 - **Señal de respaldo**: si a las **9:27 NY** no hay señal, el vigilante la genera con la misma regla (Hércules = NO) y la notifica con el prefijo "[Respaldo automático]".
 - **Bitácora y resumen automáticos** al final de la sesión (`evaluar.py` + `ntfy.py resumen`), incluido el BTC del día anterior.
 - **Oráculo del blog**: aviso en cuanto se publica.

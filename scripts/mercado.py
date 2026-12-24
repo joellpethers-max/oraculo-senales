@@ -13,7 +13,7 @@ def abierto(fecha):
 def horas(fecha):
     """(limite_entrada, plano) de la sesión. En cierre anticipado (13:00) se acorta la ventana."""
     if fecha in M["cierre_anticipado_13h"]:
-        return "11:30", "12:55"
+        return "11:30", "12:45"  # «cerrar antes de las 12:45» (27-nov y 24-dic-2026)
     return "11:30", "15:55"
 
 

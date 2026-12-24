@@ -95,12 +95,15 @@ def direccion(T):
     return 0, f"mitad del rango ({T['radar3']:.0f} %) y ecosistemas sin sincronía"
 
 
-def alerta95(T, umbral=.0025):
-    """Radar 4 (8 al 23-dic-2026): la campana nace pegada a un extremo del pre-mercado o de la noche. +1 alcista, -1 bajista, 0 sin alerta.
-    [fijado] «pegada» = 0,25 % (0,30 USD con NVDA a 120); el 14-dic, a 0,46, el autor dijo que no había alerta. Solo informa: no fija la dirección."""
-    o = T["apertura"]; D = [(abs(o - T[k]), s) for k, s in (("max_pm", 1), ("max_noche", 1), ("min_pm", -1), ("min_noche", -1)) if T.get(k)]
-    d, s = min(D) if D else (o, 0)
-    return s if d <= umbral * o else 0
+def alerta95(T, uno=.0015, par=.01):
+    """Radar 4 (tablas del 8 al 24-dic-2026). +1 alcista, -1 bajista, 0 sin alerta. Solo informa: no fija la dirección.
+    Individual: la campana casi toca un extremo del pre-mercado o de la noche (0,12 y 0,14 USD sí; 0,28 y 0,29 no). [fijado] 0,15 %.
+    Doble («par del 95 %»): los dos máximos, o los dos mínimos, cerca (el más lejano que aceptó, 1,24; rechazó 1,49) y el Radar 3 en la zona de ese lado. [fijado] 1 %."""
+    o = T["apertura"]; q = lambda k: abs(o - T[k]) / o if T.get(k) else 9
+    for s, a, b in ((1, "max_pm", "max_noche"), (-1, "min_pm", "min_noche")):
+        if max(q(a), q(b)) <= par and (T["radar3"] >= 200 / 3 if s > 0 else T["radar3"] <= 100 / 3): return s
+    d, s = min((q(k), s) for k, s in (("max_pm", 1), ("max_noche", 1), ("min_pm", -1), ("min_noche", -1)))
+    return s if d <= uno else 0
 
 
 def ticket(T, s, N=None, min_stop=.0025, max_stop=.012, holgura=.0004):

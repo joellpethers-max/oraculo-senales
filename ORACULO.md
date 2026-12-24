@@ -88,7 +88,11 @@ Tercera tanda, con el calendario económico real (dic-2021 a dic-2026, 583 opera
 | Cobrar el 75 % en el objetivo 1 (8-nov-2026) | 583 | −0,02 R |
 | Alerta 95 % donde no hay dirección | 586 | −0,01 R |
 
-**Alerta 95 % (Radar 4):** no estaba en el bot. Desde el 24-dic-2026 sale en el aviso y en la bitácora (`alerta95`), sin cambiar el plan. Coincide con 7 de las 8 lecturas del autor revisadas en diciembre. Sola, acierta el sentido del resto del día en 456 días: 56 %, +0,28 % de media (±0,20), positiva los 6 años; barajando los días al azar se iguala el 1,3 % de las veces. Con tantas reglas probadas puede ser suerte: se decide con días nuevos.
+**Alerta 95 % (Radar 4):** desde el 24-dic-2026 sale en el aviso y en la bitácora (`alerta95`), sin cambiar el plan. Corregida ese mismo día con su Oráculo: a 0,29 USD dijo "sin alerta". Tiene dos casos:
+- **Individual:** la apertura casi toca un extremo (0,12 y 0,14 sí; 0,28 y 0,29 no). **[fijado]** 0,15 %.
+- **Doble ("par"):** los dos máximos o los dos mínimos cerca, con el Radar 3 en esa zona. **[fijado]** 1 %.
+
+Reproduce los 13 días publicados del 8 al 24-dic, pero los umbrales se dedujeron mirando esos mismos días. En 5 años: 280 días, 57 % acierta el sentido del resto del día, +0,30 % de media (±0,26); 2024 fue negativo (−0,09 %). Barajando los días se iguala el 3 % de las veces. Puede ser suerte: se decide con días nuevos.
 
 Cuarta tanda (24-dic-2026), separando 2021-24 de 2025-26:
 
@@ -106,7 +110,7 @@ Ninguna se añade. Todas las diferencias caben en el azar.
 ## Lo que NO está programado
 - **Mapa de opciones (Max Pain, Put Wall, Call Wall, GEX):** el autor lo llama "nota pasiva" y no hay historial gratuito.
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.
-- **Objetivos 5 y 6 (promedio extendido):** no publica la fórmula y no se ha podido deducir.
+- **Objetivos 5 y 6:** son la apertura ± la mitad y ± el total de su "Promedio Extendido" (24-dic-2026: ±2,78 y ±5,56). No publica cómo calcula ese promedio. Con 10 días publicados, la mejor media de sus variaciones diarias falla hasta 0,27 USD, así que no se programa. No afecta a las señales: se cobra todo en la 3.ª vela.
 - **Notas de Milton, Ley Quero, efemérides y Coliseo (porcentaje de alcistas):** él mismo llama al Coliseo "solo psicológico"; las demás no tienen fórmula pública.
 - **Trailing por ATR y spread menor del 10 % del stop (U27):** el primero choca con la 3.ª vela; para el segundo no hay fuente gratuita de compra y venta.
 - **Empalme en rally (U3.3):** la 3.ª vela debería cerrar un trío y abrir otro. Aquí se cobra todo en la 3.ª vela y no se vuelve a entrar.
@@ -118,6 +122,9 @@ Ninguna se añade. Todas las diferencias caben en el azar.
 ## Comparación diaria con el autor
 | Fecha | Dirección propia | Dirección del autor | Diferencia máxima en medias |
 |---|---|---|---|
+| 2026-12-24 (cálculo posterior, aún sin operar) | NO OPERAR (mitad del rango, 45 %) | Largo | 0,04 USD |
+
+**24-dic-2026:** medias de cierre iguales al centavo; medias del pre-mercado a 0,04 o menos. Difieren la apertura (140,03 frente a 140,19) y el máximo de la noche (141,00 frente a 140,48). Media sesión: desde hoy se cierra a las 12:45, como piden sus planes del 27-nov y del 24-dic (antes, 12:55).
 
 ## Avisos tardíos (24-dic-2026)
 Si el vigilante arranca o se retrasa, el aviso empieza por "TARDE (N min)" y, si es una entrada, dice que no se persiga. Umbral **[fijado]**: 10 min en NVDA y Bitcoin, 20 en oro, euro y yen (el oro de Yahoo llega con atraso). La bitácora simulada sigue contando la entrada a su hora.

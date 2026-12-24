@@ -75,7 +75,7 @@ def main(fecha):
     s = json.load(open(os.path.join(carpeta, "senal.json")))
     filas = []
     n = s["nvda"]
-    limite, plano = mercado.horas(fecha)  # cierre anticipado: plano a las 12:55
+    limite, plano = mercado.horas(fecha)  # cierre anticipado: plano a las 12:45
     f1 = os.path.join(carpeta, "nvda_1min.csv")
     if not os.path.exists(f1):
         f1 = os.path.join(carpeta, "vivo_1m.csv")  # velas de Yahoo guardadas por el vigilante
