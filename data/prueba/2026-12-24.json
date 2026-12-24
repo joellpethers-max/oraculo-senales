@@ -508,5 +508,11 @@
   "salidas": [],
   "abierta": 0
  },
- "eventos": []
+ "eventos": [
+  {
+   "tipo": "no_persigue",
+   "hora": "09:45",
+   "precio": 142.11500549316406
+  }
+ ]
 }

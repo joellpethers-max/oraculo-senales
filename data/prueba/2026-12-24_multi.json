@@ -1,6 +1,8 @@
 {
  "fecha": "2026-12-24",
- "avisos": [],
+ "avisos": [
+  "plan"
+ ],
  "m": {
   "XAUUSD": {
    "noticias": {
