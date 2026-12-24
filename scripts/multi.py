@@ -119,8 +119,9 @@ def leer(r, d):
 
 
 def avisar(t, c, p=3):
+    if t.startswith("NASDAQ"): return True  # el usuario pidió oro, euro, yen, Bitcoin y NVIDIA (24-dic-2026): el Nasdaq solo se anota
     try:
-        enviar("[EN PRUEBA] " + t, c, ["test_tube"], p); return True
+        enviar(t, c, ["bar_chart"], p); return True
     except (Exception, SystemExit) as e:
         print("ntfy falló:", e); return False
 
@@ -151,7 +152,7 @@ def pasada(ahora=None, avisa=avisar):
             try: mirar(m, x, dia, fecha, limite, plano, ahora, avisa)
             except Exception as e: print(hm, m, "sin datos:", type(e).__name__, str(e)[:100])
         if "plan" not in dia["avisos"] and (all("decision" in x for x in dia["m"].values()) or hm >= "09:45"):
-            if avisa("Oro, euro, yen y Nasdaq", resumen(dia, limite)): dia["avisos"].append("plan")
+            if avisa("Plan: XAUUSD, EURUSD y USDJPY", resumen(dia, limite)): dia["avisos"].append("plan")
         fin |= all(x.get("cerrado") for x in dia["m"].values()) and "plan" in dia["avisos"]
     if fin:
         dia["cerrado"] = True; anotar(fecha, dia)
@@ -182,7 +183,7 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
     x["zonas"] = {k: round(v, 5) for k, v in N.items()}; x.update(entrada=en, salidas=S, abierta=q, ultimo=reg[-1][4]); A = []
     if en:
         A.append((f"{m} entrada", f"{m}: ENTRADA {x['decision']}", f"{'COMPRA' if x['decision'] == 'LARGO' else 'VENDE'} {m} a {f(en['pe'])} ({hora_usuario(HORA(en['t']))})\nStop {f(en['stop'])}\nObjetivo 1: {f(en['o1'])} (cierra la mitad)\nObjetivo 2: {f(en['o2'])}\n"
-                  f"{en['gatillo']} en {en['zona_nombre']} · {lotes(m, en['pe'], en['stop'])} lotes simulados · como mucho 3 velas de 15 min", 4))
+                  f"{en['gatillo']} en {en['zona_nombre']} · {lotes(m, en['pe'], en['stop'])} lotes simulados · como mucho 3 velas de 15 min" + ("\nPrecio aproximado: Yahoo va atrasado y se usa el respaldo" if m == "XAUUSD" and "GC=F" in yahoo.RESPALDO else "") + ("\nEn JPYUSD es la dirección contraria" if m == "USDJPY" else ""), 4))
         for a, p, mo, h in S:
             A.append((f"{m} {mo}@{h}", f"{m}: " + ("cierra la mitad" if a == .5 and mo == "objetivo 1" else f"cierra ({mo})"), f"{f(p)} a las {hora_usuario(HORA(h))}" + (" · stop a la entrada" if mo == "objetivo 1" else ""), 4))
     for k, t, cu, p in A:
@@ -195,12 +196,14 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
 def resumen(dia, limite):
     L = []
     for m, x in dia["m"].items():
+        if m == "NASDAQ": continue
         if "decision" not in x: L.append(f"{m}: sin datos todavía"); continue
         t = f"{m}: {x['decision']}"
         if x.get("zonas"):
             la = x["decision"] == "LARGO"; z = sorted((v for v in x["zonas"].values() if (v <= x["precio"]) == la), key=lambda v: abs(v - x["precio"]))[:2]
             t += (" · espera " + " o ".join(f"{v + x['ajuste']:.{M[m]['dec']}f}" for v in z)) if z else ""
-        L.append(t + ("" if x["noticias"]["revisado"] else " · noticias SIN revisar"))
+        L.append(t + ("" if x["noticias"]["revisado"] else " · noticias SIN revisar") + (" · precio aproximado (respaldo)" if m == "XAUUSD" and "GC=F" in yahoo.RESPALDO else ""))
+    L.append("El yen va como USDJPY: en JPYUSD la dirección es la contraria.")
     L += ["Hoy: " + ", ".join(f"{hora_usuario(HORA(t))} {p} {n}" for p, t, n in dia["agenda"])] if dia["agenda"] else [] if dia.get("agenda_ok") else ["Agenda SIN revisar"]
     return "\n".join(L) + f"\nNo entres por este aviso: la entrada llega aparte, entre las {hora_usuario('09:45')} y las {hora_usuario(HORA(limite))}.\nSolo simulación."
 
