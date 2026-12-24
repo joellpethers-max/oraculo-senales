@@ -188,6 +188,9 @@ def btc(fecha):
             st = "transicion"
         return {"estado": st, "precio": r2(p), "ema50": r2(e50), "ema200": r2(e200), "sar": r2(s[-1])}
     e1, e3 = estado(h1), estado(d3)
+    # Clase del 2-dic-2026: «Alineación Bajista Total: precio < EMA 20 < MA 50 < MA 200» en 1 h (y al revés para comprar). [fijado] las tres como EMA.
+    C1 = [x["close"] for x in h1]; e20 = ema(C1, 20)[-1]; a, b, c = e20, ema(C1, 50)[-1], ema(C1, 200)[-1]
+    e1["ema20"] = r2(e20); e1["alineacion"] = "alcista" if C1[-1] > a > b > c else "bajista" if C1[-1] < a < b < c else "sin alinear"
     m = mes[-1]
     rango_m = m["high"] - m["low"]
     # Regla del retroceso de un tercio en la vela mensual
@@ -207,6 +210,8 @@ def btc(fecha):
         dec, direc = "VENDER EN CORTO", "corto"
     else:
         dec, direc = "NO OPERAR (Sidelines)", None
+    if direc and e1["alineacion"] != ("alcista" if direc == "largo" else "bajista"):
+        dec, direc = "NO OPERAR (medias de 1 h sin alinear)", None
     p1 = None
     if direc:
         s = 1 if direc == "largo" else -1
@@ -344,7 +349,7 @@ def a_markdown(s):
     L += [f"| {k} | {v} |" for k, v in n["escalera"].items()]
     L += ["", "</details>", "", "## Bitcoin — Call de Bitcoin", "", f"### ➡️ {b['decision']}", ""]
     if b.get("estructura_1h"):
-        L += [f"- Estructura 1H: {b['estructura_1h']['estado']} (precio {b['estructura_1h']['precio']}, EMA50 {b['estructura_1h']['ema50']}, EMA200 {b['estructura_1h']['ema200']}, SAR {b['estructura_1h']['sar']})",
+        L += [f"- Estructura 1H: {b['estructura_1h']['estado']} (precio {b['estructura_1h']['precio']}, EMA50 {b['estructura_1h']['ema50']}, EMA200 {b['estructura_1h']['ema200']}, SAR {b['estructura_1h']['sar']}) · medias de 1 h: {b['estructura_1h'].get('alineacion', 'sin dato')}",
               f"- Estructura 3D: {b['estructura_3d']['estado']} (EMA50 {b['estructura_3d']['ema50']}, EMA200 {b['estructura_3d']['ema200']}, SAR {b['estructura_3d']['sar']})",
               f"- Vela mensual: {b['vela_mensual']['lectura']} (retroceso {b['vela_mensual']['retroceso']}%; máx {b['vela_mensual']['maximo']}, mín {b['vela_mensual']['minimo']})",
               f"- Rango 24h: {b['rango_24h']['minimo']} – {b['rango_24h']['maximo']} · tercio {b['rango_24h']['tercio']}"]

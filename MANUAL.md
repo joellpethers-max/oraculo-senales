@@ -52,6 +52,7 @@ Reglas del blog:
 
 Cómo lo aplica el código:
 - Largo si 1H y 3D son positivos (SAR bajo el precio y precio sobre la EMA 50). Corto si ambos son negativos. En cualquier otro caso, no operar.
+- **Alineación total en 1 h (clase del 2-dic-2026, añadida el 24-dic-2026):** además, precio > EMA 20 > EMA 50 > EMA 200 para comprar, o al revés para vender. Si no, no operar.
 - Puerta en la zona del tercio del rango de 24 h. Stop y objetivos a 1 tercio. Validez de 24 h. Datos de Binance.
 
 ## D. Triángulos (2012–2013, unas 1.000 entradas)

@@ -120,6 +120,30 @@ Frente al autor no mejora: coincide en 15 de 19 días antes y después (23-nov a
 
 **Noticias de oro (24-dic-2026):** una noticia leída por la IA gratuita solo cuenta como fuerte si otra IA lee el mismo sentido **[fijado]**.
 
+## Otros activos: quinta tanda (24-dic-2026)
+Reglas escritas antes de ver el resultado. R neta de costos.
+
+**Bitcoin, clase del 2-dic-2026** (feb-2021 a dic-2026):
+
+| Regla | 2021-24 | 2025-26 | Todo |
+|---|---|---|---|
+| Señal anterior (1 h y 3 días) | −0,02 R (242) | −0,05 R (109) | −0,03 R (351) |
+| **Señal anterior y alineación total en 1 h (programada)** | +0,01 R (160) | −0,03 R (71) | 0,00 R (231), margen −0,09 a +0,09 |
+| Solo alineación total en 1 h | +0,02 R (408) | −0,13 R (217) | −0,03 R (625) |
+| Túnel de 15 min, 1 h y 4 h | +0,03 R (208) | −0,10 R (99) | −0,01 R (307) |
+| Alineación y rebote en la EMA 20 | −0,06 R (456) | −0,15 R (228) | −0,09 R (684) |
+
+"Alineación total" = precio, EMA 20, EMA 50 y EMA 200 en orden. Quitar 120 operaciones al azar iguala la mejora el 10 % de las veces: no está demostrada. Se programa porque la regla es literal y completa y no empeora ningún periodo.
+
+**Oro, euro y yen** (dic-2021 a dic-2026). Siguen con el método de zonas; nada de lo probado se añade:
+
+| Regla | Oro | EURUSD | USDJPY |
+|---|---|---|---|
+| Actual (zonas) | +0,06 R (151) | −0,07 R (128) | −0,09 R (145) |
+| Oráculo, como NVDA | −0,11 R (557) | −0,14 R (577) | −0,06 R (521) |
+| Oráculo con Expansión | −0,10 R (679) | −0,13 R (669) | −0,07 R (604) |
+| Actual y alineación total en 1 h | +0,04 R (75) | −0,21 R (61) | −0,09 R (73) |
+
 ## Lo que NO está programado
 - **Mapa de opciones (Max Pain, Put Wall, Call Wall, GEX):** el autor lo llama "nota pasiva" y no hay historial gratuito.
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.
