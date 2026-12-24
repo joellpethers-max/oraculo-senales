@@ -238,6 +238,31 @@ def agregar(diario, marco):
     return [out[k] for k in sorted(out)]
 
 
+def diario_yahoo(sim, fecha):
+    """Velas diarias cerradas antes de `fecha`: [(máx, mín, cierre)]. Lista vacía si no hay datos recientes."""
+    import contexto
+    try:
+        d = contexto.pedir(f"https://query1.finance.yahoo.com/v8/finance/chart/{sim}?interval=1d&range=1y")["chart"]["result"][0]; q = d["indicators"]["quote"][0]
+        v = [(dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat(), q["high"][i], q["low"][i], q["close"][i]) for i, t in enumerate(d["timestamp"]) if None not in (q["high"][i], q["low"][i], q["close"][i])]
+        v = [x for x in v if x[0] < fecha]
+        return [x[1:] for x in v] if len(v) > 60 and (dt.date.fromisoformat(fecha) - dt.date.fromisoformat(v[-1][0])).days <= 5 else []
+    except Exception as e:
+        print("diario", sim, str(e)[:80]); return []
+
+
+def filtro_triangulo(v, s):
+    """Reglas escritas por el autor. 26-feb-2014: no abrir nunca antes del décimo día del MACD. 14-may-2014: no comprar con el estocástico sobre 80.
+    [fijado] «día del MACD» = sesiones seguidas del histograma 12-26-9 en contra de la operación (es cuando sale el extremo)."""
+    if len(v) < 60: return {"estado": "sin revisar (faltan datos diarios)"}
+    C = [x[2] for x in v]; m = [a - b for a, b in zip(ema(C, 12), ema(C, 26)) if a is not None and b is not None]; h = [a - b for a, b in zip(m, ema(m, 9)) if b is not None]; n = 0
+    while n < len(h) and s * h[-1 - n] < 0: n += 1
+    K = []
+    for i in (3, 2, 1):
+        w = v[len(v) - i - 11:len(v) - i + 1]; a, b = max(x[0] for x in w), min(x[1] for x in w); K.append((C[-i] - b) / (a - b) * 100 if a > b else 50)
+    k = sum(K) / 3; no = ([f"día {n} del MACD, se espera al 10"] if n < 10 else []) + (["estocástico sobre 80"] if s > 0 and k > 80 else [])
+    return {"dia_macd": n, "estocastico": round(k, 1), "estado": "ESPERAR: " + " y ".join(no) if no else "se cumplen los filtros"}
+
+
 def triangulos(fecha):
     """Triángulos semanales/mensuales (aproximación de MarketClub: ruptura de N periodos) con la regla de 2012:
     Triángulo Rojo -> abrir COMPRA; Triángulo Verde -> abrir VENTA EN CORTO; cerrar al aparecer el contrario.
@@ -283,7 +308,9 @@ def triangulos(fecha):
         if w.get("nuevo") == "rojo":
             fila["accion_blog_2012"] = "Triángulo Rojo Semanal → ABRIR COMPRA (cerrar cortos)"
         elif w.get("nuevo") == "verde":
-            fila["accion_blog_2012"] = "Triángulo Verde Semanal → ABRIR VENTA EN CORTO (cerrar compras)"
+            fila["accion_blog_2012"] = "Triángulo Verde Semanal → ABRIR VENTA EN CORTO (cerrar compras). ⚠️ Con precios de 2012 a 2026 esta venta perdió un 6 % de media"
+        if w.get("nuevo"):
+            fila["filtro"] = filtro_triangulo(diario_yahoo(sim, fecha), 1 if w["nuevo"] == "rojo" else -1); fila["accion_blog_2012"] += " · " + fila["filtro"]["estado"]
         out.append(fila)
     return out
 
@@ -329,7 +356,7 @@ def a_markdown(s):
         w, m = t.get("1week") or {}, t.get("1month") or {}
         vig = lambda x: f"{x['vigente'][0]} ({x['vigente'][1]})" if x and x.get("vigente") else "—"
         L.append(f"| {t['simbolo']} | {w.get('nuevo') or '—'} | {vig(w)} | {vig(m)} | {t.get('sma10_vs_sma20', '—')} | {t.get('accion_blog_2012', '—')} |")
-    L += ["", "*Los Triángulos son una aproximación (ruptura de 3 semanas / 3 meses): el indicador original de MarketClub no es público.*"]
+    L += ["", "*Triángulo = extremo de 3 semanas o 3 meses; el indicador original de MarketClub no es público. En 96 aperturas del autor de 2012 y 2013, el 92 % coincide con un extremo de 3 semanas. Solo informa: no lleva stop ni tamaño.*"]
     return "\n".join(L) + "\n"
 
 

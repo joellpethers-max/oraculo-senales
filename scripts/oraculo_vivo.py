@@ -179,6 +179,8 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
                 t = X[k]; m = (f"ENTRADA {t['direccion'].upper()} (ticket #{t['numero']})", f"NVDA {e['precio']:.2f} a las {hora_usuario(e['hora'])} · stop {t['stop']} (cierre de 5 min) · O1 {t['objetivo1']} · O2 {t['objetivo2']} · {acciones(e['precio'], t['stop'])} acciones", 5)
             elif e["tipo"] == "sin_gatillo": m = ("Sin entrada hoy", "Ningún ticket saltó a tiempo.", 2)
             else: m = (TXT[e["tipo"]], f"NVDA {e['precio']:.2f} a las {hora_usuario(e['hora'])}", 4)
+            tarde = MIN(hm) - MIN(e["hora"])
+            if tarde > 10 and e["tipo"] != "sin_gatillo": m = (f"TARDE ({tarde} min) · " + m[0], m[1] + ("\nEl precio ya se ha movido: no perseguir la entrada." if e["tipo"] == "entrada" else ""), m[2])
             if not avisa(*m): break
             dia["avisos"].append(cl); cambio = True
         if ev != dia.get("eventos"): dia["eventos"], dia["lado"] = ev, k; cambio = True

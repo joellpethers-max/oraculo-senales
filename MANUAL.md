@@ -66,7 +66,11 @@ Reglas del blog:
 - Escalaba la posición y no ponía stop. **Esto choca con la Ley del 1 % de 2026, que manda sobre ella.**
 
 Cómo lo aplica el código:
-- La fórmula de MarketClub no es pública, así que se aproxima: verde = máximo por encima de las 3 semanas (o 3 meses) anteriores; rojo = mínimo por debajo **[fijado]**.
+- La fórmula de MarketClub no es pública, así que se aproxima: verde = máximo por encima de las 3 semanas (o 3 meses) anteriores; rojo = mínimo por debajo. Comprobado el 24-dic-2026: de 96 aperturas del autor con precios disponibles, el 92 % marca un extremo de 15 sesiones (un día cualquiera, el 24 %).
+- Filtros escritos por el autor: no abrir antes del décimo día del MACD (26-feb-2014) y no comprar con el estocástico sobre 80 (14-may-2014). La tabla dice "ESPERAR" si no se cumplen.
+- **Prueba 2012–2026 en los 8 valores de la lista**, cerrando con el triángulo contrario: comprar en rojo, 542 operaciones y +2,8 % de media (+3,6 % desde el día 10 del MACD; comprar cualquier semana, +2,1 %). Vender en verde, 545 operaciones y −6,4 %. Son valores que hoy sabemos que subieron, así que las compras salen favorecidas.
+- Su "autocorrección" es el punto medio entre resistencia y soporte. Esos dos niveles los elegía a mano; ninguna fórmula probada los reproduce y no se calculan.
+- De 309 cierres que publicó, solo uno es pérdida, y 99 aperturas quedaron sin cierre publicado: su porcentaje de acierto no se puede comprobar.
 - Se aplica a la watchlist de `config.json` y solo se informa. Aún no tiene plan de stop ni bitácora.
 
 ## E. Lo que no se ha codificado
