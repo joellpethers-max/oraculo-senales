@@ -92,3 +92,6 @@ Segunda tanda, sobre 710 operaciones y +0,015 R de partida:
 ## Comparación diaria con el autor
 | Fecha | Dirección propia | Dirección del autor | Diferencia máxima en medias |
 |---|---|---|---|
+
+## Avisos tardíos (24-dic-2026)
+Si el vigilante arranca o se retrasa, el aviso empieza por "TARDE (N min)" y, si es una entrada, dice que no se persiga. Umbral **[fijado]**: 10 min en NVDA y Bitcoin, 20 en oro, euro y yen (el oro de Yahoo llega con atraso). La bitácora simulada sigue contando la entrada a su hora.

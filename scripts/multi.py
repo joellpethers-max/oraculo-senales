@@ -199,11 +199,14 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
     x["zonas"] = {k: round(v, 5) for k, v in N.items()}; x.update(entrada=en, salidas=S, abierta=q, ultimo=reg[-1][4]); A = []
     if en:
         A.append((f"{m} entrada", f"{m}: ENTRADA {x['decision']}", f"{'COMPRA' if x['decision'] == 'LARGO' else 'VENDE'} {m} a {f(en['pe'])} ({hora_usuario(HORA(en['t']))})\nStop {f(en['stop'])}\nObjetivo 1: {f(en['o1'])} (cierra la mitad)\nObjetivo 2: {f(en['o2'])}\n"
-                  f"{en['gatillo']} en {en['zona_nombre']} · {lotes(m, en['pe'], en['stop'])} lotes simulados · como mucho 3 velas de 15 min" + ("\nPrecio aproximado: Yahoo va atrasado y se usa el respaldo" if m == "XAUUSD" and "GC=F" in yahoo.RESPALDO else "") + ("\nEn JPYUSD es la dirección contraria" if m == "USDJPY" else ""), 4))
+                  f"{en['gatillo']} en {en['zona_nombre']} · {lotes(m, en['pe'], en['stop'])} lotes simulados · como mucho 3 velas de 15 min" + ("\nPrecio aproximado: Yahoo va atrasado y se usa el respaldo" if m == "XAUUSD" and "GC=F" in yahoo.RESPALDO else "") + ("\nEn JPYUSD es la dirección contraria" if m == "USDJPY" else ""), 4, en["t"]))
         for a, p, mo, h in S:
-            A.append((f"{m} {mo}", f"{m}: " + ("cierra la mitad" if a == .5 and mo == "objetivo 1" else f"cierra ({mo})"), f"{f(p)} a las {hora_usuario(HORA(h))}" + (" · stop a la entrada" if mo == "objetivo 1" else ""), 4))
-    for k, t, cu, p in A:
+            A.append((f"{m} {mo}", f"{m}: " + ("cierra la mitad" if a == .5 and mo == "objetivo 1" else f"cierra ({mo})"), f"{f(p)} a las {hora_usuario(HORA(h))}" + (" · stop a la entrada" if mo == "objetivo 1" else ""), 4, h))
+    for k, t, cu, p, h in A:
         if k not in dia["avisos"]:
+            tarde = ahora.hour * 60 + ahora.minute - h
+            if tarde > 20:  # 20 y no 10: el oro de Yahoo llega con unos 10 min de atraso
+                t = f"TARDE ({tarde} min) · {t}"; cu += "\nEl precio ya se ha movido: no perseguir la entrada." if k.endswith(" entrada") else ""
             if not avisa(t, cu + "\nSolo simulación.", p): break
             dia["avisos"].append(k)
     if (en and not q) or (not en and fd >= limite) or fd >= plano: x["cerrado"] = True

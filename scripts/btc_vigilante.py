@@ -57,7 +57,9 @@ def main(ahora=None):
                 cuerpo = f"Ninguna vela de 1H cerró más allá de {p['puerta']:,.0f} en horario válido. En fin de semana no se entra."
             else:
                 cuerpo = f"BTC {e.get('precio', 0):,.0f} ({cuando})"
-            enviar(TEXTO[e["tipo"]], cuerpo, ["rotating_light"] if e["tipo"] in ("entrada", "stop") else None,
+            tarde = int((ahora - dt.datetime.strptime(ts, "%Y-%m-%d %H:%M")).total_seconds() // 60) if ts and e["tipo"] != "sin_gatillo" else 0
+            if tarde > 10 and e["tipo"] == "entrada": cuerpo += "\nEl precio ya se ha movido: no perseguir la entrada."
+            enviar((f"TARDE ({tarde} min) · " if tarde > 10 else "") + TEXTO[e["tipo"]], cuerpo, ["rotating_light"] if e["tipo"] in ("entrada", "stop") else None,
                    5 if e["tipo"] in ("entrada", "stop") else 4, f"{REPO}/senales/{fecha}.md")
             vivo["notificados"].append(clave); cambios = True
             json.dump(vivo, open(ruta_v, "w"), ensure_ascii=False, indent=1)  # guardado tras cada aviso
