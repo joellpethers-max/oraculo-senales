@@ -4,7 +4,7 @@ Solo cuenta el **Plan #1** (el que se opera). Una muestra de menos de 30 operaci
 
 ## BTC
 
-- Días con señal evaluada: 7 · operaciones disparadas: 3
+- Días con señal evaluada: 8 · operaciones disparadas: 3
 - Acierto: 1/3 (33.3%) — el reglamento exige ≥ 65%
 - Resultado total: 0.28 R · media por operación: 0.09 R · peor racha acumulada: -1.04 R
 - Resultado en USD (tamaño real): -3.45 · cortafuegos: −1650 USD
@@ -15,22 +15,19 @@ Solo cuenta el **Plan #1** (el que se opera). Una muestra de menos de 30 operaci
 
 ## NVDA
 
-- Días con señal evaluada: 8 · operaciones disparadas: 3
-- Acierto: 1/3 (33.3%) — el reglamento exige ≥ 65%
-- Resultado total: -1.74 R · media por operación: -0.58 R · peor racha acumulada: -2.67 R
-- Resultado en USD (tamaño real): -30.13 · cortafuegos: −1650 USD
+- Días con señal evaluada: 9 · operaciones disparadas: 4
+- Acierto: 2/4 (50.0%) — el reglamento exige ≥ 65%
+- Resultado total: -1.00 R · media por operación: -0.25 R · peor racha acumulada: -2.67 R
+- Resultado en USD (tamaño real): -12.79 · cortafuegos: −1650 USD
 
 | Mes | USD | % del capital | Eficiencia mínima +1 % |
 |---|---|---|---|
-| 2026-12 | -30.13 | -0.60% | ❌ |
+| 2026-12 | -12.79 | -0.26% | ❌ |
 
 ## Últimas 20 filas
 
 | Fecha | Activo | Plan | Decisión | Disparo | Entrada | Salida | R |
 |---|---|---|---|---|---|---|---|
-| 2026-12-15 | BTC | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
-| 2026-12-15 | NVDA | 1 | VENDER EN CORTO | si | 123.25 | objetivo2 09:57 a 122.11 | 0.93 |
-| 2026-12-15 | NVDA | 2 | VENDER EN CORTO | no |  | sin gatillo | 0.0 |
 | 2026-12-16 | BTC | 1 | VENDER EN CORTO | si | 42846.71 | breakeven 16:01 a 42846.71 | -0.04 |
 | 2026-12-16 | NVDA | 1 | VENDER EN CORTO | si | 118.96 | stop 12:05 a 119.85 | -1.25 |
 | 2026-12-16 | NVDA | 2 | VENDER EN CORTO | si | 121.68 | trailing 10:15 a 121.75 | 0.44 |
@@ -46,5 +43,8 @@ Solo cuenta el **Plan #1** (el que se opera). Una muestra de menos de 30 operaci
 | 2026-12-22 | BTC | 1 | VENDER EN CORTO | no |  | sin gatillo | 0.0 |
 | 2026-12-22 | NVDA | 1 | COMPRAR (largo) | no |  | sin gatillo | 0.0 |
 | 2026-12-22 | NVDA | 2 | COMPRAR (largo) | no |  | sin gatillo | 0.0 |
+| 2026-12-23 | BTC | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
 | 2026-12-23 | NVDA | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
 | 2026-12-23 | NVDA | 2 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
+| 2026-12-24 | NVDA | 1 | COMPRAR (largo) | si | 141.41 | trailing 10:40 a 142.21 | 0.74 |
+| 2026-12-24 | NVDA | 2 | COMPRAR (largo) | no |  | sin gatillo | 0.0 |
