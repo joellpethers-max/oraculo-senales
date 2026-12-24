@@ -116,6 +116,8 @@ Ninguna se añade. Todas las diferencias caben en el azar.
 
 El bot completo pasa de −0,013 R (583) a −0,002 R (725). La mejora cabe en el azar.
 
+Frente al autor no mejora: coincide en 15 de 19 días antes y después (23-nov al 23-dic). El 24-nov, antes de que publicara esta definición, y el 11-dic habría ido en contra. El 11-dic él siguió la Alerta 95 %; por eso, si la alerta y la Expansión se contradicen, no se opera. Se revisa con días nuevos.
+
 **Noticias de oro (24-dic-2026):** una noticia leída por la IA gratuita solo cuenta como fuerte si otra IA lee el mismo sentido **[fijado]**.
 
 ## Lo que NO está programado

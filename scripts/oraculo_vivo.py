@@ -105,6 +105,7 @@ def decidir(T, P):
     if not s and P.get("coincidencia"):  # «Doble coincidencia = dirección marcada» (22-dic-2026)
         s = P["coincidencia"]; por = "récord repetido de la noche: " + ("máximo, dirección al alza" if s > 0 else "mínimo, dirección a la baja")
     if not s and T.get("regimen"):  # Ticket #1 del 24-dic-2026: «Expansión Tendencial»
+        if oraculo.alerta95(T) == -T["regimen"]: return "NO OPERAR", "la expansión tendencial y la Alerta 95 % marcan lados contrarios", {}  # el 11-dic-2026 siguió la alerta, no la expansión
         s = T["regimen"]; por = "expansión tendencial " + ("alcista" if s > 0 else "bajista") + ": ayer y la madrugada empujan hacia el mismo lado"
     if not s: return "NO OPERAR", por, {}
     for k in (s, -s):
