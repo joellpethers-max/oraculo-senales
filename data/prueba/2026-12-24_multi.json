@@ -1,0 +1,128 @@
+{
+ "fecha": "2026-12-24",
+ "avisos": [],
+ "m": {
+  "XAUUSD": {
+   "noticias": {
+    "revisado": true,
+    "dir": "alcista",
+    "fuerte": true,
+    "motivo": "Datos de inflación (Core PCE 3.4%) más bajos",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "Gold rises as dollar eases; Fed rate hike concerns linger",
+     "Gold Price Forecast: XAU/USD Two-Week Selloff Puts Recovery at Risk",
+     "Gold Price Today on December 24, 2026",
+     "Gold (XAU/USD) Price Forecast: Buyers Defend Support as Recovery Looms",
+     "Gold Down 20% from Last Christmas Eve, Silver Drops 40%",
+     "Gold Price Today: Back Near $3,650 on Christmas Eve After Core PCE Hits 3.4%",
+     "Gold price falls as US rate-hike bets persist despite soft inflation data",
+     "Gold lackluster as sticky inflation reinforces Fed rate-hike bets",
+     "Gold price in India: Rates on December 24",
+     "Gold will rally on currency debasement, silver set to outperform, PGM prices could rebound on supply dip – Sprott’s McIntyre",
+     "Gold prices rise as dollar retreats, investors assess U.S. inflation outlook By Investing.com",
+     "Liberty Gold Corp. (LGD.TO) Stock Price, News, Quote & History",
+     "Gold Rate Today in Nadia (24 Dec 2026)",
+     "Gold Rises As Dollar Pauses Rally",
+     "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 24, 2026",
+     "Gold prices crashed 24% in 2026: Should investors expect rate recovery in 2027? 3 factors can add glitter to metal",
+     "Gold Price Today on December 23, 2026",
+     "Gold near one-month low as US rate-hike bets persist despite soft inflation data"
+    ]
+   },
+   "intentos": 1
+  },
+  "EURUSD": {
+   "noticias": {
+    "revisado": true,
+    "dir": "alcista",
+    "fuerte": true,
+    "motivo": "Ruptura alcista tras la decisión del BCE",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "Singapore Dollar - Euro (SGD - EUR) Exchange Rate",
+     "Euro to US Dollar Exchange Rate December 28 2026",
+     "Euro holds near 21-month lows against Canadian Dollar amid thin holiday trade",
+     "US Dollar Price Forecast: DXY Holds Under 106.66, EUR/USD Guards 1.0656, GBP/USD Stalls",
+     "EUR/USD Forecast: Is Fed-ECB Policy Divergence Weighing on the Euro?",
+     "Dollar, Euro And Yuan Fall on the BCSE Ahead Of Long Weekend",
+     "Euro under pressure as dollar strength and energy shock threaten deeper losses",
+     "Euro To Dollar End-of-Year Forecasts: Five Banks And Their 2027 Predictions",
+     "Euro edges higher but remains close to annual lows against dollar",
+     "Dollar-Yen Rises to 161.78, Supported by Crude Oil Gains and U.S. Yields; Position Adjustments Ahead of PCE",
+     "Exchange rates for December 24: the dollar and euro continue to fall",
+     "Tokyo FX: Dollar-Yen Consolidates Near Highs Around 161.80 Yen; Firm U.S. Long-Term Yields Provide Support",
+     "EUR/USD forecast: Oversold bounce but Fed tightening bets keep dollar underpinned",
+     "EUR/USD Analysis: What’s Next for the Euro After the ECB Decision?",
+     "EUR/USD Breaks Bear Flag After ECB",
+     "EUR/USD Under Christmas Pressure: Could the Euro Hit Fresh Lows Before Year-End?",
+     "Euro Weakness Leaves Dollar Running Solo… Divergent Rate-Hike Paces Tighten the Noose on Yen Defense",
+     "Tokyo FX Market: Dollar-Yen Edges Higher in Upper 161 Range; BOJ Governor Ueda's Speech Passes Without Incident, Thin Trading Persists"
+    ]
+   },
+   "intentos": 1
+  },
+  "USDJPY": {
+   "noticias": {
+    "revisado": true,
+    "dir": "alcista",
+    "fuerte": true,
+    "motivo": "USD/JPY sube tras el aumento de tipos del BoJ",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "USD/JPY Analysis: Fed and Inflation Data Keep Pressure on the Yen",
+     "US Dollar to Japanese Yen Exchange Rate December 28 2026",
+     "Dollar-Yen Rises to 161.78, Supported by Crude Oil Gains and U.S. Yields; Position Adjustments Ahead of PCE",
+     "USD/JPY Analysis: Yen Struggles Despite BoJ Rate Hike",
+     "Japanese Yen dips towards 162.00 as US data backs Fed tightening bets",
+     "Dollar gains as inflation, growth data back Fed hike bets",
+     "Yen slips against dollar despite expectations of further Bank of Japan rate hikes",
+     "Australian Dollar - Japanese Yen (AUD - JPY) Exchange Rate",
+     "Yen Watchers Divided on Prospect for Currency to Rebound in 2027: JPY/USD",
+     "Dollar Slips Against Major Peers Ahead Of Holiday Weekend",
+     "Dollar Holds Firm Even as Risk Sentiment Improves Ahead of Christmas",
+     "Tokyo FX: Dollar-Yen Consolidates Near Highs Around 161.80 Yen; Firm U.S. Long-Term Yields Provide Support",
+     "Why is Japanese Yen rising despite firm Fed hike expectations?",
+     "Japanese Yen extends range play amid looming intervention risks, BoJ uncertainty",
+     "Dollar Softens Amid Thin Year-End Trading; Won-Dollar at 1,334 Level, Yen Falls for Fourth Day",
+     "Tokyo FX Market: Dollar-Yen Edges Higher in Upper 161 Range; BOJ Governor Ueda's Speech Passes Without Incident, Thin Trading Persists",
+     "Dollar-Yen Faces 162-Yen Wall on Christmas Eve; Ueda Speech and Intervention Watch in Focus",
+     "Dollar-Yen Choppy in the Upper 161 Range on Christmas Eve in Tokyo FX; Thin Participation Leaves Market Without Direction"
+    ]
+   },
+   "intentos": 1
+  },
+  "NASDAQ": {
+   "noticias": {
+    "revisado": true,
+    "dir": "bajista",
+    "fuerte": true,
+    "motivo": "Inflación subyacente al máximo de tres años",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "Stocks Finish Higher on Positive US Economic News and Easing Trade Tensions",
+     "US Chip Export Curbs, Anthropic’s Nasdaq-100 Inclusion And OpenAI Agents Going Off-Script Kept Tech Investors Glued In Christmas Week",
+     "Nasdaq 100 Forecast: NDX set for weekly fall as AI financing worries hit",
+     "NASDAQ 100 Index(.NDX) Stock Price Today | Quotes & News",
+     "Nasdaq 100: Chip Stocks Weaken as Core PCE Inflation Hits Three-Year High",
+     "Anthropic Stock Rebounds With 10% Rally After Rocky Start to Nasdaq-100 Membership",
+     "Overlay Shares Nasdaq 100 Income ETF (OVQ) ETF Price and Holdings",
+     "GM Stock Closes In on Its Record High After Nasdaq-100 Debut",
+     "2 New Tailwinds Could Help Anthropic Stock After Its Nasdaq-100 Sell-Off",
+     "5 Artificial Intelligence ETFs that Have Surpassed Nasdaq-100 in 2026",
+     "Nasdaq-100 (Derivatives) USD (NDX42522-USD) Latest Stock News & Headlines",
+     "Foresight Regains Full Nasdaq Listing Compliance",
+     "Behind the AI Stock Surge, a ¥14.8 Billion \"Contrarian\" Bet: The Anatomy of a Massive Short, Concentrated in Anthropic Futures",
+     "Nasdaq-100 (Derivatives) USD (NDX42522-USD) Interactive Price Chart",
+     "Alnylam Pharmaceuticals (ALNY) Faces A Fresh Test On Nasdaq 100 Exit And Pexamsiran Data",
+     "\"The stock market has turned into a pinball machine\": The S&P 500 and Nasdaq rebounded ahead of Christmas",
+     "The Nasdaq-100 Is Gapping at the Open Like It Did in 2008, 2020 and 2022",
+     "QQQI ETF Price Forecast — QQQI ($50.19) $52.08 Upside Target on Nasdaq Rebound and 13.3% Payout"
+    ]
+   },
+   "intentos": 1
+  }
+ },
+ "agenda": [],
+ "agenda_ok": true
+}

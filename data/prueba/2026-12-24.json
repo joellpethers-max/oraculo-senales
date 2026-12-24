@@ -1,0 +1,31 @@
+{
+ "fecha": "2026-12-24",
+ "avisos": [],
+ "previo": {
+  "generado_ny": "09:15",
+  "noticias": {
+   "revisado": true,
+   "ia": "groq:openai/gpt-oss-120b",
+   "propio": [
+    "SpaceX’s Moat Is “100x the Nvidia Moat,” per Sequoia’s Shaun Maguire. Yet SpaceX Reportedly Is Nvidia’s Biggest Buyer",
+    "CoreWeave Has a SpaceX Problem: Same 1.7 GW Today, $250 Billion of Nvidia Chips Reportedly Coming"
+   ],
+   "comun": [
+    "“Just Two Stocks,” Micron and Nvidia, Drive About Half of Expected S&P Earnings Growth, Sonders Says. Index Funds Ride Them",
+    "China Curbs Are “Economically Irrelevant for Nvidia at Worst,” per Gavin Baker. It Will Sell Every Rubin It Can Make",
+    "Chip Stocks Have Swung 5% or More in a Day 33 Times in 2026. In 2008, It Happened 23 Times"
+   ],
+   "ruido": 9,
+   "bloques": {
+    "propio": 1,
+    "comun": 1,
+    "ruido": 1
+   },
+   "direccion": "alcista"
+  },
+  "veta": [],
+  "fed": false,
+  "agenda": [],
+  "agenda_ok": true
+ }
+}
