@@ -21,7 +21,9 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 | Dos tickets, principal y contingencia; ruptura confirmada de la parada | Módulo 7 | Cierre de 5 min más allá del máximo o mínimo del pre-mercado. El primero anula al otro (OCO) |
 | Stop detrás del siguiente nivel, por cierre de 5 min | Módulo 7 | Entre 0,25 % y 1,2 % **[fijado]** |
 | Cobrar la mitad en el objetivo 1 y stop a la entrada | Módulo 7, U4.4 | Sí |
-| Asegurar beneficio al cierre de la 3.ª vela | U3.3 | Si va ganando, cierra todo |
+| Tercera vela | U3.3; 7-jul-2026 («mecánica e inquebrantable») | Al cierre de la 3.ª vela se cierra todo, gane o pierda |
+| Vela contraria | 19-jun y 7-jul-2026 | Lápida en un largo (o libélula en un corto): se cierra ya, aunque sea con una pérdida pequeña. También en oro, euro y yen |
+| Bitcoin, fin de semana | 11-jun y 18-oct-2026 | Sin entradas desde el viernes a las 16:00 hasta el domingo a las 18:00 NY. Desde 2021: de −0,045 a −0,030 R por operación |
 | Nada en el ruido 9:30–9:45; volumen bajo tras las 11:30 | U27; 23-dic-2026 | Entradas de 9:45 a 11:30 |
 | Resultados de NVIDIA o decisión de la Fed | U27 | Día de resultados: no se opera. Fed: plano a las 13:55 |
 | Datos económicos fuertes | U2 | Sin entradas de 5 min antes a 15 después |
@@ -36,8 +38,9 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 | Regla antigua | 617 | 54 % | −0,10 R | −0,19 a −0,00 |
 | Oráculo, solo ticket #1 | 525 | 66 % | +0,00 R | −0,08 a +0,09 |
 | Oráculo, los dos tickets | 808 | 65 % | −0,00 R | −0,07 a +0,07 |
-| **Igual, con la Ley de los 3 Términos (la activa)** | 710 | 65 % | +0,01 R | −0,06 a +0,09 |
-| La activa, con el doble de costo | 710 | 62 % | −0,02 R | −0,10 a +0,06 |
+| Igual, con la Ley de los 3 Términos | 710 | 65 % | +0,01 R | −0,06 a +0,09 |
+| **Igual, con 3.ª vela obligatoria y vela contraria (la activa)** | 710 | 58 % | +0,02 R | −0,05 a +0,09 |
+| La activa, con el doble de costo | 710 | 55 % | −0,02 R | −0,08 a +0,05 |
 
 **Lectura: no demuestra que gane dinero.** Es más fiel y pierde menos que la regla antigua, pero el resultado es casi cero. La prueba no incluye noticias, resultados, Fed ni récords, porque no hay archivo fiable de todo ello.
 
@@ -56,6 +59,23 @@ Sobre la versión de dos tickets (811 operaciones, −0,01 R). Con tantas prueba
 | MACD a favor | 698 | −0,04 R |
 
 El volumen es la única que mejora en los dos periodos con cierta distancia; se anota en la bitácora (`volumen_rel`) para decidir con datos nuevos.
+
+Segunda tanda, sobre 710 operaciones y +0,015 R de partida:
+
+| Regla | Operaciones | Media |
+|---|---|---|
+| Entrar solo hasta las 10:30 | 583 | +0,02 R |
+| Salir si el precio vuelve a la entrada | 710 | +0,02 R |
+| Esperar el retroceso a la puerta | 596 | +0,02 R |
+| EMA 200 de 5 min a favor | 558 | +0,02 R |
+| Invertir la posición tras el stop | 710 | +0,02 R |
+| Manda la vela de 15 min | 641 | +0,02 R |
+| "Zona zombie" (entre EMA 20 y 50): no entrar | 689 | +0,01 R |
+| Salir si la 1.ª vela no gana | 710 | +0,01 R |
+| EMA 50 de 5 min a favor | 649 | +0,00 R |
+| Vela del color de la operación | 626 | −0,02 R |
+| "Vela de entrada" (mínimo mayor que el anterior) | 619 | −0,04 R |
+| Entrar en la segunda vela | 496 | −0,05 R |
 
 ## Lo que NO está programado
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.

@@ -10,9 +10,9 @@ CFG = json.load(open(os.path.join(RAIZ, "config.json"))); O = CFG["oraculo"]
 BASE = os.path.join(RAIZ, "data/oraculo"); BIT = os.path.join(BASE, "bitacora.csv")
 CAMPOS = ["fecha", "decision", "motivo", "hercules", "bloques", "disparo", "ticket", "hora_entrada", "entrada", "stop", "salida", "acciones", "R", "usd", "volumen_rel"]
 MIN = lambda h: int(h[:2]) * 60 + int(h[3:5])
-FIN = {"objetivo2", "stop", "breakeven", "trailing", "vela3", "plano", "sin_gatillo"}
+FIN = {"doji", "objetivo2", "stop", "breakeven", "trailing", "vela3", "plano", "sin_gatillo"}
 TXT = {"objetivo1": "OBJETIVO 1: cierra la mitad y stop a la entrada", "objetivo2": "OBJETIVO 2: cierra el resto", "stop": "STOP: cierra todo",
-       "breakeven": "STOP EN LA ENTRADA: cierra el resto", "trailing": "TRAILING: cierra el resto (EMA 9)", "vela3": "3.ª VELA: asegura la ganancia, cierra todo", "plano": "FIN DE SESIÓN: cierra todo"}
+       "breakeven": "STOP EN LA ENTRADA: cierra el resto", "trailing": "TRAILING: cierra el resto (EMA 9)", "vela3": "3.ª VELA: cierra todo, gane o pierda", "doji": "VELA CONTRARIA (lápida o libélula): cierra todo ya", "plano": "FIN DE SESIÓN: cierra todo"}
 activo = lambda fecha: fecha >= O["activo_desde"]
 
 
@@ -114,7 +114,7 @@ def acciones(pe, stop):
 def simular(X, reg, sem, veta, plano, limite, fin):
     """Los dos tickets armados a la vez; el primero que entra anula al otro (OCO). Devuelve (lado, eventos)."""
     V = [{"datetime": f"2000-01-01 {v[0] // 60:02d}:{v[0] % 60:02d}:00", "open": v[1], "high": v[2], "low": v[3], "close": v[4]} for v in reg]
-    R = {k: letra_motor.simular(p, V, sem, plano, limite, fin, x={"inicio": "09:45", "vela3": "todo", "no_perseguir_R": 1.0, "veta": veta}) for k, p in X.items()}
+    R = {k: letra_motor.simular(p, V, sem, plano, limite, fin, x={"inicio": "09:45", "vela3": "siempre", "doji_contra": True, "no_perseguir_R": 1.0, "veta": veta}) for k, p in X.items()}
     E = [(e["hora"], k) for k, ev in R.items() for e in ev if e["tipo"] == "entrada"]
     if E: k = min(E)[1]; return k, [e for e in R[k] if e["tipo"] != "no_persigue"]
     ev = next(iter(R.values()), []); return None, [e for e in ev if e["tipo"] == "sin_gatillo"]

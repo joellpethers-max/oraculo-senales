@@ -5,6 +5,8 @@
   cruce39           la entrada exige EMA3 y EMA9 (5 min) del lado del plan
   gatillo           "puerta" | "doji" (T de U3.2 a favor, stop en la mecha) | "ambos"
   vela3             None | "mitad" | "todo": al cierre de la 3.a vela tras la entrada, si hay ganancia (U3.3), y stop a la entrada (U4.4 fase 2)
+                    | "siempre": se cierra todo en la 3.a vela, gane o pierda (7-jul-2026: «regla mecánica e inquebrantable»)
+  doji_contra       vela lápida (largo) o libélula (corto) tras la entrada: se cierra ya, aunque sea con pérdida mínima (19-jun y 7-jul-2026)
   vela_salida       si hay ganancia y la vela no supera el extremo de la anterior, se cierra
   min_gatillo       5 o 15
 """
@@ -68,7 +70,7 @@ def simular(p,v1,semilla=(),plano="15:55",limite="11:30",ahora_min=None,x=None):
         if m+1>tope: break
         if m>=fin: return f("plano",m,v["open"])
         k=m//5*5
-        blo=dict(m=k,high=v["high"],low=v["low"]) if blo is None or blo["m"]!=k else dict(m=k,high=max(blo["high"],v["high"]),low=min(blo["low"],v["low"]))
+        blo=dict(m=k,open=v["open"],high=v["high"],low=v["low"]) if blo is None or blo["m"]!=k else dict(m=k,open=blo["open"],high=max(blo["high"],v["high"]),low=min(blo["low"],v["low"]))
         c=v["close"]; sig=_m(v1[i+1]) if i+1<len(v1) else None
         cierra=m+1>=k+5 or (sig is not None and sig>=k+5)
         if cierra and s*(c-stop)<=0: return f("breakeven" if mitad else "stop",k+5,c)
@@ -77,6 +79,8 @@ def simular(p,v1,semilla=(),plano="15:55",limite="11:30",ahora_min=None,x=None):
         if mitad and s*(ext-o2)>=0: return f("objetivo2",m,o2)
         if not cierra: continue
         gana=s*(c-pe)>0; velas.append(blo)
+        if x.get("vela3")=="siempre" and len(velas)*5==3*n: return f("vela3",k+5,c)
+        if x.get("doji_contra") and doji(blo["open"],blo["high"],blo["low"],c)==-s: return f("doji",k+5,c)
         if x.get("vela3") and len(velas)*5==3*n and gana:
             if x["vela3"]=="todo": return f("vela3",k+5,c)
             if not mitad: mitad=True; stop=pe; f("vela3_mitad",k+5,c); continue

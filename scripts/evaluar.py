@@ -115,7 +115,7 @@ def main(fecha):
         k1 = binance("BTCUSDT", "1m", 1000, ms) + binance("BTCUSDT", "1m", 441, ms + 1000 * 60000)
         h1 = [x for x in binance("BTCUSDT", "1h", 30, start_ms=ms) if x["datetime"] >= ini.strftime("%Y-%m-%d %H:%M:%S")]
         r = simular({**p, "acciones": p["cantidad_btc"]}, h1, k1, plano="99:99", limite_entrada="99:99", inicio="00:00",
-                    min_gatillo=60, fin_validez=ini + dt.timedelta(hours=24))
+                    min_gatillo=60, fin_validez=ini + dt.timedelta(hours=24), pausa=mercado.pausa_btc)
         filas.append({**base, "direccion": p["direccion"], "puerta": p["puerta"], "stop": p["stop"], "objetivo1": p["objetivo1"],
                       "objetivo2": p["objetivo2"], "cantidad": p["cantidad_btc"], **r})
     todo = anotar(filas)

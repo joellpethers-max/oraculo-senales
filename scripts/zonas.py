@@ -68,7 +68,7 @@ def gestion(V1,V,en,s,plano,x):
         z=fin.get(f15) if sig>=f15 else None
         if z and z[0]>cj:
             i,v=z; k+=1; gana=s*(c-pe)>0
-            if gana and doji(*v[1:])==-s: S.append((q,c,'doji contrario',f15)); return S,0
+            if doji(*v[1:])==-s: S.append((q,c,'doji contrario',f15)); return S,0
             if gana and k>1 and (v[2]<prev[2] if s>0 else v[3]>prev[3]): S.append((q,c,'vela de salida',f15)); return S,0
             if k>=3: S.append((q,c,'3.ª vela',f15)); return S,0
             prev=v

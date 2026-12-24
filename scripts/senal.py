@@ -219,7 +219,7 @@ def btc(fecha):
         p1 = {"direccion": direc, "gatillo": f"vela de 1H que CIERRE {'por encima' if s > 0 else 'por debajo'} de {puerta:,.0f}",
               "puerta": r2(puerta), "stop": r2(puerta - s * d), "objetivo1": r2(puerta + s * d), "objetivo2": r2(puerta + s * 2 * d),
               "trailing_callback": r2(d), "cantidad_btc": round(cant, 5), "riesgo_usd": round(cant * d, 2),
-              "gestion": "En Objetivo 1 cerrar la mitad y subir el stop a la entrada; el resto en Objetivo 2, en el stop o al caducar (validez 24h). (El trailing de 1/3 de la Unidad 27 está pendiente de aprobación.)"}
+              "gestion": "En Objetivo 1 cerrar la mitad y subir el stop a la entrada; el resto en Objetivo 2, en el stop o al caducar (validez 24h). Sin entradas desde el viernes a las 16:00 hasta el domingo a las 18:00, hora de Nueva York. (El trailing de 1/3 de la Unidad 27 está pendiente de aprobación.)"}
     return {"activo": "BTC", "fecha": fecha, "decision": dec, "estructura_1h": e1, "estructura_3d": e3,
             "vela_mensual": {"apertura": r2(m["open"]), "maximo": r2(m["high"]), "minimo": r2(m["low"]), "actual": r2(m["close"]), "lectura": mensual, "retroceso": r2(retro * 100)},
             "rango_24h": {"maximo": r2(hi), "minimo": r2(lo), "tercio": r2(tercio)}, "plan1": p1}

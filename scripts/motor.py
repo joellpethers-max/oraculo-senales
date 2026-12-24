@@ -31,7 +31,7 @@ def tamano_real(x, pe, stop):
     return max(0, min(n, int(x["techo_disparo_usd"] // pe)))
 
 
-def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30", inicio="09:35", min1=1, min_gatillo=5, fin_validez=None, ema_previas=None):
+def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30", inicio="09:35", min1=1, min_gatillo=5, fin_validez=None, ema_previas=None, pausa=None):
     """Recorre velas CERRADAS y devuelve la lista de eventos del plan.
     p: plan con direccion, puerta, stop, objetivo1, objetivo2 y, opcional, "ejecucion" (reglas aprobadas el 14-dic-2026):
        no_perseguir_R: no entrar si la vela del gatillo cierra más allá del O1 o a más de N R de la puerta (se espera retroceso);
@@ -40,6 +40,7 @@ def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30"
        riesgo_max_usd / techo_disparo_usd: tamaño con el riesgo real de la entrada.
        Sin "ejecucion" se aplica la regla anterior (toque del stop, break-even y O2).
     velas5: velas del gatillo (min_gatillo minutos: 5 en NVDA, 60 en BTC). fin_validez: datetime tras el cual el plan caduca (BTC: 24 h). velas1: velas finas (gestión; min1 = su duración en minutos).
+    pausa: función(cierre de la vela) -> True si no se puede entrar (BTC: fin de semana).
     ahora: datetime (hora NY, sin tz); velas que no hayan cerrado aún se ignoran. None = todas.
     Regla de gestión (Unidad 4.4): mitad en O1 y stop a break-even; resto en O2, trailing, stop o plano.
     Supuesto conservador: si en una misma vela se tocan stop y objetivo, cuenta primero el stop."""
@@ -55,6 +56,8 @@ def eventos(p, velas5, velas1, ahora=None, plano="15:55", limite_entrada="11:30"
         if fin_validez and t_fin > fin_validez:
             break
         if t_fin.strftime("%H:%M") < inicio or v["datetime"][11:16] >= limite_entrada:
+            continue
+        if pausa and pausa(t_fin):
             continue
         if s * (v["close"] - p["puerta"]) > 0:
             c = v["close"]

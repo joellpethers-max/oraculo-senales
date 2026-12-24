@@ -22,3 +22,11 @@ def dia_habil_anterior(fecha):
     while not abierto(d.isoformat()):
         d -= dt.timedelta(days=1)
     return d.isoformat()
+
+
+def pausa_btc(t_utc):
+    """Bitcoin: fuera del mercado desde el cierre del viernes (16:00 NY) hasta el domingo a las 18:00 NY (Postal 003 y volumen del 18-oct-2026).
+    Solo impide entrar; una posición ya abierta sigue con su stop y sus objetivos."""
+    from zoneinfo import ZoneInfo
+    t = t_utc.replace(tzinfo=dt.timezone.utc).astimezone(ZoneInfo("America/New_York")); d, m = t.weekday(), t.hour * 60 + t.minute
+    return d == 5 or (d == 4 and m >= 960) or (d == 6 and m < 1080)

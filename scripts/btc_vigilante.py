@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(__file__))
 from datos import binance, ny_a_utc_ms
 from motor import eventos
+import mercado
 from ntfy import enviar, CFG, REPO
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -42,7 +43,7 @@ def main(ahora=None):
         m1 = binance("BTCUSDT", "1m", 1000, start_ms=ini_ms)
         while m1 and len(m1) % 1000 == 0 and dt.datetime.strptime(m1[-1]["datetime"], "%Y-%m-%d %H:%M:%S") < min(ahora, fin):
             m1 += binance("BTCUSDT", "1m", 1000, start_ms=int(dt.datetime.strptime(m1[-1]["datetime"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC).timestamp() * 1000) + 60000)
-        ev = eventos(p, h1, m1, ahora, plano="99:99", limite_entrada="99:99", inicio="00:00", min_gatillo=60, fin_validez=fin)
+        ev = eventos(p, h1, m1, ahora, plano="99:99", limite_entrada="99:99", inicio="00:00", min_gatillo=60, fin_validez=fin, pausa=mercado.pausa_btc)
         for e in ev:
             ts = e.get("ts")  # fecha y hora UTC completas (las 24 h cruzan medianoche)
             clave = f"{e['tipo']}@{ts or e['hora']}"
@@ -53,7 +54,7 @@ def main(ahora=None):
                 cuerpo = (f"{p['direccion'].upper()} a {e['precio']:,.0f} (vela 1H cerrada {cuando})\n"
                           f"Stop {p['stop']:,.0f} · O1 {p['objetivo1']:,.0f} · O2 {p['objetivo2']:,.0f} · {p['cantidad_btc']} BTC")
             elif e["tipo"] == "sin_gatillo":
-                cuerpo = f"Ninguna vela de 1H cerró más allá de {p['puerta']:,.0f} en las 24 h de validez."
+                cuerpo = f"Ninguna vela de 1H cerró más allá de {p['puerta']:,.0f} en horario válido. En fin de semana no se entra."
             else:
                 cuerpo = f"BTC {e.get('precio', 0):,.0f} ({cuando})"
             enviar(TEXTO[e["tipo"]], cuerpo, ["rotating_light"] if e["tipo"] in ("entrada", "stop") else None,
