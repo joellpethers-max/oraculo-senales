@@ -1872,5 +1872,6 @@
   }
  },
  "agenda": [],
- "agenda_ok": true
+ "agenda_ok": true,
+ "cerrado": true
 }
