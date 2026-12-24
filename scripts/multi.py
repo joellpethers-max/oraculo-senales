@@ -90,6 +90,14 @@ def noticias(m):
     return {"revisado": True, "dir": o["dir"], "fuerte": o["fuerte"], "motivo": str(o.get("motivo"))[:160], "ia": quien, "titulares": T}
 
 
+def de_claude(m, fecha):
+    """Lectura de Claude de las 9:20 (data/diario/FECHA/noticias_multi.json). Manda sobre la IA gratuita; si falta o está mal escrita, None."""
+    try: x = leer(os.path.join(RAIZ, "data/diario", fecha, "noticias_multi.json"), {}).get(m)
+    except Exception as e: print("noticias_multi.json:", e); return None
+    if not isinstance(x, dict) or x.get("dir") not in ("alcista", "bajista", "neutral") or not isinstance(x.get("fuerte"), bool): return None
+    return {"revisado": True, "dir": x["dir"], "fuerte": x["fuerte"], "motivo": str(x.get("motivo", ""))[:160], "ia": "Claude"}
+
+
 def ajuste(m, precio):
     """Diferencia futuro -> contado, para dar el precio que se ve en el bróker. Oro: coste del futuro; Nasdaq: índice de Yahoo."""
     try:
@@ -172,10 +180,12 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
         h = yahoo.velas(c["y"], "15m", "1mo", True, ahora); pre = [v for v in bruto(h, fecha) if 240 <= v[0] < 570]
         if len(pre) < 15: raise RuntimeError("faltan velas de la madrugada")
         x.update(estado=estado(D), pre=pre, previas=[round(v["close"], 6) for v in h if v["datetime"] < f"{fecha} 09:30"][-400:], ajuste=ajuste(m, reg[-1][4]), precio=reg[0][4])
-        x["veta"] = [[t - 5, t + 15] for p, t, _ in dia["agenda"] if p in c["pais"]]; eco = x["estado"]["eco"]; n = x["noticias"]
+        x["veta"] = [[t - 5, t + 15] for p, t, _ in dia["agenda"] if p in c["pais"]]; eco = x["estado"]["eco"]; c2 = de_claude(m, fecha)
+        if c2: x["noticias"] = {**c2, "ia_gratis": {k: x["noticias"].get(k) for k in ("dir", "fuerte", "motivo")}}
+        n = x["noticias"]
         d = {"positivo": "LARGO", "negativo": "CORTO"}.get(eco)
         contra = d and n["fuerte"] and n["dir"] == ("bajista" if d == "LARGO" else "alcista")
-        if contra:  # un titular solo no basta: el precio debe acompañarlo [fijado: 1 % en NVDA, escalado a cada mercado]
+        if contra and n.get("ia") != "Claude":  # un titular leído por la IA gratuita no no basta: el precio debe acompañarlo [fijado: 1 % en NVDA, escalado a cada mercado]
             mov = (x["precio"] / x["estado"]["ant"]["close"] - 1) * 100 * (1 if n["dir"] == "alcista" else -1); x["mov_noticia_pct"] = round(mov, 3); contra = mov >= x["estado"]["k"]
         x["decision"] = "NO OPERAR (sin dirección clara)" if not d else f"NO OPERAR (noticia fuerte en contra: {n['motivo']})" if contra else d
         if d is None or contra: x["cerrado"] = True

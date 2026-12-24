@@ -23,6 +23,9 @@ Twelve Data admite como máximo **8 consultas por minuto**. Si salta el límite,
      `{"hercules": "SI"|"NO", "direccion": "alcista"|"bajista"|null, "propio": [...], "comun": [...], "ruido": [...], "macro_hoy": [...], "bloques": {"propio": 1|0|-1, "comun": 1|0|-1, "ruido": 1|0|-1}}`
      `bloques` = sentido de cada grupo (1 alcista, −1 bajista, 0 neutro o dudoso). Hércules = SI o los tres iguales **fijan la dirección** del ticket principal.
    - **Hércules = SI** solo con un fundamento propio que separe a NVDA de su sector. En la duda, **NO**.
+5a. **Noticias de oro, euro y yen** (pedido por el usuario el 24-dic-2026): leer las noticias de las últimas 20 h y escribir, **antes de las 9:30**, `data/diario/FECHA/noticias_multi.json`:
+     `{"XAUUSD": {"dir": "alcista|bajista|neutral", "fuerte": true|false, "motivo": "..."}, "EURUSD": {...}, "USDJPY": {...}}`
+     `dir` = efecto sobre el precio del par (USDJPY sube si el yen se debilita). `fuerte` solo con un hecho nuevo y confirmado que mueva el precio por sí solo (banco central, dato, guerra); opinión, análisis técnico o hecho ya descontado = `false`. En la duda, `neutral` y `false`. Una fuerte en contra anula la señal.
 6. **Señal:** `python3 scripts/senal.py FECHA`. Genera `senales/FECHA.md` y `data/diario/FECHA/senal.json`.
 7. **Añadir a `senales/FECHA.md`** una sección **"Contexto"** con:
    - las viñetas del blog;

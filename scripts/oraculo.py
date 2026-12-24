@@ -34,12 +34,19 @@ def tabla(regular_ayer, post_ayer, noche, pre, apertura, seguidas_regular, segui
     T = {"apertura": O, "cierre_4pm": regular_ayer[-1][4], "corte_8pm": post_ayer[-1][4] if post_ayer else None, "max_ayer": mx(of), "min_ayer": mn(of),
          "max_pm": mx(pre), "min_pm": mn(pre), "cuatro_am": pre[0][1], "max_noche": mx(noche) if noche else None, "min_noche": mn(noche) if noche else None,
          "c4": c4, "pm": pm, "max_ext": mx(ext), "min_ext": mn(ext)}
+    T.update(hitos7(pre))
     T["t_pm"], T["t_of"], T["t_ext"] = (.33 * (T["max_" + k] - T["min_" + k]) for k in ("pm", "ayer", "ext"))
     T["pb"] = (O - pm["bi"]) / (pm["bs"] - pm["bi"]) * 100 if pm["bs"] > pm["bi"] else 50.
     r = T["max_ext"] - T["min_ext"]; T["radar3"] = (O - T["min_ext"]) / r * 100 if r else 50.
     T["gap"] = O - T["cierre_4pm"]
     T["alerta95"] = 1 if abs(O - T["max_pm"]) <= .0015 * O else -1 if abs(O - T["min_pm"]) <= .0015 * O else 0
     return T
+
+
+def hitos7(pre):
+    """Postal 1467: además de las 4:00, encuadran la apertura el precio de las 7:00 y los extremos de 7:00 a 9:30."""
+    S = [v for v in pre if v[0] >= 420]
+    return {"siete_am": S[0][1], "max_7": max(v[2] for v in S), "min_7": min(v[3] for v in S)} if S else {"siete_am": None, "max_7": None, "min_7": None}
 
 
 def escalera(T):
@@ -58,8 +65,9 @@ def escalera(T):
         for k, q in (("m20", "Media 20"), ("m50", "Media 50"), ("m200", "Media 200"), ("iman", "Imán"), ("bs", "Banda superior"), ("bi", "Banda inferior"), ("sar", "SAR")):
             N[f"{q} {n}"] = b[k]
     for k, q in (("max_ayer", "Máximo de ayer"), ("min_ayer", "Mínimo de ayer"), ("corte_8pm", "Corte 8PM"), ("max_pm", "Lechuga (máximo pre-mercado)"), ("min_pm", "Barrido (mínimo pre-mercado)"),
-                 ("cuatro_am", "Frontera 4AM"), ("max_noche", "Máximo nocturno"), ("min_noche", "Mínimo nocturno")):
-        if T[k] is not None:
+                 ("cuatro_am", "Frontera 4AM"), ("max_noche", "Máximo nocturno"), ("min_noche", "Mínimo nocturno"),
+                 ("siete_am", "Hito 7AM"), ("max_7", "Máximo 7:00-9:30"), ("min_7", "Mínimo 7:00-9:30")):
+        if T.get(k) is not None:
             N[q] = T[k]
     return N
 

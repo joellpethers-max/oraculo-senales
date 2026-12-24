@@ -86,6 +86,8 @@ def decidir(T, P):
     P["tres_de_tres"] = tres; X = {}
     if h == "SI" and hd: s, por = hd, "Hércules SÍ: noticia propia " + ("alcista" if hd > 0 else "bajista")   # sus planes del 6 y 18-nov-2026
     elif tres: s, por = tres, "los 3 bloques de noticias " + ("a favor de subir" if tres > 0 else "a favor de bajar")  # su plan del 10-nov-2026
+    if not s and P.get("coincidencia"):  # «Doble coincidencia = dirección marcada» (22-dic-2026)
+        s = P["coincidencia"]; por = "récord repetido de la noche: " + ("máximo, dirección al alza" if s > 0 else "mínimo, dirección a la baja")
     if not s: return "NO OPERAR", por, {}
     for k in (s, -s):
         if h == "SI" and hd == -k: continue                        # Hércules en contra

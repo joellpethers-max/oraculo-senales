@@ -10,7 +10,7 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 ## Reglas programadas
 | Regla | Fuente | Cómo se aplica |
 |---|---|---|
-| Tabla y escalera: tercios del 33 % (pre-mercado, oficial, extendido), tercios del gap, medias, imanes, bandas, SAR, Lechuga, Barrido, corte de las 20:00, giros extremos | Oráculos, dic-2026 | Unos 45 niveles exactos |
+| Tabla y escalera: tercios del 33 % (pre-mercado, oficial, extendido), tercios del gap, medias, imanes, bandas, SAR, Lechuga, Barrido, corte de las 20:00, giros extremos | Oráculos, dic-2026 | Unos 48 niveles exactos |
 | Sincronía de los dos ecosistemas (16:00 y pre-mercado) | Observación #1 | Fija el ticket #1 |
 | Exceso fuera de banda (%B > 100) sin sincronía | 18 y 21-dic-2026 | Ticket #1 corto |
 | Radar 3: posición en el rango extendido | Módulo 5 | ≤ 34 % corto, ≥ 66 % largo |
@@ -25,7 +25,8 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 | Nada en el ruido 9:30–9:45; volumen bajo tras las 11:30 | U27; 23-dic-2026 | Entradas de 9:45 a 11:30 |
 | Resultados de NVIDIA o decisión de la Fed | U27 | Día de resultados: no se opera. Fed: plano a las 13:55 |
 | Datos económicos fuertes | U2 | Sin entradas de 5 min antes a 15 después |
-| Coincidencia de récords | 22-dic-2026 | Anula el ticket contrario. Tolerancia de 0,1 % **[fijado]** |
+| Coincidencia de récords | 22-dic-2026 | Si nada más marca dirección, la marca el récord repetido; si contradice al plan, no se opera. Tolerancia de 0,1 % **[fijado]**. Sin probar: no hay noches archivadas antes de dic-2026 |
+| Hitos del pre-mercado: 4:00, 7:00 y extremos de 7:00 a 9:30 | Postal 1467 | Niveles de la escalera |
 | 1 % de riesgo, 5.000 USD de techo, no gastar todo en un disparo, cortafuegos del 33 % | U4 | Sí |
 
 ## Prueba con precios pasados (feb-2021 a dic-2026, costo del 0,02 %)
@@ -33,7 +34,7 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 |---|---|---|---|---|
 | Regla antigua | 617 | 54 % | −0,10 R | −0,19 a −0,00 |
 | Oráculo, solo ticket #1 | 525 | 66 % | +0,00 R | −0,08 a +0,09 |
-| **Oráculo, los dos tickets (la activa)** | 811 | 64 % | −0,01 R | −0,08 a +0,06 |
+| **Oráculo, los dos tickets (la activa)** | 808 | 65 % | −0,00 R | −0,07 a +0,07 |
 | Igual, con el doble de costo | 811 | 61 % | −0,05 R | −0,12 a +0,03 |
 
 **Lectura: no demuestra que gane dinero.** Es más fiel y pierde menos que la regla antigua, pero el resultado es casi cero. La prueba no incluye noticias, resultados, Fed ni récords, porque no hay archivo fiable de todo ello.
@@ -43,6 +44,10 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 - **Objetivos 5 y 6 (promedio extendido):** no publica la fórmula y no se ha podido deducir.
 - **Notas de Milton, Ley Quero, efemérides y Coliseo (porcentaje de alcistas):** él mismo llama al Coliseo "solo psicológico"; las demás no tienen fórmula pública.
 - **Trailing por ATR y spread menor del 10 % del stop (U27):** el primero choca con la 3.ª vela; para el segundo no hay fuente gratuita de compra y venta.
+- **Empalme en rally (U3.3):** la 3.ª vela debería cerrar un trío y abrir otro. Aquí se cobra todo en la 3.ª vela y no se vuelve a entrar.
+- **Libélula y lápida (U3.2) como entrada de NVDA:** solo está en la versión anterior de zonas, que se anota sin avisar.
+- **"Medias entrelazadas = no operar" (U3.1):** el blog no da la distancia, y el propio autor publica planes sin sincronía. Aquí, sin sincronía, decide el Radar 3.
+- **Giro del MACD con conteo de velas y Fibonacci (Postal 1480):** no dice sobre qué tramo ni cuántas velas.
 - **Escalar o promediar la posición:** choca con la Ley del 1 %.
 
 ## Comparación diaria con el autor
