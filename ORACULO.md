@@ -107,6 +107,17 @@ Cuarta tanda (24-dic-2026), separando 2021-24 de 2025-26:
 
 Ninguna se añade. Todas las diferencias caben en el azar.
 
+**Régimen entre sesiones (añadido el 24-dic-2026).** Su ticket principal de ese día se basa en la "Expansión Tendencial", definida en sus tablas del 7 al 24-dic: los niveles de la sesión de ayer (Bloque 1) y los de la madrugada (Bloque 2) cambian de media en el mismo sentido. Solo se usa cuando nada más marca dirección. Él no publica qué niveles promedia **[fijado]**: máximo, mínimo, cierre y corte de las 20:00 en el Bloque 1; máximos y mínimos de la noche y del pre-mercado y apertura en el Bloque 2. Los signos coinciden con todos los publicados.
+
+| Días sin otra dirección | 2021-24 | 2025-26 | Todo |
+|---|---|---|---|
+| Expansión (añadida) | 0,00 R (90) | +0,12 R (52) | +0,04 R (142), margen −0,10 a +0,18 |
+| Neutralización, a favor del Bloque 2 (no añadida: no la da como motivo) | −0,12 R (25) | −0,25 R (17) | −0,17 R (42) |
+
+El bot completo pasa de −0,013 R (583) a −0,002 R (725). La mejora cabe en el azar.
+
+**Noticias de oro (24-dic-2026):** una noticia leída por la IA gratuita solo cuenta como fuerte si otra IA lee el mismo sentido **[fijado]**.
+
 ## Lo que NO está programado
 - **Mapa de opciones (Max Pain, Put Wall, Call Wall, GEX):** el autor lo llama "nota pasiva" y no hay historial gratuito.
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.
@@ -122,7 +133,7 @@ Ninguna se añade. Todas las diferencias caben en el azar.
 ## Comparación diaria con el autor
 | Fecha | Dirección propia | Dirección del autor | Diferencia máxima en medias |
 |---|---|---|---|
-| 2026-12-24 (cálculo posterior, aún sin operar) | NO OPERAR (mitad del rango, 45 %) | Largo | 0,04 USD |
+| 2026-12-24 (cálculo posterior, aún sin operar) | Largo (récord repetido; también por Expansión) | Largo | 0,04 USD |
 
 **24-dic-2026:** medias de cierre iguales al centavo; medias del pre-mercado a 0,04 o menos. Difieren la apertura (140,03 frente a 140,19) y el máximo de la noche (141,00 frente a 140,48). Media sesión: desde hoy se cierra a las 12:45, como piden sus planes del 27-nov y del 24-dic (antes, 12:55).
 

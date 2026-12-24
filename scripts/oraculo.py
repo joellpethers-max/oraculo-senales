@@ -39,7 +39,7 @@ def tabla(regular_ayer, post_ayer, noche, pre, apertura, seguidas_regular, segui
     T["pb"] = (O - pm["bi"]) / (pm["bs"] - pm["bi"]) * 100 if pm["bs"] > pm["bi"] else 50.
     r = T["max_ext"] - T["min_ext"]; T["radar3"] = (O - T["min_ext"]) / r * 100 if r else 50.
     T["gap"] = O - T["cierre_4pm"]
-    T["alerta95"] = 1 if abs(O - T["max_pm"]) <= .0015 * O else -1 if abs(O - T["min_pm"]) <= .0015 * O else 0
+    T["alerta95"] = alerta95(T)
     return T
 
 

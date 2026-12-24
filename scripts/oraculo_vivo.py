@@ -67,6 +67,21 @@ def tramos(V, fecha, noche):
     return T, reg, pre
 
 
+def leer_noche(fecha):
+    x = cargar(os.path.join(RAIZ, "data/diario", fecha, "nocturna.json"), {}).get("sip") or {}
+    return (x.get("maximo_sin_21_00", x["maximo"]), x.get("minimo_sin_21_00", x["minimo"])) if x.get("velas") else None
+
+
+def regimen(V, fecha, T, noche_ant):
+    """Régimen entre sesiones (7, 8, 22, 23 y 24-dic-2026): cuánto cambian de media los niveles de la sesión de ayer (Bloque 1) y los de la madrugada
+    y la campana (Bloque 2) frente al día anterior. Mismo signo = Expansión Tendencial, +1 o -1. Signo contrario (Neutralización) o sin datos = 0."""
+    A, _, _ = tramos(V, mercado.dia_habil_anterior(fecha), noche_ant)
+    if not A: return 0, None
+    m = lambda K: (lambda d: sum(d) / len(d))([T[k] - A[k] for k in K if T.get(k) and A.get(k)])
+    b1, b2 = m(("max_ayer", "min_ayer", "cierre_4pm", "corte_8pm")), m(("max_noche", "min_noche", "max_pm", "min_pm", "apertura"))
+    return (signo(b1) if signo(b1) == signo(b2) else 0), [round(b1, 2), round(b2, 2)]
+
+
 def perdida_acumulada():
     return sum(float(x["usd"] or 0) for x in csv.DictReader(open(BIT))) if os.path.exists(BIT) else 0.
 
@@ -89,6 +104,8 @@ def decidir(T, P):
     elif tres: s, por = tres, "los 3 bloques de noticias " + ("a favor de subir" if tres > 0 else "a favor de bajar")  # su plan del 10-nov-2026
     if not s and P.get("coincidencia"):  # «Doble coincidencia = dirección marcada» (22-dic-2026)
         s = P["coincidencia"]; por = "récord repetido de la noche: " + ("máximo, dirección al alza" if s > 0 else "mínimo, dirección a la baja")
+    if not s and T.get("regimen"):  # Ticket #1 del 24-dic-2026: «Expansión Tendencial»
+        s = T["regimen"]; por = "expansión tendencial " + ("alcista" if s > 0 else "bajista") + ": ayer y la madrugada empujan hacia el mismo lado"
     if not s: return "NO OPERAR", por, {}
     for k in (s, -s):
         if h == "SI" and hd == -k: continue                        # Hércules en contra
@@ -133,7 +150,7 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
     if "decision" not in dia:
         if velas is None:
             import prueba; prueba.git("pull", "-q", "--rebase")     # noticias.json y nocturna.json que sube Claude a las 9:20
-        x = (cargar(os.path.join(RAIZ, "data/diario", fecha, "nocturna.json"), {}).get("sip") or {}); noche = (x.get("maximo_sin_21_00", x["maximo"]), x.get("minimo_sin_21_00", x["minimo"])) if x.get("velas") else None
+        noche = leer_noche(fecha)
         T, reg, pre = tramos(V, fecha, noche)
         if not T:
             print(hm, "Oráculo: faltan velas")
@@ -144,13 +161,15 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
             import prueba
             try: prueba.agenda(fecha)
             except Exception as e: print(hm, "Oráculo: esperando la agenda:", str(e)[:100]); return False, False
+        try: T["regimen"], T["bloques_var"] = regimen(V, fecha, T, leer_noche(mercado.dia_habil_anterior(fecha)))
+        except Exception as e: print(hm, "Oráculo: sin régimen:", type(e).__name__, str(e)[:100]); T["regimen"], T["bloques_var"] = 0, None
         P = prep or previo(fecha); P["noche"] = bool(noche); P["coincidencia"] = 0
         if noche:
             a, c = (round(abs(noche[i] - T[k]), 2) <= O["tolerancia_record_usd"] for i, k in ((0, "max_pm"), (1, "min_pm")))
             P["coincidencia"] = 1 if a and not c else -1 if c and not a else 0
         d, por, X = decidir(T, P)
         dia.update(decision=d, motivo=por, tickets={str(k): v for k, v in X.items()}, previo=P, alerta95=oraculo.alerta95(T), calculado_ny=hm, escalera=dict(sorted(((k, round(v, 2)) for k, v in oraculo.escalera(T).items()), key=lambda z: -z[1])),
-                   tabla={k: ({a: round(b, 2) for a, b in v.items()} if isinstance(v, dict) else round(v, 2) if v is not None else None) for k, v in T.items()})
+                   tabla={k: ({a: round(b, 2) for a, b in v.items()} if isinstance(v, dict) else v if isinstance(v, list) else round(v, 2) if v is not None else None) for k, v in T.items()})
         cambio = True
     else:
         _, reg, pre = tramos(V, fecha, None)

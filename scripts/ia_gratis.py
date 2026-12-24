@@ -27,8 +27,8 @@ def _gemini(clave, modelo, texto):
     return "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
 
 
-def pedir(texto, valida):
-    """Devuelve (objeto, modelo) de la primera IA que conteste un JSON que pase `valida`; si ninguna, (None, errores)."""
+def pedir(texto, valida, sin=None):
+    """Devuelve (objeto, modelo) de la primera IA que conteste un JSON que pase `valida`; si ninguna, (None, errores). sin: modelo que no se usa (segunda lectura)."""
     E, err = os.environ, []
     L = []
     if E.get("GROQ_API_KEY"):
@@ -36,6 +36,7 @@ def pedir(texto, valida):
               for m in ("openai/gpt-oss-120b", "openai/gpt-oss-20b")]
     if E.get("GEMINI_API_KEY"):
         L += [("gemini:" + m, lambda m=m: _gemini(E["GEMINI_API_KEY"], m, texto)) for m in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")]
+    if sin: L = sorted((x for x in L if x[0] != sin), key=lambda x: x[0].split(":")[0] == sin.split(":")[0])  # primero, otra empresa
     for nombre, f in L:
         try:
             o = json.loads(re.search(r"\{.*\}", f(), re.S).group(0))
