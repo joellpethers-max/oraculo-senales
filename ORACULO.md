@@ -25,7 +25,8 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 | Nada en el ruido 9:30–9:45; volumen bajo tras las 11:30 | U27; 23-dic-2026 | Entradas de 9:45 a 11:30 |
 | Resultados de NVIDIA o decisión de la Fed | U27 | Día de resultados: no se opera. Fed: plano a las 13:55 |
 | Datos económicos fuertes | U2 | Sin entradas de 5 min antes a 15 después |
-| Coincidencia de récords | 22-dic-2026 | Si nada más marca dirección, la marca el récord repetido; si contradice al plan, no se opera. Tolerancia de 0,1 % **[fijado]**. Sin probar: no hay noches archivadas antes de dic-2026 |
+| Coincidencia de récords | 22-dic-2026 | Si nada más marca dirección, la marca el récord repetido; si contradice al plan, no se opera. Tolerancia de 0,10 USD (9 y 14-dic-2026). Sin probar: no hay noches archivadas antes de dic-2026 |
+| Ley de los 3 Términos de la Vela | 21, 22 y 23-dic-2026 | Extremo del pre-mercado antes de las 5:50 (primer tercio) y apertura al otro lado del precio de las 4:00: se anula el ticket contrario a la reversión |
 | Hitos del pre-mercado: 4:00, 7:00 y extremos de 7:00 a 9:30 | Postal 1467 | Niveles de la escalera |
 | 1 % de riesgo, 5.000 USD de techo, no gastar todo en un disparo, cortafuegos del 33 % | U4 | Sí |
 
@@ -34,10 +35,27 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 |---|---|---|---|---|
 | Regla antigua | 617 | 54 % | −0,10 R | −0,19 a −0,00 |
 | Oráculo, solo ticket #1 | 525 | 66 % | +0,00 R | −0,08 a +0,09 |
-| **Oráculo, los dos tickets (la activa)** | 808 | 65 % | −0,00 R | −0,07 a +0,07 |
-| Igual, con el doble de costo | 811 | 61 % | −0,05 R | −0,12 a +0,03 |
+| Oráculo, los dos tickets | 808 | 65 % | −0,00 R | −0,07 a +0,07 |
+| **Igual, con la Ley de los 3 Términos (la activa)** | 710 | 65 % | +0,01 R | −0,06 a +0,09 |
+| La activa, con el doble de costo | 710 | 62 % | −0,02 R | −0,10 a +0,06 |
 
 **Lectura: no demuestra que gane dinero.** Es más fiel y pierde menos que la regla antigua, pero el resultado es casi cero. La prueba no incluye noticias, resultados, Fed ni récords, porque no hay archivo fiable de todo ello.
+
+## Reglas de los videos probadas el 24-dic-2026 y no añadidas
+Sobre la versión de dos tickets (811 operaciones, −0,01 R). Con tantas pruebas, alguna sale mejor por azar.
+
+| Regla | Operaciones | Media |
+|---|---|---|
+| Volumen de la vela de entrada mayor que la media de 20 | 573 | +0,04 R (−0,04 a +0,12) |
+| Salir en la "vela de salida" | 811 | +0,01 R |
+| No entrar fuera de las bandas de Bollinger | 517 | +0,00 R |
+| Mitad del rango ("autocorrección") como nivel | 811 | −0,01 R |
+| Confirmar con vela de 15 minutos | 730 | −0,01 R |
+| Nasdaq a favor (EMA 20) | 606 | −0,02 R |
+| Cruce de EMA 3 y 9 a favor | 713 | −0,02 R |
+| MACD a favor | 698 | −0,04 R |
+
+El volumen es la única que mejora en los dos periodos con cierta distancia; se anota en la bitácora (`volumen_rel`) para decidir con datos nuevos.
 
 ## Lo que NO está programado
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.

@@ -74,7 +74,7 @@
   "oraculo": {
     "activo_desde": "2026-12-28",
     "resultados_nvda": ["2027-02-24"],
-    "tolerancia_record_pct": 0.1,
+    "tolerancia_record_usd": 0.10,
     "costo_pct": 0.02,
     "nota": "Señal principal de NVDA (oraculo.py), pedida por el usuario el 24-dic-2026. resultados_nvda: fechas estimadas (FMP), se revisan cada mañana; sin una fecha futura no se opera."
   },

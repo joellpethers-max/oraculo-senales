@@ -34,13 +34,22 @@ def tabla(regular_ayer, post_ayer, noche, pre, apertura, seguidas_regular, segui
     T = {"apertura": O, "cierre_4pm": regular_ayer[-1][4], "corte_8pm": post_ayer[-1][4] if post_ayer else None, "max_ayer": mx(of), "min_ayer": mn(of),
          "max_pm": mx(pre), "min_pm": mn(pre), "cuatro_am": pre[0][1], "max_noche": mx(noche) if noche else None, "min_noche": mn(noche) if noche else None,
          "c4": c4, "pm": pm, "max_ext": mx(ext), "min_ext": mn(ext)}
-    T.update(hitos7(pre))
+    T.update(hitos7(pre)); T["tres_terminos"] = tres_terminos(pre, O)
     T["t_pm"], T["t_of"], T["t_ext"] = (.33 * (T["max_" + k] - T["min_" + k]) for k in ("pm", "ayer", "ext"))
     T["pb"] = (O - pm["bi"]) / (pm["bs"] - pm["bi"]) * 100 if pm["bs"] > pm["bi"] else 50.
     r = T["max_ext"] - T["min_ext"]; T["radar3"] = (O - T["min_ext"]) / r * 100 if r else 50.
     T["gap"] = O - T["cierre_4pm"]
     T["alerta95"] = 1 if abs(O - T["max_pm"]) <= .0015 * O else -1 if abs(O - T["min_pm"]) <= .0015 * O else 0
     return T
+
+
+def tres_terminos(pre, apertura):
+    """Ley de los 3 Términos de la Vela (21-dic-2026, «regla permanente»): si en la 1.ª etapa del pre-mercado sale un extremo adelantado
+    y el precio vuelve y cruza la apertura de las 4:00, avisa reversión. 1 = al alza, -1 = a la baja, 0 = nada. 1.ª etapa: primer tercio, 4:00-5:50."""
+    o4 = pre[0][1]; a, b = max(pre, key=lambda v: v[2]), min(pre, key=lambda v: v[3])
+    if a[0] < 350 and a[2] > o4 and apertura < o4: return -1
+    if b[0] < 350 and b[3] < o4 and apertura > o4: return 1
+    return 0
 
 
 def hitos7(pre):

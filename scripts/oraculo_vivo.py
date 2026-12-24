@@ -8,7 +8,7 @@ from yahoo import NY, RAIZ
 
 CFG = json.load(open(os.path.join(RAIZ, "config.json"))); O = CFG["oraculo"]
 BASE = os.path.join(RAIZ, "data/oraculo"); BIT = os.path.join(BASE, "bitacora.csv")
-CAMPOS = ["fecha", "decision", "motivo", "hercules", "bloques", "disparo", "ticket", "hora_entrada", "entrada", "stop", "salida", "acciones", "R", "usd"]
+CAMPOS = ["fecha", "decision", "motivo", "hercules", "bloques", "disparo", "ticket", "hora_entrada", "entrada", "stop", "salida", "acciones", "R", "usd", "volumen_rel"]
 MIN = lambda h: int(h[:2]) * 60 + int(h[3:5])
 FIN = {"objetivo2", "stop", "breakeven", "trailing", "vela3", "plano", "sin_gatillo"}
 TXT = {"objetivo1": "OBJETIVO 1: cierra la mitad y stop a la entrada", "objetivo2": "OBJETIVO 2: cierra el resto", "stop": "STOP: cierra todo",
@@ -95,6 +95,11 @@ def decidir(T, P):
         t = oraculo.ticket(T, k, N); t["numero"] = 1 if k == s else 2
         if P.get("coincidencia") == -k: continue                   # récord repetido: dirección marcada en contra
         X[k] = {a: round(v, 2) if isinstance(v, float) else v for a, v in t.items()}
+    an = T.get("tres_terminos") or 0
+    if an and -an in X:  # Ley de los 3 Términos: no se va contra la reversión avisada; el otro ticket sigue
+        del X[-an]; por += "; la Ley de los 3 Términos avisa reversión " + ("al alza" if an > 0 else "a la baja")
+        if X: return "LARGO" if an > 0 else "CORTO", por, X
+        return "NO OPERAR", por, {}
     if s not in X: return "NO OPERAR", por + "; pero el récord repetido de la noche marca lo contrario", {}
     return "LARGO" if s > 0 else "CORTO", por, X
 
@@ -136,7 +141,7 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
             return False, hm > "16:05"
         P = prep or previo(fecha); P["noche"] = bool(noche); P["coincidencia"] = 0
         if noche:
-            a, c = abs(noche[0] - T["max_pm"]) <= O["tolerancia_record_pct"] / 100 * T["apertura"], abs(noche[1] - T["min_pm"]) <= O["tolerancia_record_pct"] / 100 * T["apertura"]
+            a, c = (round(abs(noche[i] - T[k]), 2) <= O["tolerancia_record_usd"] for i, k in ((0, "max_pm"), (1, "min_pm")))
             P["coincidencia"] = 1 if a and not c else -1 if c and not a else 0
         d, por, X = decidir(T, P)
         dia.update(decision=d, motivo=por, tickets={str(k): v for k, v in X.items()}, previo=P, calculado_ny=hm, escalera=dict(sorted(((k, round(v, 2)) for k, v in oraculo.escalera(T).items()), key=lambda z: -z[1])),
@@ -173,6 +178,7 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
             dia["avisos"].append(cl); cambio = True
         if ev != dia.get("eventos"): dia["eventos"], dia["lado"] = ev, k; cambio = True
     if not X or (ev and ev[-1]["tipo"] in FIN) or fin > MIN(plano) or hm >= "16:05":
+        if k: dia["volumen_rel"] = volumen_rel(V, fecha, next(z["hora"] for z in ev if z["tipo"] == "entrada"))
         dia["resultado"] = anotar(dia, k, ev, reg[-1][4] if reg else None); dia["cerrado"] = True; dia["velas_1m"] = reg; cambio = True
         r = dia["resultado"]
         if r["disparo"] == "si": avisa(f"Resultado NVDA: {r['R']:+.2f} R", f"{r['usd']:+.2f} USD simulados con {r['acciones']} acciones.\n" + acumulado(), 3)
@@ -186,12 +192,24 @@ def acumulado():
     return f"Acumulado: {len(R)} operaciones, {sum(r > 0 for r in R) / len(R):.0%} de acierto (el autor pide 65 % en 900), {sum(R):+.2f} R." if R else "Sin operaciones todavía."
 
 
+def volumen_rel(V, fecha, hora):
+    """Volumen de la vela de 5 min que dio la entrada entre la media de las 20 anteriores de sesión. Solo se anota: aún no filtra."""
+    G = {}
+    for v in V:
+        m = MIN(v["datetime"][11:16])
+        if 570 <= m < 960: c = (v["datetime"][:10], m // 5); G[c] = G.get(c, 0) + v.get("volume", 0)
+    K = sorted(G); c = (fecha, MIN(hora) // 5 - 1)
+    if c not in G or K.index(c) < 20: return ""
+    i = K.index(c); m = sum(G[k] for k in K[i - 20:i]) / 20
+    return round(G[c] / m, 2) if m else ""
+
+
 def anotar(dia, k, ev, ultimo):
     f = dict.fromkeys(CAMPOS, ""); b = dia["previo"]["bloques"]
     f.update(fecha=dia["fecha"], decision=dia["decision"], motivo=dia["motivo"], hercules=dia["previo"].get("hercules", ""), bloques=" ".join(f"{a}{v:+d}" for a, v in b.items()) if b else "sin revisar", disparo="no", R=0, usd=0)
     if k:
         t = dia["tickets"][str(k)]; e = next(z for z in ev if z["tipo"] == "entrada"); n = acciones(e["precio"], t["stop"]); R = letra_motor.en_r(t, ev, ultimo, O["costo_pct"] / 100)
-        f.update(disparo="si", ticket=t["numero"], hora_entrada=e["hora"], entrada=round(e["precio"], 2), stop=t["stop"], salida=" + ".join(f"{z['tipo']} {z['hora']} {z['precio']:.2f}" for z in ev if z["tipo"] not in ("entrada", "sin_gatillo")),
+        f.update(disparo="si", volumen_rel=dia.get("volumen_rel", ""), ticket=t["numero"], hora_entrada=e["hora"], entrada=round(e["precio"], 2), stop=t["stop"], salida=" + ".join(f"{z['tipo']} {z['hora']} {z['precio']:.2f}" for z in ev if z["tipo"] not in ("entrada", "sin_gatillo")),
                  acciones=n, R=round(R, 2), usd=round(R * n * abs(e["precio"] - t["stop"]), 2))
     F = [x for x in (csv.DictReader(open(BIT)) if os.path.exists(BIT) else []) if x["fecha"] != dia["fecha"]] + [f]; F.sort(key=lambda x: x["fecha"]); os.makedirs(BASE, exist_ok=True)
     with open(BIT, "w", newline="") as h: w = csv.DictWriter(h, CAMPOS); w.writeheader(); w.writerows(F)
