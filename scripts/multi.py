@@ -13,6 +13,7 @@ from yahoo import NY, RAIZ
 
 BASE = os.path.join(RAIZ, "data/prueba")
 CSV = os.path.join(BASE, "bitacora_multi.csv")
+CALLADOS = ("NASDAQ", "EURUSD", "USDJPY")  # se anotan en la bitácora sin avisar; euro y yen, pedido por el usuario el 24-dic-2026
 CAMPOS = ["fecha", "mercado", "decision", "noticias", "hora_entrada", "entrada", "stop", "zona", "gatillo", "salida", "R"]
 # unidad: valor en USD de mover 1,0 el precio con 1 lote
 M = {"XAUUSD": dict(y="GC=F", dec=2, pais={"USD"}, q=("gold price", "gold bullion fed"), nom="el precio del oro (XAUUSD)", clave=r"gold|bullion|fed\b|inflation|dollar|treasur|war|iran", lote=100),
@@ -126,7 +127,7 @@ def leer(r, d):
 
 
 def avisar(t, c, p=3):
-    if t.startswith("NASDAQ"): return True  # el usuario pidió oro, euro, yen, Bitcoin y NVIDIA (24-dic-2026): el Nasdaq solo se anota
+    if t.removeprefix("TARDE").lstrip(" (0123456789min)·").startswith(CALLADOS): return True
     try:
         enviar(t, c, ["bar_chart"], p); return True
     except (Exception, SystemExit) as e:
@@ -159,7 +160,7 @@ def pasada(ahora=None, avisa=avisar):
             try: mirar(m, x, dia, fecha, limite, plano, ahora, avisa)
             except Exception as e: print(hm, m, "sin datos:", type(e).__name__, str(e)[:100])
         if "plan" not in dia["avisos"] and (all("decision" in x for x in dia["m"].values()) or hm >= "09:45"):
-            if avisa("Plan: XAUUSD, EURUSD y USDJPY", resumen(dia, limite)): dia["avisos"].append("plan")
+            if avisa("Plan: XAUUSD (oro)", resumen(dia, limite)): dia["avisos"].append("plan")
         fin |= all(x.get("cerrado") for x in dia["m"].values()) and "plan" in dia["avisos"]
     if fin:
         dia["cerrado"] = True; anotar(fecha, dia)
@@ -215,15 +216,14 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
 def resumen(dia, limite):
     L = []
     for m, x in dia["m"].items():
-        if m == "NASDAQ": continue
+        if m in CALLADOS: continue
         if "decision" not in x: L.append(f"{m}: sin datos todavía"); continue
         t = f"{m}: {x['decision']}"
         if x.get("zonas"):
             la = x["decision"] == "LARGO"; z = sorted((v for v in x["zonas"].values() if (v <= x["precio"]) == la), key=lambda v: abs(v - x["precio"]))[:2]
             t += (" · espera " + " o ".join(f"{v + x['ajuste']:.{M[m]['dec']}f}" for v in z)) if z else ""
         L.append(t + ("" if x["noticias"]["revisado"] else " · noticias SIN revisar") + (" · precio aproximado (respaldo)" if m == "XAUUSD" and "GC=F" in yahoo.RESPALDO else ""))
-    L.append("El yen va como USDJPY: en JPYUSD la dirección es la contraria.")
-    L += ["Hoy: " + ", ".join(f"{hora_usuario(HORA(t))} {p} {n}" for p, t, n in dia["agenda"])] if dia["agenda"] else [] if dia.get("agenda_ok") else ["Agenda SIN revisar"]
+    L += ["Hoy: " + ", ".join(f"{hora_usuario(HORA(t))} {p} {n}" for p, t, n in dia["agenda"] if p == "USD")] if any(p == "USD" for p, *_ in dia["agenda"]) else [] if dia.get("agenda_ok") else ["Agenda SIN revisar"]
     return "\n".join(L) + f"\nNo entres por este aviso: la entrada llega aparte, entre las {hora_usuario('09:45')} y las {hora_usuario(HORA(limite))}.\nSolo simulación."
 
 

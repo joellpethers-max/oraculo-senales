@@ -90,6 +90,19 @@ Tercera tanda, con el calendario económico real (dic-2021 a dic-2026, 583 opera
 
 **Alerta 95 % (Radar 4):** no estaba en el bot. Desde el 24-dic-2026 sale en el aviso y en la bitácora (`alerta95`), sin cambiar el plan. Coincide con 7 de las 8 lecturas del autor revisadas en diciembre. Sola, acierta el sentido del resto del día en 456 días: 56 %, +0,28 % de media (±0,20), positiva los 6 años; barajando los días al azar se iguala el 1,3 % de las veces. Con tantas reglas probadas puede ser suerte: se decide con días nuevos.
 
+Cuarta tanda (24-dic-2026), separando 2021-24 de 2025-26:
+
+| Regla | 2021-24 | 2025-26 | Todo |
+|---|---|---|---|
+| Sin filtro (partida) | −0,01 R | −0,02 R | −0,01 R (583) |
+| Solo con Candado en la puerta (extremo a 0,08 % o menos del SAR o de la banda **[fijado]**) | −0,11 R | −0,08 R | −0,10 R (162) |
+| Solo con bandas comprimidas (la mitad de ayer o menos **[fijado]**) | −0,01 R | −0,02 R | −0,01 R (94) |
+
+- **3 Términos en la vela del mes** (interpretación **[fijado]**: extremo en el primer tercio y precio al otro lado de la apertura al acabar el segundo): NVDA, Bitcoin, oro, AAPL, MSFT y AMD, sin ventaja en ninguno.
+- **Bitcoin, vela mensual bajista sin retroceder 1/3 el día 10 [fijado]:** vender el día 11 pierde 2,4 % de media (50 meses, ±4,5).
+
+Ninguna se añade. Todas las diferencias caben en el azar.
+
 ## Lo que NO está programado
 - **Mapa de opciones (Max Pain, Put Wall, Call Wall, GEX):** el autor lo llama "nota pasiva" y no hay historial gratuito.
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.

@@ -61,6 +61,18 @@ Antes de escribir `noticias.json`, ejecutar `python3 scripts/contexto.py FECHA`:
    - el acumulado de `BITACORA.md`: acierto frente al 65 % exigido y R total;
    - el aviso: con menos de 30 operaciones, la muestra no demuestra nada.
 
+## D. Aprendizaje continuo (pedido por el usuario el 24-dic-2026)
+Se hace con cada entrada nueva del blog (A.2) y se repasa **los viernes en la sección B** (si es festivo, la sesión siguiente).
+1. **Buscar** reglas nuevas o cambiadas en las entradas y vídeos de la semana. Comparar con las tablas de `ORACULO.md` para no repetir pruebas.
+2. **Escribir la regla antes de probarla**, con enlace y con sus números. Lo que el blog no dé se marca **[fijado]** y no se ajusta después de ver el resultado.
+3. **Probarla** con costos, separando 2021-24 de 2025-26 (`oraculo-blog/data/blog/prueba_estrategia/noticias5/LEEME.md`).
+4. **Decidir:** regla literal y completa → se programa aunque no mejore, y se dice cuánto cambia el resultado. Ambigua o que solo es una interpretación nuestra → no se programa salvo que mejore en los dos periodos; si hay duda, se pregunta.
+5. **Anotar siempre** en `ORACULO.md`, también lo rechazado, y contar al usuario qué cambió.
+6. **Alerta 95 %:** contar los días nuevos de `alerta95` en `data/oraculo/bitacora.csv`. Con 60 días nuevos se decide; antes, no.
+
+No se buscan combinaciones hasta que el pasado salga en positivo: eso no predice el futuro. Nunca se promete beneficio. El dinero real no se plantea sin el 65 % de acierto en 900 operaciones que pide el autor.
+**EURUSD y USDJPY:** se anotan en la bitácora, pero **no se envían ni se dan al usuario** (pedido el 24-dic-2026).
+
 ## C. En vivo (GitHub Actions, sin Claude)
 | Flujo | Cuándo | Qué hace |
 |---|---|---|
