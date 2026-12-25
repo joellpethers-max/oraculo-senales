@@ -118,8 +118,8 @@ def ajuste(m, precio):
 
 def lotes(m, pe, stop, capital=5000, riesgo=50):
     """1 % de riesgo y sin apalancamiento."""
-    x = M[m]["lote"]; u = 1.0
-    n = min(riesgo / (abs(pe - stop) * u), capital / pe) / x
+    x = M[m]["lote"]
+    n = min(riesgo / abs(pe - stop), capital / pe) / x
     return int(n * 100) / 100
 
 
@@ -140,7 +140,7 @@ def bruto(v, fecha):
 
 
 def pasada(ahora=None, avisa=avisar):
-    """Una revisión de los cuatro mercados. Devuelve (cambió, terminó)."""
+    """Una revisión del oro y del Nasdaq. Devuelve (cambió, terminó)."""
     ahora = ahora or dt.datetime.now(NY).replace(tzinfo=None, second=0, microsecond=0); fecha, hm = ahora.date().isoformat(), ahora.strftime("%H:%M")
     if not mercado.abierto(fecha): return False, True
     ruta = os.path.join(BASE, fecha + "_multi.json"); dia = leer(ruta, {"fecha": fecha, "avisos": [], "m": {}})

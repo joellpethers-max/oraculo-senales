@@ -152,6 +152,38 @@ Reglas escritas antes de ver el resultado. R neta de costos.
 ## Huecos en los datos del oro (25-dic-2026)
 Yahoo perdió el oro del 24-dic de 0:00 a 9:30, y el máximo del día quedaba en 3.663 en vez de unos 3.676. Los huecos de los últimos 7 días se rellenan con PAXG escalado. Comprobado borrando 6 horas de tres días completos: error medio de 0,04 a 0,14 %. Para el aviso de entrada sigue mandando el precio de Yahoo.
 
+## Prueba realista (25-dic-2026)
+Mismo código que en vivo, con costos. Las divisiones de periodos se fijaron antes de ver los resultados. R media por operación; entre corchetes, margen del 95 %.
+
+**NVDA con la noche completa** (570 sesiones, sep-2024 a dic-2026; velas nocturnas de Blue Ocean vía Alpaca). La prueba de 5 años solo tenía noche en 13 de 1.482 días.
+
+| | Operaciones | Aciertos | R media |
+|---|---|---|---|
+| Sin noche | 304 | | −0,03 [−0,13, +0,06] |
+| **Con noche (como en vivo)** | 204 | 58 % | +0,01 [−0,11, +0,13] |
+
+La noche cambia la decisión 192 días. Entrar con el primer ticket que salte: +0,02 R los días que el bot elige (256) y −0,18 R [−0,33, −0,03] los que descarta (122). Lo que mejor hace es decir cuándo no operar; el sentido elegido no supera al contrario.
+
+**Retraso entre el aviso y la operación**
+
+| | A tiempo | 1 min | 2 min | 5 min | 10 min |
+|---|---|---|---|---|---|
+| NVDA (204; diferencia real de compra y venta: 0,015 USD de mediana) | +0,03 | +0,02 | 0,00 | −0,04 | |
+| Oro (151) | +0,06 | +0,04 | +0,04 | +0,15 | +0,09 |
+
+Bitcoin (231): 0,00 a tiempo, −0,03 a los 15 min, −0,04 a los 30. En el oro, las diferencias entre retrasos son ruido.
+
+**Noticias con hora exacta** (Alpaca, 331.200 titulares, 30-abr a 23-dic-2026; misma pregunta que el bot, leída por Gemini gratuito). Alpaca no da noticias anteriores a abr-2026, así que no hay 5 años.
+- NVDA, 165 sesiones: sin noticias 0,00 R (54); con noticias −0,01 R (50). Cambian la decisión 13 días. Solo 7 operaciones las decidieron las noticias: −0,70 R. Muestra muy corta.
+- La IA gratuita marca las noticias propias de NVIDIA como positivas 143 de 153 días; el precio acabó a favor el 39 %.
+- Hércules (noticia propia y NVDA separada 1 punto del sector) coincide con el autor en 24 de 32 días. Una pregunta más estricta coincidió en 20 o 21: **rechazada**.
+- La regla de noticias sigue porque es literal del autor, no porque mejore el resultado. Por eso la lectura de las 9:20 manda sobre la IA gratuita.
+- Oro: 19 entradas con titulares; muy pocas para concluir.
+
+**Oro, tamaño de las pérdidas.** El stop es por cierre de vela y a menudo está a solo un 0,1 % del precio: 16 de 151 operaciones perdieron más de 1,3 veces lo previsto (la peor, 5,4). Sin apalancamiento, la peor fue de 31 USD con cuenta de 5.000 y ninguna superó los 50 del límite. **Con apalancamiento, el límite del 1 % no se cumpliría.** Resultado de 5 años: +134 USD; caída máxima, 60 USD.
+
+**Precio del oro en vivo:** el respaldo (PAXG escalado) se desvía un 0,02 % de mediana del oro al contado.
+
 ## Lo que NO está programado
 - **Mapa de opciones (Max Pain, Put Wall, Call Wall, GEX):** el autor lo llama "nota pasiva" y no hay historial gratuito.
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.
