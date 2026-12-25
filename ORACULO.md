@@ -184,6 +184,22 @@ Bitcoin (231): 0,00 a tiempo, −0,03 a los 15 min, −0,04 a los 30. En el oro,
 
 **Precio del oro en vivo:** el respaldo (PAXG escalado) se desvía un 0,02 % de mediana del oro al contado.
 
+## Resultado regla por regla (25-dic-2026)
+La pista salió de sep-2024 a dic-2026 (con noche) y se comprobó en feb-2021 a ago-2024 (sin noche), años que no se usaron para encontrarla.
+
+| Qué decidió la dirección | Comprobación | Con noche |
+|---|---|---|
+| **Sincronía de medias, sin 3 Términos en contra** | +0,05 R (94) | +0,27 R (34) |
+| Sincronía con la Ley de los 3 Términos en contra | +0,10 R (29) | −0,24 R (18) |
+| Radar 3 | −0,02 R (276) | −0,04 R (89) |
+| Exceso fuera de banda | +0,08 R (34) | −0,08 R (19) |
+| Expansión Tendencial | 0,00 R (107) | +0,13 R (27) |
+
+- **Junto (744 operaciones):** sincronía limpia +0,10 R [−0,04, +0,25] en 128; el resto −0,01 R [−0,08, +0,06] en 616. Elegir 128 operaciones al azar iguala esa media el 9 % de las veces: **no está demostrado**.
+- **Qué cambia:** el aviso del plan dice si hay sincronía. Las operaciones son las mismas: el autor también publica planes sin sincronía.
+- **Cuándo se revisa:** con 30 operaciones nuevas en vivo con sincronía limpia. Antes, no.
+- **Medias sesiones:** el banco usa las 16:00 como cierre también esos días (en vivo, las 13:00). Sin ellos ni el día siguiente, el resultado con noche es 0,00 R (198) en vez de +0,01 (204): no cambia la conclusión.
+
 ## Lo que NO está programado
 - **Mapa de opciones (Max Pain, Put Wall, Call Wall, GEX):** el autor lo llama "nota pasiva" y no hay historial gratuito.
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.

@@ -15,6 +15,7 @@ Interpretación mecánica del blog *Invertir en América*. **Solo señales y bit
 - **Triángulos:** solo informan.
 - **Riesgo:** 1 % por operación (50 USD de una cuenta de 5.000), sin apalancamiento. Como mucho 2.500 USD por entrada en NVDA y 5.000 en Bitcoin y oro.
 - **NVDA, llegar tarde:** pasados 5 minutos del aviso, no perseguir la entrada.
+- **NVDA, escenario:** el aviso dice si las medias están en sincronía. Es el caso que mejor fue en la simulación (+0,10 R en 128 operaciones, sin demostrar); el resto quedó en cero.
 - **Euro y yen:** retirados el 25-dic-2026 a petición del usuario; perdían en la simulación.
 - **Datos económicos fuertes:** no se entra desde 5 minutos antes hasta 15 después (NVDA y oro).
 

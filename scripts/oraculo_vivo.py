@@ -86,6 +86,12 @@ def perdida_acumulada():
     return sum(float(x["usd"] or 0) for x in csv.DictReader(open(BIT))) if os.path.exists(BIT) else 0.
 
 
+def escenario(por):
+    """Solo informa. Simulación de feb-2021 a dic-2026 (744 operaciones, con costos): sincronía de medias sin la Ley de los 3 Términos en contra, +0,10 R en 128; el resto, -0,01 R en 616."""
+    if por.startswith("sincronía") and "3 Términos" not in por: return "Escenario: medias en sincronía, el que mejor fue en la simulación (+0,10 R de media; no demostrado)."
+    return "Escenario: la dirección no viene de la sincronía de medias; en la simulación, estos casos ni ganaron ni perdieron."
+
+
 def decidir(T, P):
     """Devuelve (decisión, motivo, {1: ticket, -1: ticket}). P: previo()."""
     n = P["noticias"]; s, por = oraculo.direccion(T); N = oraculo.escalera(T); b = P["bloques"] or {}
@@ -179,6 +185,7 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
         c = [dia["motivo"].capitalize()]
         for k, t in sorted(X.items(), key=lambda z: z[1]["numero"]):
             c.append(f"Ticket #{t['numero']} {t['direccion'].upper()}: si una vela de 5 min cierra {'sobre' if k > 0 else 'bajo'} {t['puerta']} · stop {t['stop']} · O1 {t['objetivo1']} · O2 {t['objetivo2']} · unas {acciones(t['puerta'], t['stop'])} acciones")
+        if X: c.append(escenario(dia["motivo"]))
         if X: c.append(f"Entrada de {hora_usuario('09:45')} a {hora_usuario(limite)}. El primero que salte anula al otro.")
         nb = lambda v: {1: "a favor", -1: "en contra", 0: "neutro"}[v]; b = P["bloques"]
         c.append(f"Noticias: {P['quien'] or 'SIN revisar'} · Hércules {P.get('hercules', 'NO')}" + (f" · propias {nb(b.get('propio', 0))}, comunes {nb(b.get('comun', 0))}, ruido {nb(b.get('ruido', 0))}" if b else ""))
