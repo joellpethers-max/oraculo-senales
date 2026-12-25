@@ -334,7 +334,7 @@ def bucle():
         except (Exception, SystemExit):
             traceback.print_exc()
         try:
-            if not fin_m:  # oro, euro, yen y Nasdaq
+            if not fin_m:  # oro y Nasdaq
                 c, fin_m = multi.pasada(); cambio |= c
         except (Exception, SystemExit):
             traceback.print_exc()

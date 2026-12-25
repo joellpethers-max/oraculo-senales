@@ -1,4 +1,4 @@
-"""Vigilancia EN PRUEBA de oro (XAUUSD), EURUSD, USDJPY y Nasdaq con las mismas reglas que NVDA (zonas.py).
+"""Vigilancia EN PRUEBA de oro (XAUUSD) y Nasdaq (euro y yen, retirados el 25-dic-2026 a petición del usuario) con las mismas reglas que NVDA (zonas.py).
 Solo simula y avisa. 9:15 noticias y agenda; 9:31 zonas; 9:45-11:30 busca entrada; gestiona hasta el cierre.
 El autor no publica planes de estos mercados: se le aplica su método de NVDA. [fijado] Las distancias se escalan con el rango diario
 de cada mercado (k = rango medio de 20 días / 3,5 %, el de NVDA). Resultados de la prueba con precios pasados: PRUEBA_METODO.md."""
@@ -11,12 +11,10 @@ from yahoo import NY, RAIZ
 
 BASE = os.path.join(RAIZ, "data/prueba")
 CSV = os.path.join(BASE, "bitacora_multi.csv")
-CALLADOS = ("NASDAQ", "EURUSD", "USDJPY")  # se anotan en la bitácora sin avisar; euro y yen, pedido por el usuario el 24-dic-2026
+CALLADOS = ("NASDAQ",)  # se anota en la bitácora sin avisar
 CAMPOS = ["fecha", "mercado", "decision", "noticias", "hora_entrada", "entrada", "stop", "zona", "gatillo", "salida", "R"]
 # unidad: valor en USD de mover 1,0 el precio con 1 lote
 M = {"XAUUSD": dict(y="GC=F", dec=2, pais={"USD"}, q=("gold price", "gold bullion fed"), nom="el precio del oro (XAUUSD)", clave=r"gold|bullion|fed\b|inflation|dollar|treasur|war|iran", lote=100),
-     "EURUSD": dict(y="EURUSD=X", dec=5, pais={"USD", "EUR"}, q=("euro dollar", "ECB euro"), nom="el par EURUSD (euro frente al dólar)", clave=r"euro|ecb|dollar|fed\b|inflation", lote=100000),
-     "USDJPY": dict(y="JPY=X", dec=3, pais={"USD", "JPY"}, q=("yen dollar", "Bank of Japan"), nom="el par USDJPY (sube si el yen se debilita)", clave=r"yen|japan|boj|dollar|fed\b", lote=100000),
      "NASDAQ": dict(y="NQ=F", dec=2, pais={"USD"}, q=("nasdaq 100 stocks", "stock market today wall street"), nom="el índice Nasdaq 100", clave=r"nasdaq|stocks|stock market|futures|fed\b|wall street|tariff|chip", lote=1)}
 MIN = lambda h: int(h[:2]) * 60 + int(h[3:5])
 HORA = lambda m: f"{m // 60:02d}:{m % 60:02d}"
@@ -120,8 +118,8 @@ def ajuste(m, precio):
 
 def lotes(m, pe, stop, capital=5000, riesgo=50):
     """1 % de riesgo y sin apalancamiento."""
-    x = M[m]["lote"]; u = 1 / pe if m == "USDJPY" else 1.0  # USDJPY: ganancia en yenes
-    n = min(riesgo / (abs(pe - stop) * u), capital / (1 if m == "USDJPY" else pe)) / x
+    x = M[m]["lote"]; u = 1.0
+    n = min(riesgo / (abs(pe - stop) * u), capital / pe) / x
     return int(n * 100) / 100
 
 
@@ -203,7 +201,7 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
     x["zonas"] = {k: round(v, 5) for k, v in N.items()}; x.update(entrada=en, salidas=S, abierta=q, ultimo=reg[-1][4]); A = []
     if en:
         A.append((f"{m} entrada", f"{m}: ENTRADA {x['decision']}", f"{'COMPRA' if x['decision'] == 'LARGO' else 'VENDE'} {m} a {f(en['pe'])} ({hora_usuario(HORA(en['t']))})\nStop {f(en['stop'])}\nObjetivo 1: {f(en['o1'])} (cierra la mitad)\nObjetivo 2: {f(en['o2'])}\n"
-                  f"{en['gatillo']} en {en['zona_nombre']} · {lotes(m, en['pe'], en['stop'])} lotes simulados · como mucho 3 velas de 15 min" + ("\nPrecio aproximado: Yahoo va atrasado y se usa el respaldo" if m == "XAUUSD" and "GC=F" in yahoo.RESPALDO else "") + ("\nEn JPYUSD es la dirección contraria" if m == "USDJPY" else ""), 4, en["t"]))
+                  f"{en['gatillo']} en {en['zona_nombre']} · {lotes(m, en['pe'], en['stop'])} lotes simulados · como mucho 3 velas de 15 min" + ("\nPrecio aproximado: Yahoo va atrasado y se usa el respaldo" if m == "XAUUSD" and "GC=F" in yahoo.RESPALDO else ""), 4, en["t"]))
         for a, p, mo, h in S:
             A.append((f"{m} {mo}", f"{m}: " + ("cierra la mitad" if a == .5 and mo == "objetivo 1" else f"cierra ({mo})"), f"{f(p)} a las {hora_usuario(HORA(h))}" + (" · stop a la entrada" if mo == "objetivo 1" else ""), 4, h))
     for k, t, cu, p, h in A:
