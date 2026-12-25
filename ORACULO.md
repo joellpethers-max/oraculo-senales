@@ -144,6 +144,11 @@ Reglas escritas antes de ver el resultado. R neta de costos.
 | Oráculo con Expansión | −0,10 R (679) | −0,13 R (669) | −0,07 R (604) |
 | Actual y alineación total en 1 h | +0,04 R (75) | −0,21 R (61) | −0,09 R (73) |
 
+## Ventana de noticias (25-dic-2026)
+- **Regla del autor:** Mundo 1 empieza a las 14:00 del día previo (Unidad 2, 29-oct-2026) y los lunes mandan las noticias acumuladas en el fin de semana (Postal del 17-jun-2026). El lunes 14-dic partió de lo ocurrido el viernes.
+- **Fallo corregido:** la lectura automática miraba 20 horas atrás, y Yahoo solo entrega lo último de cada búsqueda (el 25-dic, unas 3 horas). Ahora la ventana empieza a las 14:00 de la **sesión anterior** y se añade Google Noticias: hasta 40 titulares, al menos la mitad de cada fuente cuando hay bastantes **[fijado]**. Vale también para oro, euro y yen.
+- No está medido si mejora el resultado: no hay titulares históricos de esas fuentes con esta misma selección.
+
 ## Lo que NO está programado
 - **Mapa de opciones (Max Pain, Put Wall, Call Wall, GEX):** el autor lo llama "nota pasiva" y no hay historial gratuito.
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.

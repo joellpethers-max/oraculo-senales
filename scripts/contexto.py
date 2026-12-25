@@ -2,7 +2,7 @@
 
     python3 scripts/contexto.py AAAA-MM-DD   # guarda data/diario/FECHA/contexto.json y lo resume
 """
-import concurrent.futures as cf, datetime as dt, json, os, re, sys, urllib.parse, urllib.request
+import concurrent.futures as cf, datetime as dt, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from yahoo import NY, RAIZ, velas
 
@@ -58,9 +58,38 @@ def fuera_de_hora(fecha, simbolo="NVDA"):
             "velas": len(v), "nota": "el corte de las 20:00 del blog es el último precio de esta sesión; aproximado si la última vela es anterior a las 19:55"}
 
 
-def titulares(horas=20):
-    desde = dt.datetime.now(NY) - dt.timedelta(hours=horas)
-    vistos, out = set(), []
+def inicio_noticias(ahora):
+    """Mundo 1 empieza a las 14:00 de la sesión anterior (Unidad 2). El lunes, o tras un festivo, entra así todo lo acumulado desde entonces (Postal del 17-jun-2026)."""
+    import mercado
+    return dt.datetime.combine(dt.date.fromisoformat(mercado.dia_habil_anterior(ahora.date().isoformat())), dt.time(14, 0), NY)
+
+
+def google(q, desde):
+    """Titulares de Google Noticias publicados desde `desde`, en su orden de importancia."""
+    import re, xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    dias = max(1, (dt.datetime.now(NY).date() - desde.date()).days)
+    u = "https://news.google.com/rss/search?" + urllib.parse.urlencode(dict(q=f"{q} when:{dias}d", hl="en-US", gl="US", ceid="US:en"))
+    for espera in (3, 8, None):  # Google rechaza a ratos las peticiones seguidas (429)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as f: x = f.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or espera is None: raise
+            time.sleep(espera)
+    out = []
+    for n in ET.fromstring(x).findall(".//item"):
+        h = parsedate_to_datetime(n.findtext("pubDate")).astimezone(NY); medio = n.findtext("source") or ""
+        if h >= desde: out.append({"hora_ny": h.strftime("%Y-%m-%d %H:%M"), "medio": medio, "titulo": re.sub(r"\s+-\s+[^-]+$", "", n.findtext("title")), "enlace": n.findtext("link")})
+    return out
+
+
+def titulares(ahora=None):
+    desde = inicio_noticias(ahora or dt.datetime.now(NY))
+    vistos, out, G = set(), [], []
+    for q in ("Nvidia", "semiconductor export controls", "stock market"):  # Yahoo solo da lo último (el 25-dic-2026, 3 horas): Google cubre el resto de la ventana
+        try: G.append([x for x in google(q, desde) if CLAVE.search(x["titulo"])])
+        except Exception as ex: out.append({"error": f"Google {q}: {str(ex)[:100]}"})
     for q in BUSQUEDAS:
         try:
             d = pedir("https://query1.finance.yahoo.com/v1/finance/search?quotesCount=0&newsCount=20&q=" + urllib.parse.quote(q))
@@ -72,7 +101,13 @@ def titulares(horas=20):
                 continue
             vistos.add(n["title"])
             out.append({"hora_ny": h.strftime("%Y-%m-%d %H:%M"), "medio": n.get("publisher"), "titulo": n["title"], "enlace": n.get("link")})
-    return sorted(out, key=lambda x: x.get("hora_ny", ""), reverse=True)
+    err = [x for x in out if "error" in x]; out = sorted((x for x in out if "error" not in x), key=lambda x: x["hora_ny"], reverse=True); n = 0
+    G = [g[i] for i in range(100) for g in G if i < len(g)]  # por turnos, en el orden de importancia de Google
+    otros = []
+    for x in G:
+        if x["titulo"] not in vistos: vistos.add(x["titulo"]); otros.append(x)
+    out = out[:max(20, 40 - len(otros))]; out += otros[:40 - len(out)]  # la IA lee 40 [fijado: al menos la mitad para cada fuente si hay bastantes]
+    return sorted(out, key=lambda x: x["hora_ny"], reverse=True) + err
 
 
 def main(fecha):
