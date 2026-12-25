@@ -30,12 +30,38 @@ def velas(simbolo, intervalo="5m", rango="1d", prepost=True, ahora=None):
             continue
         out.append({"datetime": t.strftime("%Y-%m-%d %H:%M:%S"), "open": q["open"][i], "high": q["high"][i],
                     "low": q["low"][i], "close": q["close"][i], "volume": float(q["volume"][i] or 0)})
-    if simbolo == "GC=F" and minutos <= 30:
-        return completar_oro(out, minutos, ahora)
+    if simbolo == "GC=F":
+        out = huecos_oro(out, minutos, ahora)
+        return completar_oro(out, minutos, ahora) if minutos <= 30 else out
     return completar(out, minutos, prepost, ahora) if simbolo == "NVDA" and minutos <= 30 else out
 
 
 RESPALDO = set()  # símbolos cuyo precio reciente viene de otra fuente
+
+
+def huecos_oro(out, n, ahora):
+    """Yahoo pierde a veces horas enteras del oro en días de poco volumen (24-dic-2026: de 0:00 a 9:30). Se rellenan con PAXG escalado, solo en los últimos 7 días.
+    Un hueco que termina a las 18:00 es el cierre normal del mercado y no se toca."""
+    D = lambda x: dt.datetime.fromisoformat(x["datetime"]); utc = lambda s: s.replace(tzinfo=NY).astimezone(dt.timezone.utc); nuevas = []
+    for a, b in zip(out, out[1:]):
+        x, y = D(a), D(b); h = (y - x).total_seconds() / 60 - n
+        if y < ahora - dt.timedelta(days=7) or h < max(30, n) or h > 1380 or y.strftime("%H:%M") in ("18:00", "17:00"): continue
+        try:
+            from datos import binance
+            P = {}; ini, fin = utc(x - dt.timedelta(minutes=20 * n)), utc(y + dt.timedelta(minutes=20 * n))
+            while ini < fin:
+                q = binance("PAXGUSDT", "1h" if n == 60 else f"{n}m", 1000, start_ms=int(ini.timestamp() * 1000))
+                for v in q: P[dt.datetime.fromisoformat(v["datetime"]).replace(tzinfo=dt.timezone.utc).astimezone(NY).replace(tzinfo=None)] = v
+                if len(q) < 1000: break
+                ini = dt.datetime.fromisoformat(q[-1]["datetime"]).replace(tzinfo=dt.timezone.utc) + dt.timedelta(minutes=n)
+            Q = sorted(v["close"] / P[D(v)]["close"] for v in out[-1500:] if D(v) in P)
+            if len(Q) < 5: continue
+            k = Q[len(Q) // 2]
+            N = [{"datetime": t.strftime("%Y-%m-%d %H:%M:%S"), **{c: v[c] * k for c in ("open", "high", "low", "close")}, "volume": 0.} for t, v in P.items() if x + dt.timedelta(minutes=n) <= t and t + dt.timedelta(minutes=n) <= y and t.hour != 17]
+            nuevas += N; print(f"Oro: hueco de Yahoo del {x} al {y} rellenado con {len(N)} velas de PAXG")
+        except Exception as e:
+            print("Oro: hueco sin rellenar:", str(e)[:120])
+    return sorted(out + nuevas, key=lambda v: v["datetime"]) if nuevas else out
 
 
 def completar_oro(out, n, ahora):

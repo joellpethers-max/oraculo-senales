@@ -149,13 +149,16 @@ Reglas escritas antes de ver el resultado. R neta de costos.
 - **Fallo corregido:** la lectura automática miraba 20 horas atrás, y Yahoo solo entrega lo último de cada búsqueda (el 25-dic, unas 3 horas). Ahora la ventana empieza a las 14:00 de la **sesión anterior** y se añade Google Noticias: hasta 40 titulares, al menos la mitad de cada fuente cuando hay bastantes **[fijado]**. Vale también para oro, euro y yen.
 - No está medido si mejora el resultado: no hay titulares históricos de esas fuentes con esta misma selección.
 
+## Huecos en los datos del oro (25-dic-2026)
+Yahoo perdió el oro del 24-dic de 0:00 a 9:30, y el máximo del día quedaba en 3.663 en vez de unos 3.676. Los huecos de los últimos 7 días se rellenan con PAXG escalado. Comprobado borrando 6 horas de tres días completos: error medio de 0,04 a 0,14 %. Para el aviso de entrada sigue mandando el precio de Yahoo.
+
 ## Lo que NO está programado
 - **Mapa de opciones (Max Pain, Put Wall, Call Wall, GEX):** el autor lo llama "nota pasiva" y no hay historial gratuito.
 - **Entrada por rechazo o rebote en un imán** (la vía B de sus tickets) y el objetivo 3: decide a ojo qué rechazo vale.
 - **Objetivos 5 y 6:** son la apertura ± la mitad y ± el total de su "Promedio Extendido" (24-dic-2026: ±2,78 y ±5,56). No publica cómo calcula ese promedio. Con 10 días publicados, la mejor media de sus variaciones diarias falla hasta 0,27 USD, así que no se programa. No afecta a las señales: se cobra todo en la 3.ª vela.
 - **Notas de Milton, Ley Quero, efemérides y Coliseo (porcentaje de alcistas):** él mismo llama al Coliseo "solo psicológico"; las demás no tienen fórmula pública.
 - **Trailing por ATR y spread menor del 10 % del stop (U27):** el primero choca con la 3.ª vela; para el segundo no hay fuente gratuita de compra y venta.
-- **Empalme en rally (U3.3):** la 3.ª vela debería cerrar un trío y abrir otro. Aquí se cobra todo en la 3.ª vela y no se vuelve a entrar.
+- **Empalme en rally (U3.3), probado el 25-dic-2026:** la 3.ª vela cierra un trío y abre otro. El autor no define "rally": aquí, 3.ª vela con ganancia y cierre más lejos que la 2.ª **[fijado]**; otras 2 velas, stop en la entrada. En 725 operaciones de 5 años el total pasa de −0,005 a −0,014 R (−0,017 encadenando tríos); mejora 0,006 en 2021-24 y empeora 0,032 en 2025-26. No se añade.
 - **Libélula y lápida (U3.2) como entrada de NVDA:** solo está en la versión anterior de zonas, que se anota sin avisar.
 - **"Medias entrelazadas = no operar" (U3.1):** el blog no da la distancia, y el propio autor publica planes sin sincronía. Aquí, sin sincronía, decide el Radar 3.
 - **Giro del MACD con conteo de velas y Fibonacci (Postal 1480):** no dice sobre qué tramo ni cuántas velas.
