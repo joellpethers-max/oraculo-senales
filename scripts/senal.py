@@ -388,6 +388,9 @@ def generar(fecha, respaldo=False):
     os.makedirs(carpeta, exist_ok=True)
     s = {"fecha": fecha, "origen": "respaldo automático (GitHub Actions, sin triaje de noticias)" if respaldo else "Claude 9:20 NY",
          "generada_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "nvda": nvda(fecha, carpeta)}
+    import mercado
+    if not mercado.abierto(fecha):  # festivo o fin de semana: nunca hay plan de NVDA
+        s["nvda"].update(decision="NO OPERAR (bolsa cerrada)", motivos=["La Bolsa de Nueva York no abre hoy"], plan1=None, plan2_contingencia=None)
     try:
         s["btc"] = btc(fecha)
     except Exception as e:

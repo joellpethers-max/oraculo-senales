@@ -71,8 +71,11 @@ def senal(fecha, prefijo=""):
     s = json.load(open(os.path.join(RAIZ, "data/diario", fecha, "senal.json")))
     n, b = s["nvda"], s["btc"]
     L = [f"NVDA: {n['decision']}"]
-    nuevo = fecha >= CFG["oraculo"]["activo_desde"]
-    if nuevo:
+    import mercado
+    cerrada = not mercado.abierto(fecha); nuevo = cerrada or fecha >= CFG["oraculo"]["activo_desde"]
+    if cerrada:
+        L = ["NVDA: hoy no hay sesión, la Bolsa de Nueva York está cerrada."]
+    elif nuevo:
         L = [f"NVDA: los tickets del Oráculo llegan a las {hora_usuario('09:31')}, con el precio real de apertura."]
     elif n.get("plan1"):
         L.append(fmt_plan(n["plan1"]))
@@ -83,8 +86,7 @@ def senal(fecha, prefijo=""):
     tri = [f"{t['simbolo']} {t['1week']['nuevo']}" for t in s.get("triangulos", []) if (t.get("1week") or {}).get("nuevo")]
     if tri:
         L += ["", "Triángulos semanales: " + ", ".join(tri)]
-    import mercado
-    L += ["", f"Plano {hora_usuario(mercado.horas(fecha)[1])}. Solo estudio, no asesoramiento."]
+    L += ["", ("" if cerrada else f"Plano {hora_usuario(mercado.horas(fecha)[1])}. ") + "Solo estudio, no asesoramiento."]
     if nuevo:
         return enviar(f"{prefijo}Señal {fecha}: BTC {b['decision']}", "\n".join(L), ["chart_with_upwards_trend"], 3, f"{REPO}/senales/{fecha}.md")
     tag = "chart_with_downwards_trend" if "CORTO" in n["decision"] else "chart_with_upwards_trend" if "COMPRAR" in n["decision"] else "pause_button"

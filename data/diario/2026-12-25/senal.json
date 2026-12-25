@@ -1,0 +1,324 @@
+{
+ "fecha": "2026-12-25",
+ "origen": "Claude 9:20 NY",
+ "generada_utc": "2026-12-25 14:21:22",
+ "nvda": {
+  "activo": "NVDA",
+  "fecha": "2026-12-25",
+  "decision": "NO OPERAR (bolsa cerrada)",
+  "motivos": [
+   "La Bolsa de Nueva York no abre hoy"
+  ],
+  "datos": {
+   "dia_previo": "2026-12-24",
+   "apertura_T1": 140.020004,
+   "maximo_T1": 143.56841,
+   "minimo_T1": 139.88499,
+   "cierre_T1": 141.83,
+   "premercado": 141.83,
+   "hora_premercado": null,
+   "gap": 0.0,
+   "gap_pct": 0.0,
+   "rango_T1": 3.68,
+   "tercio": 1.23,
+   "pctB": 59.91,
+   "premercado_max": null,
+   "hora_max": null,
+   "premercado_min": null,
+   "hora_min": null,
+   "rango_ext": 3.68,
+   "tercio_ext": 1.23,
+   "base_tercio_ext": "día anterior (sin pre-mercado)",
+   "fuente_premercado": null,
+   "macd": -7.65,
+   "macd_senal": -11.14,
+   "doji_T1": null
+  },
+  "ecosistema": {
+   "estado": "positivo",
+   "detalle": "SAR debajo del precio y precio sobre EMA 20 ascendente"
+  },
+  "hercules": {
+   "estado": "NO",
+   "direccion": null,
+   "propio": [],
+   "comun": [],
+   "ruido": []
+  },
+  "alertas95": [
+   {
+    "nivel": "Cierre T-1",
+    "valor": 141.83,
+    "sesgo": "alcista",
+    "distancia": 0.0
+   }
+  ],
+  "radares": {},
+  "escalera": {
+   "EMA 200": 188.66,
+   "EMA 50": 161.28,
+   "Banda Bollinger superior": 159.02,
+   "Giro extremo superior (+100% rango ext.)": 145.51,
+   "+66% (2 tercios ext.)": 144.29,
+   "Máximo T-1": 143.57,
+   "+33% (1 tercio ext.)": 143.06,
+   "Apertura + Tercio Oficial": 143.06,
+   "Zona superior tercio oficial (máx - 1/3)": 142.34,
+   "Cierre T-1": 141.83,
+   "Zona inferior tercio oficial (mín + 1/3)": 141.11,
+   "EMA 20": 140.66,
+   "Apertura - Tercio Oficial": 140.6,
+   "-33% (1 tercio ext.)": 140.6,
+   "Apertura T-1": 140.02,
+   "Mínimo T-1": 139.88,
+   "-66% (2 tercios ext.)": 139.37,
+   "Giro extremo inferior (-100% rango ext.)": 138.15,
+   "Media Bollinger (SMA20)": 137.58,
+   "EMA 9": 137.1,
+   "SAR": 119.88,
+   "Banda Bollinger inferior": 116.14
+  },
+  "plan1": null,
+  "plan2_contingencia": null,
+  "cuenta": {
+   "resultado_acumulado_usd": -12.79,
+   "cortafuegos_usd": -1650.0
+  }
+ },
+ "btc": {
+  "activo": "BTC",
+  "fecha": "2026-12-25",
+  "decision": "NO OPERAR (Sidelines)",
+  "estructura_1h": {
+   "estado": "transicion",
+   "precio": 49769.33,
+   "ema50": 48666.9,
+   "ema200": 47152.13,
+   "sar": 50704.68,
+   "ema20": 49592.4,
+   "alineacion": "alcista"
+  },
+  "estructura_3d": {
+   "estado": "transicion",
+   "precio": 49791.0,
+   "ema50": 65457.31,
+   "ema200": 77125.98,
+   "sar": 40832.87
+  },
+  "vela_mensual": {
+   "apertura": 59612.77,
+   "maximo": 61500.0,
+   "minimo": 40832.87,
+   "actual": 49791.0,
+   "lectura": "bajista con retroceso ≥ 1/3",
+   "retroceso": 43.34
+  },
+  "rango_24h": {
+   "maximo": 50704.68,
+   "minimo": 48155.23,
+   "tercio": 849.82
+  },
+  "plan1": null,
+  "cuenta": {
+   "resultado_acumulado_usd": -3.45,
+   "cortafuegos_usd": -1650.0
+  }
+ },
+ "triangulos": [
+  {
+   "simbolo": "NVDA",
+   "1week": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-12-14"
+    ],
+    "cierre": 141.22
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 152.55
+   },
+   "sma10_vs_sma20": "sma10 < sma20 (venta)",
+   "accion_blog_2012": "Triángulo Rojo Semanal → ABRIR COMPRA (cerrar cortos) · ESPERAR: día 0 del MACD, se espera al 10",
+   "filtro": {
+    "dia_macd": 0,
+    "estocastico": 75.7,
+    "estado": "ESPERAR: día 0 del MACD, se espera al 10"
+   }
+  },
+  {
+   "simbolo": "AMD",
+   "1week": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-12-14"
+    ],
+    "cierre": 512.84
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 451.14001
+   },
+   "accion_blog_2012": "Triángulo Verde Semanal → ABRIR VENTA EN CORTO (cerrar compras). ⚠️ Con precios de 2012 a 2026 esta venta perdió un 6 % de media · ESPERAR: día 7 del MACD, se espera al 10",
+   "filtro": {
+    "dia_macd": 7,
+    "estocastico": 69.7,
+    "estado": "ESPERAR: día 7 del MACD, se espera al 10"
+   }
+  },
+  {
+   "simbolo": "AVGO",
+   "1week": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-12-14"
+    ],
+    "cierre": 391.05
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 317.17999
+   },
+   "accion_blog_2012": "Triángulo Verde Semanal → ABRIR VENTA EN CORTO (cerrar compras). ⚠️ Con precios de 2012 a 2026 esta venta perdió un 6 % de media · se cumplen los filtros",
+   "filtro": {
+    "dia_macd": 10,
+    "estocastico": 92.7,
+    "estado": "se cumplen los filtros"
+   }
+  },
+  {
+   "simbolo": "MU",
+   "1week": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-12-14"
+    ],
+    "cierre": 806.37
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 727.080017
+   },
+   "accion_blog_2012": "Triángulo Verde Semanal → ABRIR VENTA EN CORTO (cerrar compras). ⚠️ Con precios de 2012 a 2026 esta venta perdió un 6 % de media · se cumplen los filtros",
+   "filtro": {
+    "dia_macd": 19,
+    "estocastico": 50.2,
+    "estado": "se cumplen los filtros"
+   }
+  },
+  {
+   "simbolo": "TSM",
+   "1week": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-12-14"
+    ],
+    "cierre": 355.06
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 358.41
+   },
+   "accion_blog_2012": "Triángulo Rojo Semanal → ABRIR COMPRA (cerrar cortos) · ESPERAR: día 0 del MACD, se espera al 10",
+   "filtro": {
+    "dia_macd": 0,
+    "estocastico": 67.7,
+    "estado": "ESPERAR: día 0 del MACD, se espera al 10"
+   }
+  },
+  {
+   "simbolo": "AAPL",
+   "1week": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-12-14"
+    ],
+    "cierre": 337.76
+   },
+   "1month": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-11-01"
+    ],
+    "cierre": 345.87
+   },
+   "accion_blog_2012": "Triángulo Rojo Semanal → ABRIR COMPRA (cerrar cortos) · ESPERAR: día 0 del MACD, se espera al 10",
+   "filtro": {
+    "dia_macd": 0,
+    "estocastico": 64.2,
+    "estado": "ESPERAR: día 0 del MACD, se espera al 10"
+   }
+  },
+  {
+   "simbolo": "MSFT",
+   "1week": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-12-14"
+    ],
+    "cierre": 452.15
+   },
+   "1month": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-11-01"
+    ],
+    "cierre": 450.0
+   },
+   "accion_blog_2012": "Triángulo Rojo Semanal → ABRIR COMPRA (cerrar cortos) · ESPERAR: día 0 del MACD, se espera al 10",
+   "filtro": {
+    "dia_macd": 0,
+    "estocastico": 76.7,
+    "estado": "ESPERAR: día 0 del MACD, se espera al 10"
+   }
+  },
+  {
+   "simbolo": "TSLA",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "rojo",
+     "2026-12-07"
+    ],
+    "cierre": 393.33
+   },
+   "1month": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-11-01"
+    ],
+    "cierre": 410.64999
+   }
+  }
+ ]
+}
