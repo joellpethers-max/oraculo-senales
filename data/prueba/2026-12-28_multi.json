@@ -2,7 +2,8 @@
  "fecha": "2026-12-28",
  "avisos": [
   "plan",
-  "XAUUSD entrada"
+  "XAUUSD entrada",
+  "XAUUSD 3.ª vela"
  ],
  "m": {
   "XAUUSD": {
@@ -627,9 +628,17 @@
     "j": 7,
     "zona_nombre": "EMA 50 de 15 min"
    },
-   "salidas": [],
-   "abierta": 1.0,
-   "ultimo": 3604.4724178699703
+   "salidas": [
+    [
+     1.0,
+     3603.23116318423,
+     "3.ª vela",
+     735
+    ]
+   ],
+   "abierta": 0,
+   "ultimo": 3603.23116318423,
+   "cerrado": true
   },
   "NASDAQ": {
    "noticias": {
@@ -1251,5 +1260,6 @@
   }
  },
  "agenda": [],
- "agenda_ok": true
+ "agenda_ok": true,
+ "cerrado": true
 }
