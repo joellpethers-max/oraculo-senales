@@ -127,7 +127,7 @@ def hacer_plan(fecha, dia, pre, reg):
     a4 = pre[0]["open"]; noche = None
     try:  # opcional: hace falta la clave de datos de Alpaca
         x = cargar(os.path.join(RAIZ, "data/diario", fecha, "nocturna.json"), None) or ({"sip": nocturna.noche(fecha, "sip")} if os.environ.get("ALPACA_ID") else {})
-        x = x.get("sip") or {}; noche = (x["maximo_sin_21_00"], x["minimo_sin_21_00"]) if x.get("velas") else None
+        x = x.get("sip") or {}; noche = (x["maximo"], x["minimo"]) if x.get("velas") else None
     except Exception as e:
         print("Sesión nocturna no disponible:", e)
     d["noche"] = noche; d["coincidencia"] = 0

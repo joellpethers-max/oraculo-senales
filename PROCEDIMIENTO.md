@@ -22,6 +22,7 @@ Twelve Data admite como máximo **8 consultas por minuto**. Si salta el límite,
    - Escribir `data/diario/FECHA/noticias.json`:
      `{"hercules": "SI"|"NO", "direccion": "alcista"|"bajista"|null, "propio": [...], "comun": [...], "ruido": [...], "macro_hoy": [...], "bloques": {"propio": 1|0|-1, "comun": 1|0|-1, "ruido": 1|0|-1}}`
      `bloques` = sentido de cada grupo (1 alcista, −1 bajista, 0 neutro o dudoso). Hércules = SI o los tres iguales **fijan la dirección** del ticket principal.
+   - `ruido` incluye el sentimiento general, no solo artículos de opinión: el 28-dic-2026 el autor puso el No Fundamento en negativo con el VIX en +15 %, y Claude lo dejó en 0.
    - **Hércules = SI** solo con un fundamento propio que separe a NVDA de su sector. En la duda, **NO**.
 5a. **Noticias de oro** (pedido por el usuario el 24-dic-2026): leer las noticias de las últimas 20 h y escribir, **antes de las 9:30**, `data/diario/FECHA/noticias_multi.json`:
      `{"XAUUSD": {"dir": "alcista|bajista|neutral", "fuerte": true|false, "motivo": "..."}}`
@@ -41,7 +42,7 @@ Twelve Data admite como máximo **8 consultas por minuto**. Si salta el límite,
 
 ### Contexto de mercado (añadido el 23-dic-2026; solo informa, no cambia la señal)
 Antes de escribir `noticias.json`, ejecutar `python3 scripts/contexto.py FECHA`: sector (SOXX, XSD), bonos, petróleo, futuros, dólar, sesión posterior al cierre (16:00–20:00) y titulares generales. Los titulares deciden qué buscar; Hércules se decide leyendo la noticia, no el titular. Después de `yahoo.py premercado`, ejecutar `python3 scripts/nocturna.py FECHA`: máximo y mínimo de 21:00 a 04:00 NY y distancia a los récords del pre-mercado. Se usa `sip` (Nasdaq y NYSE Arca); `boats` es solo contraste.
-- Validación del 23-dic-2026 contra 18 valores publicados por el blog en 11 noches: 8 iguales al centavo y 12 a 5 centavos o menos. Los desvíos grandes salen sobre todo del primer minuto (21:00); si `dudoso_por_primer_minuto` no está vacío, decirlo en el Contexto.
+- Validación del 23-dic-2026 contra 18 valores publicados por el blog en 11 noches: 8 iguales al centavo y 12 a 5 centavos o menos. **El minuto de las 21:00 se cuenta** (corregido el 28-dic-2026: así lo mide el autor); no quitar picos a mano.
 - Clave de datos en los secretos de red del entorno. Solo `data.alpaca.markets`; **nunca** los servidores de órdenes de Alpaca.
 
 ## B. Evaluación de las 16:35 (lunes a viernes)

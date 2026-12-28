@@ -4,7 +4,7 @@
   "dudoso_por_primer_minuto": [
    "maximo"
   ],
-  "maximo_sin_21_00": 140.12,
+  "maximo_sin_21_00": 142.1,
   "minimo_sin_21_00": 136.49,
   "apertura": 142.0871,
   "hora_apertura": "21:00",
@@ -14,10 +14,7 @@
   "hora_minimo": "02:53",
   "cierre": 138.17,
   "velas": 420,
-  "volumen": 5517142,
-  "corregido": {
-   "maximo_sin_21_00": 142.1
-  }
+  "volumen": 5517142
  },
  "boats": {
   "feed": "boats",

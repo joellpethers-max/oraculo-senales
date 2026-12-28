@@ -4,7 +4,7 @@ Solo cuenta el **Plan #1** (el que se opera). Una muestra de menos de 30 operaci
 
 ## BTC
 
-- Días con señal evaluada: 9 · operaciones disparadas: 3
+- Días con señal evaluada: 10 · operaciones disparadas: 3
 - Acierto: 1/3 (33.3%) — el reglamento exige ≥ 65%
 - Resultado total: 0.28 R · media por operación: 0.09 R · peor racha acumulada: -1.04 R
 - Resultado en USD (tamaño real): -3.45 · cortafuegos: −1650 USD
@@ -15,7 +15,7 @@ Solo cuenta el **Plan #1** (el que se opera). Una muestra de menos de 30 operaci
 
 ## NVDA
 
-- Días con señal evaluada: 10 · operaciones disparadas: 4
+- Días con señal evaluada: 11 · operaciones disparadas: 4
 - Acierto: 2/4 (50.0%) — el reglamento exige ≥ 65%
 - Resultado total: -1.00 R · media por operación: -0.25 R · peor racha acumulada: -2.67 R
 - Resultado en USD (tamaño real): -12.79 · cortafuegos: −1650 USD
@@ -28,9 +28,6 @@ Solo cuenta el **Plan #1** (el que se opera). Una muestra de menos de 30 operaci
 
 | Fecha | Activo | Plan | Decisión | Disparo | Entrada | Salida | R |
 |---|---|---|---|---|---|---|---|
-| 2026-12-17 | BTC | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
-| 2026-12-17 | NVDA | 1 | VENDER EN CORTO | no |  | sin gatillo | 0.0 |
-| 2026-12-17 | NVDA | 2 | VENDER EN CORTO | no |  | sin gatillo | 0.0 |
 | 2026-12-18 | BTC | 1 | VENDER EN CORTO | no |  | sin gatillo | 0.0 |
 | 2026-12-18 | NVDA | 1 | VENDER EN CORTO | si | 137.46 | stop 12:05 a 139.04 | -1.42 |
 | 2026-12-18 | NVDA | 2 | VENDER EN CORTO | no |  | sin gatillo | 0.0 |
@@ -46,5 +43,8 @@ Solo cuenta el **Plan #1** (el que se opera). Una muestra de menos de 30 operaci
 | 2026-12-24 | BTC | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
 | 2026-12-24 | NVDA | 1 | COMPRAR (largo) | si | 141.41 | trailing 10:40 a 142.21 | 0.74 |
 | 2026-12-24 | NVDA | 2 | COMPRAR (largo) | no |  | sin gatillo | 0.0 |
+| 2026-12-25 | BTC | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
+| 2026-12-25 | NVDA | 1 | NO OPERAR (bolsa cerrada) | sidelines |  |  | 0 |
+| 2026-12-25 | NVDA | 2 | NO OPERAR (bolsa cerrada) | sidelines |  |  | 0 |
 | 2026-12-28 | NVDA | 1 | COMPRAR (largo) | no |  | sin gatillo | 0.0 |
 | 2026-12-28 | NVDA | 2 | COMPRAR (largo) | no |  | sin gatillo | 0.0 |

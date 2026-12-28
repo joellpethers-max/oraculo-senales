@@ -68,8 +68,9 @@ def tramos(V, fecha, noche):
 
 
 def leer_noche(fecha):
+    """Máximo y mínimo de 21:00 a 4:00, con el minuto de las 21:00: así lo mide el autor (28-dic-2026: «a las 9:01 PM abrió en su máximo exacto, 142,51»)."""
     x = cargar(os.path.join(RAIZ, "data/diario", fecha, "nocturna.json"), {}).get("sip") or {}
-    return (x.get("maximo_sin_21_00", x["maximo"]), x.get("minimo_sin_21_00", x["minimo"])) if x.get("velas") else None
+    return (x["maximo"], x["minimo"]) if x.get("velas") else None
 
 
 def regimen(V, fecha, T, noche_ant):
@@ -164,6 +165,14 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
             if hm >= "09:45" and "sin_datos" not in dia["avisos"] and avisa("NVDA: sin datos, no operar", "Faltan velas de hoy. Se sigue intentando; si llegan, sale el plan.", 4):
                 dia["avisos"].append("sin_datos"); os.makedirs(BASE, exist_ok=True); json.dump(dia, open(ruta, "w"), ensure_ascii=False, indent=1); return True, False
             return False, hm > "16:05"
+        # la apertura decide el Radar 3: hasta las 10:00 se espera a tener la oficial, repetida en dos consultas con un minuto de diferencia
+        if velas is None and hm < "10:00":
+            ap = yahoo.APERTURA.get(fecha); v = dia.get("apertura_vista")
+            if not ap: print(hm, "Oráculo: esperando la apertura oficial"); return False, False
+            if not v or v[1] != ap:
+                dia["apertura_vista"] = [hm, ap]; os.makedirs(BASE, exist_ok=True); json.dump(dia, open(ruta, "w"), ensure_ascii=False, indent=1); return True, False
+            if v[0] == hm: return False, False
+        dia["apertura_oficial"] = velas is not None or fecha in yahoo.APERTURA
         if prep is None and hm < "09:44":  # sin agenda se espera: hasta las 9:45 no se entra
             import prueba
             try: prueba.agenda(fecha)
@@ -175,6 +184,7 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
             a, c = (round(abs(noche[i] - T[k]), 2) <= O["tolerancia_record_usd"] for i, k in ((0, "max_pm"), (1, "min_pm")))
             P["coincidencia"] = 1 if a and not c else -1 if c and not a else 0
         d, por, X = decidir(T, P)
+        if not dia["apertura_oficial"]: d, por, X = "NO OPERAR", "no llegó la apertura oficial de NVDA", {}
         dia.update(decision=d, motivo=por, tickets={str(k): v for k, v in X.items()}, previo=P, alerta95=oraculo.alerta95(T), calculado_ny=hm, escalera=dict(sorted(((k, round(v, 2)) for k, v in oraculo.escalera(T).items()), key=lambda z: -z[1])),
                    tabla={k: ({a: round(b, 2) for a, b in v.items()} if isinstance(v, dict) else v if isinstance(v, list) else round(v, 2) if v is not None else None) for k, v in T.items()})
         cambio = True

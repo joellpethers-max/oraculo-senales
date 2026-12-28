@@ -216,8 +216,17 @@ La pista salió de sep-2024 a dic-2026 (con noche) y se comprobó en feb-2021 a 
 | Fecha | Dirección propia | Dirección del autor | Diferencia máxima en medias |
 |---|---|---|---|
 | 2026-12-24 (cálculo posterior, aún sin operar) | Largo (récord repetido; también por Expansión) | Largo | 0,04 USD |
+| 2026-12-28 | NO OPERAR (mitad del rango, 38 %) | Corto como ticket principal (3 bloques negativos y Radar 3 en 33,4 %); largo de contingencia sobre 139,45 | 0,49 USD en las del pre-mercado; 0,00 en las de cierre |
 
 **24-dic-2026:** medias de cierre iguales al centavo; medias del pre-mercado a 0,04 o menos. Difieren la apertura (140,03 frente a 140,19) y el máximo de la noche (141,00 frente a 140,48). Media sesión: desde hoy se cierra a las 12:45, como piden sus planes del 27-nov y del 24-dic (antes, 12:55).
 
+**28-dic-2026, primer día en vivo. Dos fallos de datos encontrados y corregidos:**
+- **Apertura:** la vela de 1 minuto de Yahoo dio 137,88; la oficial fue 138,66 y el autor publicó 138,50. En 19 días comparados, la vela de 5 min de Yahoo se aparta del autor 0,30 USD de mediana (hasta 1,44); la apertura diaria de Yahoo, 0,06. Ahora se usa la diaria, repetida en dos consultas. Si no llega antes de las 10:00, NO OPERAR.
+- **Noche:** el bot quitaba el minuto de las 21:00 por parecer precios sueltos. El autor lo cuenta («a las 9:01 PM abrió en su máximo exacto, 142,51»), y en 8 de las 10 noches en que importa sus números encajan mejor con él. Ahora se incluye. En el test de 2 años cambia 2 decisiones de 570 (+0,005 R frente a +0,007).
+- A las 9:20 se aplicó un filtro que cambiaba el máximo nocturno de 142,10 a 140,12: iba contra el método del autor y se retiró el mismo día.
+- **Con los datos correctos la decisión es la misma, NO OPERAR** (37,8 %). El autor abre en 33,4 % porque sus precios son algo distintos (138,50 y 142,51). Con los tres bloques en negativo, como los puso él, también: el corto lo anula la Ley de los 3 Términos, que avisaba reversión al alza. NVDA cerró en 141,87.
+- **Medias del pre-mercado, por vigilar:** el 28-dic las del autor (138,90 y 138,58 en 20 y 50) salen exactas con velas de 5 minutos y la noche incluida, no con las de 1 minuto que encajaban hasta el 24-dic. La de 200 (138,61) no encaja con ninguna. No se cambia por un solo día; si se repite, se prueba. Hoy no altera la decisión: tampoco hay sincronía.
+- **Los tickets del autor:** el corto pedía perder 138,40–138,19; el largo, un cierre de 5 min sobre 139,45, que llegó hacia las 10:05.
+
 ## Avisos tardíos (24-dic-2026)
-Si el vigilante arranca o se retrasa, el aviso empieza por "TARDE (N min)" y, si es una entrada, dice que no se persiga. Umbral **[fijado]**: 10 min en NVDA y Bitcoin, 20 en oro, euro y yen (el oro de Yahoo llega con atraso). La bitácora simulada sigue contando la entrada a su hora.
+Si el vigilante arranca o se retrasa, el aviso empieza por "TARDE (N min)" y, si es una entrada, dice que no se persiga. Umbral **[fijado]**: 10 min en NVDA y Bitcoin, 20 en oro (el oro de Yahoo llega con atraso). La bitácora simulada sigue contando la entrada a su hora.

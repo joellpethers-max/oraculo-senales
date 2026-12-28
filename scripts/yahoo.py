@@ -33,7 +33,28 @@ def velas(simbolo, intervalo="5m", rango="1d", prepost=True, ahora=None):
     if simbolo == "GC=F":
         out = huecos_oro(out, minutos, ahora)
         return completar_oro(out, minutos, ahora) if minutos <= 30 else out
+    if simbolo == "NVDA" and minutos <= 30: corregir_apertura(out, ahora)
     return completar(out, minutos, prepost, ahora) if simbolo == "NVDA" and minutos <= 30 else out
+
+
+APERTURA = {}  # fecha -> apertura oficial de NVDA
+
+
+def corregir_apertura(out, ahora):
+    """La vela de las 9:30 de Yahoo trae a menudo como apertura otro precio (28-dic-2026: 137,88 en vez de 138,66; en 20 días comparados, error mediano de 0,30 USD y hasta 1,44).
+    La apertura de su gráfico DIARIO es la oficial y coincide con la «campana» del autor (mediana 0,06 USD). La de hoy se vuelve a pedir hasta las 9:45."""
+    hoy, hm = ahora.date().isoformat(), ahora.strftime("%H:%M"); V = [v for v in out if v["datetime"][11:16] == "09:30"]
+    if any(v["datetime"][:10] not in APERTURA for v in V) or (hoy not in APERTURA or hm < "09:45") and any(v["datetime"][:10] == hoy for v in V):
+        try:
+            u = "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=3mo"
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r: d = json.load(r)["chart"]["result"][0]
+            for ts, o in zip(d.get("timestamp") or [], d["indicators"]["quote"][0]["open"]):
+                if o: APERTURA[dt.datetime.fromtimestamp(ts, NY).date().isoformat()] = o
+        except Exception as e:
+            print("Apertura diaria de NVDA no disponible:", type(e).__name__, str(e)[:100])
+    for v in V:
+        o = APERTURA.get(v["datetime"][:10])
+        if o: v["open"], v["high"], v["low"] = o, max(v["high"], o), min(v["low"], o)
 
 
 RESPALDO = set()  # símbolos cuyo precio reciente viene de otra fuente
