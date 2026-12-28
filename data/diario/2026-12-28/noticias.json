@@ -1,0 +1,23 @@
+{
+ "hercules": "NO",
+ "direccion": null,
+ "propio": [
+  "27/28-dic: Singapur acusa formalmente a Megaspeed por transferir chips de Nvidia (NBC, BBC, Reuters). Afecta a un cliente, no es una medida contra NVIDIA"
+ ],
+ "comun": [
+  "27-dic 17:25: Trump no firmará la ley de control de exportación de chips a China, pero dejará que entre en vigor (CNBC, Reuters)",
+  "28-dic: EE. UU. ataca Cuba; bajan los futuros y sube el dólar (WSJ, Reuters)",
+  "KOSPI -2,1 %, SOXX -1,9 % en pre-mercado"
+ ],
+ "ruido": [
+  "Artículos de opinión en los dos sentidos sobre comprar NVDA para 2027",
+  "Michael Burry ve a Broadcom ganando frente a Nvidia"
+ ],
+ "macro_hoy": [],
+ "bloques": {
+  "propio": -1,
+  "comun": -1,
+  "ruido": 0
+ },
+ "motivo": "NVDA cae lo mismo que su sector (-1,9 % ambos): no hay hecho propio que la separe. Leído en titulares."
+}

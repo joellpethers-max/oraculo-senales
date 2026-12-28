@@ -1,0 +1,430 @@
+{
+ "generado_ny": "2026-12-28 09:20",
+ "mercado": {
+  "SOXX": {
+   "nombre": "Semiconductores (SOXX)",
+   "precio": 139.1,
+   "hora_ny": "2026-12-28 09:20",
+   "cierre_previo": 141.76,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -1.88,
+   "dato_de_hoy": true
+  },
+  "XSD": {
+   "nombre": "Semiconductores (XSD)",
+   "precio": 431.41,
+   "hora_ny": "2026-12-24 13:40",
+   "cierre_previo": 431.41,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "SPY": {
+   "nombre": "S&P 500 (SPY)",
+   "precio": 736.9,
+   "hora_ny": "2026-12-28 09:20",
+   "cierre_previo": 740.23,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -0.45,
+   "dato_de_hoy": true
+  },
+  "QQQ": {
+   "nombre": "Nasdaq 100 (QQQ)",
+   "precio": 676.315,
+   "hora_ny": "2026-12-28 09:20",
+   "cierre_previo": 680.84,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -0.66,
+   "dato_de_hoy": true
+  },
+  "AMD": {
+   "nombre": "AMD",
+   "precio": 473.0,
+   "hora_ny": "2026-12-28 09:20",
+   "cierre_previo": 481.1,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -1.68,
+   "dato_de_hoy": true
+  },
+  "MU": {
+   "nombre": "Micron",
+   "precio": 726.41,
+   "hora_ny": "2026-12-28 09:20",
+   "cierre_previo": 760.19,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -4.44,
+   "dato_de_hoy": true
+  },
+  "AVGO": {
+   "nombre": "Broadcom",
+   "precio": 396.883,
+   "hora_ny": "2026-12-28 09:20",
+   "cierre_previo": 398.38,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -0.38,
+   "dato_de_hoy": true
+  },
+  "TSM": {
+   "nombre": "TSMC",
+   "precio": 344.6,
+   "hora_ny": "2026-12-28 09:20",
+   "cierre_previo": 348.11,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -1.01,
+   "dato_de_hoy": true
+  },
+  "NQ=F": {
+   "nombre": "Futuro Nasdaq",
+   "precio": 28091.5,
+   "hora_ny": "2026-12-28 09:10",
+   "cierre_previo": 28272.5,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -0.64,
+   "dato_de_hoy": true
+  },
+  "ES=F": {
+   "nombre": "Futuro S&P",
+   "precio": 7461.5,
+   "hora_ny": "2026-12-28 09:10",
+   "cierre_previo": 7494.25,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -0.44,
+   "dato_de_hoy": true
+  },
+  "^TNX": {
+   "nombre": "Bono EE. UU. 10 años (%)",
+   "precio": 5.019,
+   "hora_ny": "2026-12-28 09:05",
+   "cierre_previo": 5.028,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -0.18,
+   "dato_de_hoy": true
+  },
+  "^VIX": {
+   "nombre": "VIX",
+   "precio": 16.9,
+   "hora_ny": "2026-12-28 09:05",
+   "cierre_previo": 14.82,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": 14.04,
+   "dato_de_hoy": true
+  },
+  "CL=F": {
+   "nombre": "Petróleo WTI",
+   "precio": 80.98,
+   "hora_ny": "2026-12-28 09:10",
+   "cierre_previo": 80.93,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": 0.06,
+   "dato_de_hoy": true
+  },
+  "BZ=F": {
+   "nombre": "Petróleo Brent",
+   "precio": 88.65,
+   "hora_ny": "2026-12-28 09:10",
+   "cierre_previo": 90.8,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -2.37,
+   "dato_de_hoy": true
+  },
+  "DX-Y.NYB": {
+   "nombre": "Dólar (DXY)",
+   "precio": 106.369,
+   "hora_ny": "2026-12-28 09:10",
+   "cierre_previo": 106.06,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": 0.29,
+   "dato_de_hoy": true
+  },
+  "GC=F": {
+   "nombre": "Oro",
+   "precio": 3609.9,
+   "hora_ny": "2026-12-28 09:10",
+   "cierre_previo": 3646.7,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -1.01,
+   "dato_de_hoy": true
+  },
+  "BTC-USD": {
+   "nombre": "Bitcoin",
+   "precio": 48453.98,
+   "hora_ny": "2026-12-28 09:20",
+   "cierre_previo": 49236.988,
+   "fecha_cierre_previo": "2026-12-27",
+   "cambio_pct": -1.59,
+   "dato_de_hoy": true
+  },
+  "^N225": {
+   "nombre": "Nikkei",
+   "precio": 59947.27,
+   "hora_ny": "2026-12-28 01:30",
+   "cierre_previo": 60245.039,
+   "fecha_cierre_previo": "2026-12-25",
+   "cambio_pct": -0.49,
+   "dato_de_hoy": true
+  },
+  "^KS11": {
+   "nombre": "KOSPI",
+   "precio": 5139.09,
+   "hora_ny": "2026-12-28 01:00",
+   "cierre_previo": 5246.43,
+   "fecha_cierre_previo": "2026-12-24",
+   "cambio_pct": -2.05,
+   "dato_de_hoy": true
+  }
+ },
+ "posterior_al_cierre": {
+  "dia": "2026-12-24",
+  "maximo": 140.9,
+  "hora_maximo": "16:00",
+  "minimo": 140.63,
+  "hora_minimo": "16:40",
+  "ultimo": 140.86,
+  "hora_ultimo": "16:55",
+  "velas": 12,
+  "nota": "el corte de las 20:00 del blog es el último precio de esta sesión; aproximado si la última vela es anterior a las 19:55"
+ },
+ "sesion_nocturna": "ver nocturna.json (scripts/nocturna.py)",
+ "titulares": [
+  {
+   "hora_ny": "2026-12-28 09:17",
+   "medio": "Yahoo Personal Finance",
+   "titulo": "Nvidia stock price in 2030: What a $1,000 investment could be worth",
+   "enlace": "https://finance.yahoo.com/personal-finance/investing/article/nvidia-stock-price-in-2030-what-a-1000-investment-could-be-worth-141703755.html"
+  },
+  {
+   "hora_ny": "2026-12-28 09:07",
+   "medio": "Motley Fool",
+   "titulo": "7 Things Nvidia Stock Investors Should Look Forward To in 2027",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/7-things-nvidia-stock-investors-140702820.html"
+  },
+  {
+   "hora_ny": "2026-12-28 09:00",
+   "medio": "Yahoo Finance",
+   "titulo": "US launches 'precision strike' against Cuba, stock futures fall",
+   "enlace": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWTdiTHhtaUlYNjVISm16bEh3WWlyVk9ELU1sY1h3am9aREc0eGVVaTJITDdHRkNXVU5DcjdTeUNiWktCa3BfakZjQVI1QWZUZmU0WUp3WDdodTY1dWw2elMxV1FPVlNjSHJCaWg0M0R4cV9JY21IaTJsbktlWlVvV2c4LV9XTVBRaXpnT3RmbWh5Qy01aDBCVEQ2d3p2N1cyU2Jic1hWZ3ZudHI3RmxJaVUwMXZnTDhf?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 08:59",
+   "medio": "Yahoo Finance",
+   "titulo": "Cuba strikes and a China chip export ban are threatening to crush the year-end rally",
+   "enlace": "https://finance.yahoo.com/markets/article/cuba-strikes-and-a-china-chip-export-ban-are-threatening-to-crush-the-year-end-rally-135937692.html"
+  },
+  {
+   "hora_ny": "2026-12-28 08:45",
+   "medio": "Trefis",
+   "titulo": "Own Nvidia? Watch Export Probes, Not The Chip Law",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/own-nvidia-watch-export-probes-134507788.html"
+  },
+  {
+   "hora_ny": "2026-12-28 08:35",
+   "medio": "Trefis",
+   "titulo": "After Its CEO Reversal, Could NVIDIA Stock Swing Big?",
+   "enlace": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMkFsQnYzNGVfaC1FTThFZGVleVJ6c3BIWkdPSHZNV0cxYnZZdGIwQnVVYnFMTUY4UDMzc0NNMDBjbnp1ZXZXbUhZZU5QcThBb0lHbTZiMG5qekJxR21CZ243N2dQTmF3X1hUbWlkdFlQNEZRekVhRmNnXzZsMHlOeUFONWF6S1BIVjgxLVozb0t0TTg4THZpb01yNUZMZjFlazcxQV9BWkVGWmd4cDlrQ3RB?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 08:18",
+   "medio": "GuruFocus.com",
+   "titulo": "Michael Burry Sees Broadcom Winning From a Weaker Nvidia",
+   "enlace": "https://finance.yahoo.com/technology/ai/articles/michael-burry-sees-broadcom-winning-131841413.html"
+  },
+  {
+   "hora_ny": "2026-12-28 08:15",
+   "medio": "24/7 Wall St.",
+   "titulo": "Jensen Huang Is Back, BofA Slashed 36%, and I’m Still Buying Nvidia",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-back-bofa-slashed-131540223.html"
+  },
+  {
+   "hora_ny": "2026-12-28 08:07",
+   "medio": "Yahoo Finance",
+   "titulo": "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Temper Risk Appetite",
+   "enlace": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMm02UHBDMmwyTTJTQVR3dWU5WkZYMXVCOTBVUFgxNHZVX2JxU3RRTTdjd083ZTA1UmhRb1hWUXhoWl9xRmtCNVJHaHkzNkU0MGdZVHQtdjNkMmVzQTFEdzVTQ1FmNG9ETnc5SFJ6ZXhYZGp1N1NxdWdRVUN6eDdxQnBSNzBmemg0ZktDcS1keVRjUQ?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 08:06",
+   "medio": "Reuters",
+   "titulo": "Stocks dip on chip worries; US attack on Cuba boosts dollar",
+   "enlace": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 08:05",
+   "medio": "Motley Fool",
+   "titulo": "If You're Going to Buy Nvidia Stock Now, Here's How You Should Do It",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/youre-going-buy-nvidia-stock-130501062.html"
+  },
+  {
+   "hora_ny": "2026-12-28 08:04",
+   "medio": "24/7 Wall St.",
+   "titulo": "NVIDIA Fell Nearly 24% in 2026 While Its Revenue Nearly Doubled. Is It the Bargain of 2027?",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/nvidia-fell-nearly-24-2026-130414340.html"
+  },
+  {
+   "hora_ny": "2026-12-28 08:03",
+   "medio": "24/7 Wall St.",
+   "titulo": "Nvidia’s Grip on AI Memory Is Set to Slip From 71% to 43%",
+   "enlace": "https://finance.yahoo.com/technology/ai/articles/nvidia-grip-ai-memory-set-130304358.html"
+  },
+  {
+   "hora_ny": "2026-12-28 07:03",
+   "medio": "WSJ",
+   "titulo": "U.S. Stock Futures Fall After Trump Says U.S. Struck Cuba",
+   "enlace": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWUpkeFRleENEbUVaajFwcGFHVmo0UndTY0NfREYxLXBOUVBOenRpTmY2aU1aZ092ZEhJWjcyX2stRHRyQzRTYlFiYkpGd0xUQTNzM2YxY2dsS3pZZi1JTDU2alVRWXRuV0NvdU5TMXBiQm9fS05vRjBKQ0U5cmVIXzAyWEtPZ21vYmRoTXVGd0hxei0xVTFtbGV5NA?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 06:48",
+   "medio": "NPR",
+   "titulo": "Singapore charges Megaspeed for alleged transfers of Nvidia AI chips",
+   "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPc1BTZUNwdWZhNFA4OVgyQmpKVFEycHZ0Zkx4cXlkUllYOW5iQVpZSk5YcUNFV2V6UnpHVDAyTTJ1SlFjWXlpb3JOUGRMeTBnd0pvazNDaGdfeFcyT0lmSjNPMUxlS0hveWxoUEJfdndEalpBVGJHTUZYSUg3Qk9uUmtqQ3g1WVZ3bndjb0lyZUVBQUdhYm1CODdMV21oQUJWVjY5R3pHX05PRU15Ujktd2E2NA?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 06:19",
+   "medio": "Yahoo Finance",
+   "titulo": "US Strike On Cuba Weighs On Stocks — NVDA, SMCI, MSFT, SKHY In Focus",
+   "enlace": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMTBmWWhfWFRpcjRhaEJCV1lrRU1DZTlxU0tDUVBIOVIwUUJMbW14RmJHQ0ZUd1B0T0gxRG1idzNuU2J1bVE0bFUzZzNWb2ZaM3k2cHo2UjZTcHhRczFlWFpMYXdaR1lWcFJNdHQ0cU9VNHFZeW1sR0xFWjdETzJzSGNOb3c4UXVjRVlyMU13NVVMNE1jdWQ3LQ?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 05:56",
+   "medio": "Reuters",
+   "titulo": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips",
+   "enlace": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUVczQmctcE44Z2d4OE1qdEJJX015Z1VnTGpWNklKV0R5MHJickpYRzU4YkdncERmc2dLcjNZWDFXZk04X0ttVEdvcEVMT0pKanN5QktuWlVaX0lxTEtRb2ppcmdVTGVnU0ktMXpwS296SUNldGNtVTl3d00ybkU0WEtFa0thalJzWnNqVVJDUno4OXU2MnpuSlN4RzVfRVc1Tkdwdndqdm9SQTQyQnNlUkIyMkl3MWw5VjlBWkRsdjBPTFN0MnREcnZB?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 05:56",
+   "medio": "Reuters",
+   "titulo": "US stock futures fall as Cuba strikes, looming chip curbs sap risk appetite",
+   "enlace": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSnB6SzNjajdYZS1iR2hxaEt6bktJenVidkRrQ3BKVU5xeTJROWJNTlVkMnhPdnFlYjNrSlBFaFpORE1sMEU4ZTdtMzRIY2pxZ3RuU2FVSTktQ0pYa1FrREZ6XzNGclFUS01nd3RXbkhEbS1QZ2c0SFlTN1VxQnhUYXdNRF82WV9ZMndwR01rYnN4RzJSQ2pzVXZMMnQzdUZIcDhxazluTUhkUzJKcEQ2Qzg1clp6Y00?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 05:21",
+   "medio": "TradingView",
+   "titulo": "Chip stocks under pressure as Trump allows export control bill to advance",
+   "enlace": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPaC0tQjU1TDdxb1FZdkdydzZYQjZLVHFIamhUakY4N1o3TUQtcTlaYXBfenduMC1qTjlJaUNFWHJxcWpOb1VWZUtOd0w0dE1laDRXMEprMEdxanZ6SFJmYmxubEpJQjlESjlhOTlyV2pBZEw2dlZoblpwR1RqdkllUUttWTVXWWhnS2JnaU91cGZMaGhFSmRQOTgxRmNPRUdQcjVSZFFWNzVsWjhzSl9haHA5ZklTZ05PVnF2ZHlCalZSbDEyVlBhM0hQVVdrM2drU0E?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 05:05",
+   "medio": "Reuters",
+   "titulo": "Trump will not sign China AI chip bill but will let it become law",
+   "enlace": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 05:01",
+   "medio": "The New York Times",
+   "titulo": "How One Trader Tried to Ride Out the Nvidia Storm",
+   "enlace": "https://news.google.com/rss/articles/CBMifEFVX3lxTE10ZDI4ZG5PeXppejBMREhNMy1OVk5pUWZWeUlXVnFtV2Z5YXhPTkIyZ1BRdmVpbkZjUFNrVVlvLVFJNERVTncycUNzc1R2elZYNEZCOW9Da3BEYXBJU0xIMkk4U3hHNDRtTjdVZmVIbTlEdV9WVDNkTWlCdlc?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 05:00",
+   "medio": "Business Insider",
+   "titulo": "Nvidia reshuffles a key organization for testing its AI chips",
+   "enlace": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPS0MwbUJORzM1cUNiNVFFMjhad3VUZzA2OG14WTNTWmN4elo2d2QwRWVyRkxOZ3RmTnRZYlJ2d0h5MkdwakZCSW90YjE1OEVrcU9tQXp3bUk2ODhRVWZGakFCZ0tTLVZ4UjNiY2ZsZTl1eS04UDI2YjRHZnF2OC0tLWFqSm96VlplRWtKYTh4Q2tlcXEtYW1ackEydXVYOXdFN1E?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 05:00",
+   "medio": "The Motley Fool",
+   "titulo": "A Once-in-a-Decade Investment Opportunity: How a $10,000 Investment in Nvidia Made Now Could Double Your Money by the End of 2027",
+   "enlace": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPSG1OM29Jcmg5VEhXVTlSYkQ2Z1JmYVk1OE10TjJsdFd1NFV0MVZ1NWpiX3R1WUxLU2hCajc1bnViSTJQbV9yTDFXbXJlOU0wN3I1MnBacTdpWXlqMG9TVmdGM085UUNWNmcxbXkzaGdVcEdJT0VqSG1NX09KRm5zSWVBa2tFaTE3dTNLQkR1emtCTEc3aVZuZkhrYi1rSXB2dU00UlVpX09hN1JnZFptRFl2T3hoNjY4T0pXUzRYOVhqaG5sVVVaS3REOGxPOEFZVThSZzZ3cG10bkt6Z2lhNWJnU2QtVlRqXzhmUXltNmZHeGxZdHRXbGRmalY2YkNFTktB?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 04:50",
+   "medio": "WSJ",
+   "titulo": "Stock Market Today: Stock Futures Drop After U.S. Strikes Cuba",
+   "enlace": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNeFRHdjlIbElYTnZab1ZXOEtLZlh4Ykx6dFpuSEtfVzZycDFFaEgtR2RtZEhtV3RTUjQ4cnJLSkVCMGEtWHk3Y0VGekE4UVA0dDM2em52S3pRU1h3U2lpV0UxTjdELUdEMFN3TVkyVEJPYkU1ckdkZUlsRGV2M3FoUGNjaG9UdkJmMXJjYzd5Z1pIQlN6YzVvekZhbk1BMG92YWtZ?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 04:48",
+   "medio": "Fortune",
+   "titulo": "Asian chip stocks slide as Trump lets sweeping U.S. export-control bill become law without his signature",
+   "enlace": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMTFmeFRxeVd1V01yU3NFbFFBQ2FQREgzeTlvOEtSbnRWUEFKdm5xTDg3R0FMYkRLZ0lnMEVkeHU4WmV1dVc0WjBCT2R6VDhDc0hMMTZEaURfTjNCYk1FeW1qaGJUcHVWbU9YQXlaN1RXS2U5cnBfZ19QY3lIRE5QaWg3ZTUteTMx?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 04:25",
+   "medio": "AFP.com",
+   "titulo": "Stocks hit as US chip bill to become law, Trump announces Cuba strikes",
+   "enlace": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMFdFMXphX0pBZkZtS0UwVkZSbkQ2QkQ4ZWJHWmZlOENqdUJnTmlJTWdBRERjZWlPaUJxekhoVUl5UGtnejFkQi1FT1JOOXU1LWJQRllrTG5iQ1Q5OUJjeC1hT0ZabG5rX0lQcnVOcVV2ZjVPelZsRGNBc1FKT09VNzA1bThBNUhUWjZIT240cw?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 03:29",
+   "medio": "BBC",
+   "titulo": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+   "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWUzdCd2ZGSlhhOUhpOFB2ZGNTWnlEWmwtalZUcEdVU0xlb0xoT2NFcVR1Uy1wUEZuUHBVX1lldDFvdUFtbl9LX01SRUtHWnItVXhmNEV3Qnhjd2s?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 02:02",
+   "medio": "Al Jazeera",
+   "titulo": "Singapore charges Megaspeed with illegally transferring Nvidia chips",
+   "enlace": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYkVPdEdoQzhHOW1BaFFSNXZvMnh0UFNZcVZ4SGF4cXJQNWFCN0ZwazVVX05ra3ozSGcweWJCS0YxSnoycjI5NEVPcDFSMVNjWGJSQ1FuT1FDSDNSNHJJam1CSnJkeElTRFctdVdleW5jTG91US1tdGJiNjEyZUVPS0d6eC1JMk4tRXh4WmZwZVFHUlUxejFyX3A1UHpabmtSUU90TGhaekRLMnVUWk4yX1FHZ9IBuAFBVV95cUxNa2RDOUFBVWRfVllpMi1ITXBFeVFOQkVBeHdIcUJrSjNsYXVLS0hBUVAyLTVsaHZESUlpS1hJNDhXU0h2ZVhPNkk1ZmNVN2hsbURFZlZITVhab1YycXdvWk9ja3J1VVpWWU9NR3JwSVdUVmFWMnVGRkRwdnNncFhJMzZSMW5YQVAyYlc4QklSZWtKN0RFeHc1bHVqRkk1LU4tS0FJcHExSlNkQTMxRlNvZ3p4SWRyWUtG?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 01:28",
+   "medio": "Türkiye Today",
+   "titulo": "Trump calls Taiwan part of China, refuses to sign chip export controls bill",
+   "enlace": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZjU2XzlrQUdyTkF6Nnh1eW5fdDRWSDBKajQtejlxM2dwWTRGa202eU5CVzM2SVB4ajMzdW8yWGxuRmVralZCbHFueThkSE5QOVJ1UVViUV9TR0FGSy1KM0VKcVVvdjVXc18tdmNBbEVRSFZmMjd5V255aHN5aVBRUEluOHQ2ZnFoQk8tUUp0WWxVa0JPeEpMYUZKQnZtc0ZpSUZGbENnLWxMcFV6OF80Q1cxZm5PRktK?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 01:09",
+   "medio": "Yahoo Finance UK",
+   "titulo": "Prediction: these could be the big stock market winners if inflation keeps climbing in 2027",
+   "enlace": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZmt5UVNZSHNOTW9GRVFhYTg1X2FwT0dqX1FOU3plOEstVU1melZ1SG43aFhOSlN4S0VVMXJ3eDQ1RVpQeHBqbGJlSGxGUEgxY1VpZ1lUb3JVMzZlRHNkamhvdmIwSk1fY3RBdlFoSjZYZVNQcDhxNElpSGlfVzZPaXlsdXFLWkY4NVE?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-28 01:00",
+   "medio": "The Guardian",
+   "titulo": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+   "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQ0lJMUZ2OFZWcEhxV09tNXpUamhmUl9MU21pT2dFa2R3cURqY0Q1U256bFRPV0V4cEdsOTBXTVpRd25HSXVuQ19telY1NnNaaUwxZjV5dkRjTlpGZXpYUWZ0a0tjYWg3VjQySC1sNHpvV1VOV1pnemJneXBFenFvSFdZQlU3TUxGZ0EyMnBxWm5DWGxKX3A4MzRCRDN4OTQ3WTZsSjF1ZFBzMEllQ2c?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-27 23:26",
+   "medio": "NBC News",
+   "titulo": "Singapore formally charges Megaspeed with conspiring to illegally transfer Nvidia chips",
+   "enlace": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaDYxUmgwUWJrVER0SVhjamFDWVhYNkt0ZklsMWlJZklmSmJJa2lHUXVWYWVtTHZFWkI1a3BsYmk0YTBZc0oxZjhPbWhxb2JtRUlBOS03ZnV0Y2EwZEh5T3kzOUUwZ3p0cF9Wb3NMZGJVTTZld0FvekxPSDhfYnJPMnVpSEpyanltYU81R1JzdEpCT3pKQ0RNT2Q4LWRxQ0JmLWpLNUNQNFhrNHczU245THNvQ2dqUQ?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-27 22:37",
+   "medio": "BBC",
+   "titulo": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+   "enlace": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAxY3ZyNURDQkdTbE9ZYU1aRWVvdXZRYkg1UjJ6ejJkSGxDYklzX3JYTmxib0FnV3JCc1VvakpOY2ROWnZ1dTZZMk9iZktTNFBSaGtpY19Sbk02OGM?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-27 22:06",
+   "medio": "Organiser",
+   "titulo": "US President Trump refuses to sign chip export controls bill, defends Chinese trade ties against Congressional curbs",
+   "enlace": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPd1ZMNDdnMGxqMXczM0xnRnR5NzhsZE40M1lFeng1UlgxUnEzclZZYV82OVZrMUFndGhGU1A3TFB0SFdpUTB3NWVZVVdmc3YzX2Z6R1QyX2plR1d5bGsyMFFRUWJFVnJOWWFYMC1GUmxhd0RzYzk0U2dWek52YmtnYWM1cGU1QV9hVmNlLTVzUXV0Y3BLUUJETFBJUHRTZ3dOS2NpRWVqSmdINzFqMVhBQm54R2dRV1UwYk1FMmNRSkxtREJ1UGdod2QxclRscFpFd3IxbHQyOTlNMzVYWWtOQ3E4NFhHb2NUUm1ONVFGc1ZsNTlQOXJzN20xMEhST2vSAYQCQVVfeXFMTnptNk9MM005cnpJWEVzN3ZvOGNMLUJSTk00ZHV4VkFES21XY1FIN2owOERuazFGUjExZzJmZG9WcERfUnV2UkR4aEZabVN1cHZBX2NWYTl0WXdkMm5FT25ZS05lSmxIZ1RWa2dmVUVhb1VVRmlFNThfQW83c1RlNVlabVdCSUcxM1gwRHRLcEVudGg1OGJ1MjRUTnB3Sk0wa2o1VGs3NVBobHF2cXhtYS1CRDBIMEhFZDBEYUVFa0hVNEJLRUpBY25PVXNvRDZxa0VxUHRxRWRTZmI0Nk9GZVdrTVY3bWdCeEhYdGdMTEFLYTZuYmFnbFp5LUstQWJocWQ4MG8?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-27 21:53",
+   "medio": "Businesskorea",
+   "titulo": "Trump Refuses to Sign China Chip Export Control Bill, Allowing It to Become Law",
+   "enlace": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1tZVBJQ2w3LU9oYjNHUk1HZWMyUFJtWXVvYXBaZVp5UnY3dGd4cUlxajRpem5ZVmJWMS1WS1B2WXZkSzRfRWdFTlJITmgzdkFGaHJ6NDBLWUhLV2VhZUd5dWJCV2ZBY0lUbTlsaWVEZjZ0aUZD?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-27 19:17",
+   "medio": "Yahoo Finance",
+   "titulo": "Is Nvidia (NVDA) $12.93 Billion AI Deal About To Redraw Open Source AI?",
+   "enlace": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWGZOUDFmeDV4M25xdjBxbjdUbkNpbkVXcDRjanFINzZJb3dBYzR5bG5nUkVFTTBGbWdDTE84R3VxbFg3Y1ZTVzNYSEszQ0M3NVlkWk1EYTNjTFg4SGQwNEU4ZTdOb2pkdkJEZlJkLWxBU2VNRUw0YURPN19JSVJ1ZDJIclNzQWpTaS1aa0hjMzVUeWM?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-27 18:42",
+   "medio": "조선일보",
+   "titulo": "Trump Won't Sign Semiconductor Export Control Bill, Allows It to Take Effect",
+   "enlace": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPM2dqcGEyeHEySFpiZTZ5LUxzOXFPbm1QUjJVYmE4NzJTb0NUQkc3bUprb0s5b05xRVVuYU5sTk1NYXM1eGNXT1lkcUVUdWNuajdtbGVPQ3RSSWx3Wlg0aEJHQ3g3S1hqNkJrelNXWEk5QUhzaTBZVW1ZUXBjV2pxUTg0ck4?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-27 17:49",
+   "medio": "Anadolu Ajansı",
+   "titulo": "Trump says he will let US chip export controls bill become law without his signature",
+   "enlace": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdjBrRzdzelNUOHUwc1dPZ1pwa2RzMEJkRmRaZWFPYWZNdkpBR3d2MTkyWGF0WlVWc1VKdDZyNko1d3pSelpFc2ZVT24yVnlSOGdvTm5oSXltLTdVY05qeU4ydzlORm14V3NmdEg1M1R2amtEdFdyTVhXYkVCenJXX1VJNnZxQnBmOXBWeGxZaXpWYzI5NzU0VU5ZZll1VWZuSkJtTDVsYmhnQjRtX1d3aVRfOXF2ZUw4MVNqQWpla2tQaWQw?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-27 17:40",
+   "medio": "CNBC",
+   "titulo": "Trump says he will let export-control bill become law without his signature",
+   "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5GczhCX01UeWRUam9GUUNxU1dqT0dSdDhoU1JrVlRFbVJ2ano2NjVNSTZaeWZLeDEzSkZWYXFTbncyNHpSaWpOQ0ZkbEF2bGtZajNrTTRsV1M0dzU0MkRIeHdhYVVxODFFaTlZaXRqWWtXT2ZCSkHSAXtBVV95cUxNbkVfd1dwSkVKQl9UWDVCX09xTjc5bTlZa1lLV3FJNDFHU19aS2prMTVCa1NzRS1MOUdKYTRQYkRucHFOY0RFeXpxVmNVWDYwNXhFWF92ZHlzcWlHdGoyZlJ5VkptWFdwOEVneWtDWXctZmk1dU1CQUlrNkk?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-27 17:25",
+   "medio": "BigGo Finance",
+   "titulo": "Trump Declines to Sign Advanced Semiconductor Export Control Bill Targeting China, but Allows It to Become Law Without Signature",
+   "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5QVENTWG14enpRMURXbDJqVlVnekhEY1BNVHRUTUdLVnVlRDA3UWVzenNtMlhnUENQNE1uS1RqVnEybXpqa2VNRkNFUXZ1bjZKTGpTMkpkZ1k2eGJ3cFUtOXFhVW56MVFrckoxQTRfSEhsMkpsNFE?oc=5"
+  }
+ ]
+}
