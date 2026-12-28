@@ -1,0 +1,55 @@
+{
+ "fecha": "2026-12-28",
+ "avisos": [],
+ "previo": {
+  "generado_ny": "09:15",
+  "noticias": {
+   "revisado": true,
+   "ia": "groq:openai/gpt-oss-120b",
+   "propio": [
+    "NVIDIA Fell Nearly 24% in 2026 While Its Revenue Nearly Doubled. Is It the Bargain of 2027?",
+    "Nvidia’s Grip on AI Memory Is Set to Slip From 71% to 43%",
+    "Singapore charges Megaspeed for alleged transfers of Nvidia AI chips",
+    "Nvidia reshuffles a key organization for testing its AI chips",
+    "Singapore charges Megaspeed with illegally transferring Nvidia chips",
+    "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+    "Singapore formally charges Megaspeed with conspiring to illegally transfer Nvidia chips",
+    "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+    "Is Nvidia (NVDA) $12.93 Billion AI Deal About To Redraw Open Source AI?"
+   ],
+   "comun": [
+    "US launches 'precision strike' against Cuba, stock futures fall",
+    "Cuba strikes and a China chip export ban are threatening to crush the year-end rally",
+    "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Temper Risk Appetite",
+    "Stocks dip on chip worries; US attack on Cuba boosts dollar",
+    "U.S. Stock Futures Fall After Trump Says U.S. Struck Cuba",
+    "US Strike On Cuba Weighs On Stocks — NVDA, SMCI, MSFT, SKHY In Focus",
+    "US stock futures fall as Cuba strikes, looming chip curbs sap risk appetite",
+    "Chip stocks under pressure as Trump allows export control bill to advance",
+    "Trump will not sign China AI chip bill but will let it become law",
+    "Stock Market Today: Stock Futures Drop After U.S. Strikes Cuba",
+    "Asian chip stocks slide as Trump lets sweeping U.S. export-control bill become law without his signature",
+    "Stocks hit as US chip bill to become law, Trump announces Cuba strikes",
+    "Trump says he will not sign bill that puts tight limits on AI chip exports",
+    "Trump calls Taiwan part of China, refuses to sign chip export controls bill",
+    "US President Trump refuses to sign chip export controls bill, defends Chinese trade ties against Congressional curbs",
+    "Trump Refuses to Sign China Chip Export Control Bill, Allowing It to Become Law",
+    "Trump Won't Sign Semiconductor Export Control Bill, Allows It to Take Effect",
+    "Trump says he will let US chip export controls bill become law without his signature",
+    "Trump says he will let export-control bill become law without his signature",
+    "Trump Declines to Sign Advanced Semiconductor Export Control Bill Targeting China, but Allows It to Become Law Without Signature"
+   ],
+   "ruido": 11,
+   "bloques": {
+    "propio": -1,
+    "comun": -1,
+    "ruido": -1
+   },
+   "direccion": "bajista"
+  },
+  "veta": [],
+  "fed": false,
+  "agenda": [],
+  "agenda_ok": true
+ }
+}

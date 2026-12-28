@@ -1,0 +1,78 @@
+{
+ "fecha": "2026-12-28",
+ "avisos": [],
+ "m": {
+  "XAUUSD": {
+   "noticias": {
+    "revisado": true,
+    "dir": "bajista",
+    "fuerte": true,
+    "motivo": "caída del oro tras los ataques a Cuba y fortalecimiento del dólar",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "Firm dollar and Fed rate hike bets pressure gold",
+     "Gold Price Today on December 28, 2026",
+     "Gold Price Forecast: XAU/USD begins year-end trading on a bearish note",
+     "Gold Price Today | Price of Gold Per Ounce | 24 Hour Spot Chart",
+     "Gold price outlook 2027: Can prices hit ₹2 lakh per 10 grams after a record rally and sharp correction in 2026?",
+     "Gold Price Forecast 2027: Top Investor Predictions Range from $3,000 to $10,000",
+     "Gold Price Forecast: Could Gold Reach $5,000 in 2027?",
+     "Gold Price Falls Below $3,600, Heads for Worst Year Since 2013",
+     "Gold and Silver Price Forecast: Strong Dollar Adds to Selling Pressure",
+     "Gold Price Outlook after President Trump announces US military strike on Cuba.",
+     "Gold slips as firm dollar, Fed rate-hike bets weigh",
+     "Gold price forecast 2027: A 32% rally would still leave gold below its record",
+     "Gold, silver prices today 28 December, Monday: Check 24K, 22K gold rates, 999 silver in Delhi, Mumbai, Chennai",
+     "Gold falls below $3,590, silver sheds over 2% as U.S. dollar strengthens following strikes on Cuba – Kitco AM Report",
+     "Gold Rate Today In Patna: Check 24K, 22K, 18K Prices In Bihar Cities",
+     "Gold price in India: Rates on December 28",
+     "Gold Weekly Forecast: Fed Rate Hike Bets Fuel Year-End Selloff",
+     "Gold price prediction 2027: MCX rate 8% down in 2026! ₹1 lakh or ₹1.50 lakh? Where will it go next year? Explained"
+    ],
+    "segunda": {
+     "ia": "gemini:gemini-3.5-flash-lite",
+     "dir": "bajista",
+     "fuerte": true
+    }
+   },
+   "intentos": 1
+  },
+  "NASDAQ": {
+   "noticias": {
+    "revisado": true,
+    "dir": "bajista",
+    "fuerte": true,
+    "motivo": "caída por tensiones geopolíticas y restricciones de chips",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "Nasdaq 100 forecast: US tech stocks extend decline as AI concerns intensify",
+     "Stocks Settle Higher in a Holiday-Shortened Session",
+     "Should You Buy Every Stock That Joins the Nasdaq 100?",
+     "Michael Burry Is Getting Close to Shorting Anthropic. Why ANT Stock’s Rocky Nasdaq-100 Debut Matters More for Your Money.",
+     "E-mini Nasdaq-100 Futures",
+     "Anthropic stock has jumped after its Nasdaq 100 entry: why it may crash in 2027",
+     "Anthropic Shares Fall 4.2% in First Nasdaq-100 Session After Steeper Midday Drop - immigration-analytics.com",
+     "Nasdaq 100 Forecast: Can the Rally Continue?",
+     "US Stock Futures Drop as China Curbs, Cuba Strike Hit Sentiment",
+     "Will NASDAQ 100 Removal Change DexCom (DXCM) Stock Narrative",
+     "Anthropic Just Joined the Nasdaq-100 While CoreWeave Was Kicked Out. Here's the 1 I'd Buy for 2027.",
+     "Morning Update 12.28.27 - New S&P 500 And NASDAQ 100 Support And Resistance Tables (NYSEARCA:SPY)",
+     "Nasdaq‑100 Index® Performance",
+     "4 Forever Stocks to Buy Right Now for 2027",
+     "Stocks Climb on Tech Strength and Easing US-China Trade Tensions",
+     "Nasdaq 100 Forecast: NDX set for weekly fall as AI financing worries hit",
+     "Nasdaq Futures Fall Over 1% as US Strikes Cuba; China Chip Export Curbs Put Technology Stocks Under Pressure",
+     "Anthropic Wins Nasdaq-100 Spot: So Why Is ANT Stock Falling on Overnight Markets?"
+    ],
+    "segunda": {
+     "ia": "gemini:gemini-3.5-flash-lite",
+     "dir": "bajista",
+     "fuerte": true
+    }
+   },
+   "intentos": 1
+  }
+ },
+ "agenda": [],
+ "agenda_ok": true
+}
