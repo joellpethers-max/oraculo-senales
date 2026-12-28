@@ -41,12 +41,23 @@ def noche(fecha, feed):
             "minimo": lo["l"], "hora_minimo": h(lo), "cierre": v[-1]["c"], "velas": len(v), "volumen": sum(x["v"] for x in v)}
 
 
+def corregir(r, tope=.01):
+    """Precio suelto: si un extremo de sip se aleja más del 1 % [fijado] del de Blue Ocean, vale el de Blue Ocean. 28-dic-2026: 142,10 a las 21:05 con la vela abriendo y cerrando en 139,4.
+    En las 14 noches anteriores con las dos fuentes, la mayor diferencia fue de 1,14 USD: no cambia ninguna."""
+    s, b = r.get("sip") or {}, r.get("boats") or {}
+    if not s.get("velas") or b.get("velas", 0) < 60: return
+    for k, x in (("maximo_sin_21_00", 1), ("minimo_sin_21_00", -1)):
+        if x * (s[k] - b[k]) > tope * b[k]:
+            s.setdefault("corregido", {})[k] = s[k]; s[k] = b[k]
+
+
 def main(fecha):
     r = {}
     for feed in ("sip", "boats"):                 # sip: Nasdaq y NYSE Arca; boats: Blue Ocean
         try: r[feed] = noche(fecha, feed)
         except urllib.error.HTTPError as ex: r[feed] = {"feed": feed, "error": f"HTTP {ex.code}: {ex.read()[:160].decode(errors='replace')}"}
         except Exception as ex: r[feed] = {"feed": feed, "error": str(ex)[:160]}
+    corregir(r)
     pm = os.path.join(RAIZ, "data/diario", fecha, "premercado.json")
     if os.path.exists(pm) and r["sip"].get("velas"):   # "Coincidencia de Récords" del blog (22-dic-2026): se muestra la distancia, sin decidir nada
         p = json.load(open(pm))
