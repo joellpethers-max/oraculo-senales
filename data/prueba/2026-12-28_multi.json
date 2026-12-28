@@ -1,7 +1,8 @@
 {
  "fecha": "2026-12-28",
  "avisos": [
-  "plan"
+  "plan",
+  "XAUUSD entrada"
  ],
  "m": {
   "XAUUSD": {
@@ -615,10 +616,20 @@
     "mínimo del pre-mercado": 3594.1001,
     "precio de las 4:00": 3613.3999
    },
-   "entrada": null,
+   "entrada": {
+    "t": 690,
+    "pe": 3600.9618793753953,
+    "stop": 3611.5,
+    "o1": 3568.8874306442167,
+    "o2": 3558.349310019612,
+    "zona": 3612.2689193391097,
+    "gatillo": "cruce 3/9",
+    "j": 7,
+    "zona_nombre": "EMA 50 de 15 min"
+   },
    "salidas": [],
-   "abierta": 0,
-   "ultimo": 3600.2054981424726
+   "abierta": 1.0,
+   "ultimo": 3600.9618793753953
   },
   "NASDAQ": {
    "noticias": {
