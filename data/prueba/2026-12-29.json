@@ -523,5 +523,13 @@
   "salidas": [],
   "abierta": 0
  },
- "eventos": []
+ "eventos": [
+  {
+   "tipo": "entrada",
+   "hora": "10:20",
+   "precio": 141.89500427246094,
+   "stop": 141.39,
+   "gatillo": "puerta"
+  }
+ ]
 }
