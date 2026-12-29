@@ -5,3 +5,5 @@ fecha,mercado,decision,noticias,hora_entrada,entrada,stop,zona,gatillo,salida,R
 2026-12-24,NASDAQ,sin datos,si,,,,,,,
 2026-12-28,XAUUSD,CORTO,si,11:30,3600.9618793753953,3611.5,EMA 50 de 15 min,cruce 3/9,3.ª vela 12:15,-0.22
 2026-12-28,NASDAQ,NO OPERAR (noticia fuerte en contra: caída por tensiones geopolíticas y restricciones de chips),si,,,,,,,
+2026-12-29,XAUUSD,CORTO,si,,,,,,,
+2026-12-29,NASDAQ,LARGO,si,,,,,,,
