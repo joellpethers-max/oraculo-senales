@@ -2,7 +2,8 @@
  "notificados": [
   "no_persigue@09:35",
   "entrada@09:40",
-  "stop@09:55"
+  "stop@09:55",
+  "bitacora"
  ],
  "plan": {
   "direccion": "largo",
