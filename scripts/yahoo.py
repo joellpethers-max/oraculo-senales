@@ -38,6 +38,7 @@ def velas(simbolo, intervalo="5m", rango="1d", prepost=True, ahora=None):
 
 
 APERTURA = {}  # fecha -> apertura oficial de NVDA
+EXTREMOS = {}  # fecha -> (máximo, mínimo) oficiales de NVDA
 
 
 def corregir_apertura(out, ahora):
@@ -48,13 +49,19 @@ def corregir_apertura(out, ahora):
         try:
             u = "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=3mo"
             with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r: d = json.load(r)["chart"]["result"][0]
-            for ts, o in zip(d.get("timestamp") or [], d["indicators"]["quote"][0]["open"]):
-                if o: APERTURA[dt.datetime.fromtimestamp(ts, NY).date().isoformat()] = o
+            q = d["indicators"]["quote"][0]
+            for ts, o, h, l in zip(d.get("timestamp") or [], q["open"], q["high"], q["low"]):
+                f = dt.datetime.fromtimestamp(ts, NY).date().isoformat()
+                if o: APERTURA[f] = o
+                if h and l: EXTREMOS[f] = (h, l)
         except Exception as e:
             print("Apertura diaria de NVDA no disponible:", type(e).__name__, str(e)[:100])
     for v in V:
         o = APERTURA.get(v["datetime"][:10])
         if o: v["open"], v["high"], v["low"] = o, max(v["high"], o), min(v["low"], o)
+        e = EXTREMOS.get(v["datetime"][:10])
+        if e and v["datetime"][:10] < hoy:  # sesión ya cerrada: la primera vela también pierde a veces el extremo del día (28-dic-2026: 137,83 en vez de 137,71)
+            v["high"], v["low"] = max(v["high"], e[0]), min(v["low"], e[1])
 
 
 RESPALDO = set()  # símbolos cuyo precio reciente viene de otra fuente

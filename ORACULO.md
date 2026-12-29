@@ -217,6 +217,7 @@ La pista salió de sep-2024 a dic-2026 (con noche) y se comprobó en feb-2021 a 
 |---|---|---|---|
 | 2026-12-24 (cálculo posterior, aún sin operar) | Largo (récord repetido; también por Expansión) | Largo | 0,04 USD |
 | 2026-12-28 | NO OPERAR (mitad del rango, 38 %) | Corto como ticket principal (3 bloques negativos y Radar 3 en 33,4 %); largo de contingencia sobre 139,45 | 0,49 USD en las del pre-mercado; 0,00 en las de cierre |
+| 2026-12-29 | NO OPERAR (mitad del rango, 41 %) | Corto como ticket principal (récord repetido visto como techo, bono en 5,09 %); largo de contingencia sobre 142,15–142,29. Radar 3 en 41,8 %, igual que el bot | 0,03 USD |
 
 **24-dic-2026:** medias de cierre iguales al centavo; medias del pre-mercado a 0,04 o menos. Difieren la apertura (140,03 frente a 140,19) y el máximo de la noche (141,00 frente a 140,48). Media sesión: desde hoy se cierra a las 12:45, como piden sus planes del 27-nov y del 24-dic (antes, 12:55).
 
@@ -227,6 +228,13 @@ La pista salió de sep-2024 a dic-2026 (con noche) y se comprobó en feb-2021 a 
 - **Con los datos correctos la decisión es la misma, NO OPERAR** (37,8 %). El autor abre en 33,4 % porque sus precios son algo distintos (138,50 y 142,51). Con los tres bloques en negativo, como los puso él, también: el corto lo anula la Ley de los 3 Términos, que avisaba reversión al alza. NVDA cerró en 141,87.
 - **Medias del pre-mercado, por vigilar:** el 28-dic las del autor (138,90 y 138,58 en 20 y 50) salen exactas con velas de 5 minutos y la noche incluida, no con las de 1 minuto que encajaban hasta el 24-dic. La de 200 (138,61) no encaja con ninguna. No se cambia por un solo día; si se repite, se prueba. Hoy no altera la decisión: tampoco hay sincronía.
 - **Los tickets del autor:** el corto pedía perder 138,40–138,19; el largo, un cierre de 5 min sobre 139,45, que llegó hacia las 10:05.
+
+**29-dic-2026:**
+- **Tabla casi igual a la del autor:** apertura 141,85 frente a 141,86, noche 143,01 frente a 142,99 y medias a 0,03 o menos **con velas de 1 minuto**. La sospecha de ayer (velas de 5 minutos) no se repite: no se cambia.
+- **Mínimo de ayer corregido:** Yahoo dio 137,83; el oficial y el del autor es 137,71. En 21 sesiones, el máximo o el mínimo fallaba más de 0,02 en 5 (hasta 1,22 USD). Para sesiones cerradas se añaden los extremos del gráfico diario. La decisión de hoy no cambia.
+- **Máximo del pre-mercado:** el autor da 142,98 a las 4:01; Yahoo y Alpaca, 142,88. Con 142,88 la distancia a la noche es 0,13, más que la tolerancia de 0,10, y el bot no ve récord repetido; el autor sí (0,01).
+- **Contradicción del autor en el récord repetido:** el 22-dic, «máximo repetido = dirección al máximo», y el 14-dic lo usó como imán alcista. El 29-dic lo lee al revés: «sesgo bajista fuerte». Con el dato del autor, el bot habría dado largo y él corto.
+- **Prueba de las dos lecturas** (225 días con un solo récord repetido, sep-2024 a dic-2026, sin noticias): de apertura a cierre, el precio va hacia el récord el 53 % de los días, media −0,03 % [−0,36, +0,28]. Ticket hacia el récord: −0,16 R en 66 operaciones [−0,38, +0,04]. Ticket contra el récord: −0,02 R en 103 [−0,19, +0,15]. Ninguna gana. **Regla ambigua: pendiente de que decida el usuario; mientras, sigue la del 22-dic.**
 
 ## Avisos tardíos (24-dic-2026)
 Si el vigilante arranca o se retrasa, el aviso empieza por "TARDE (N min)" y, si es una entrada, dice que no se persiga. Umbral **[fijado]**: 10 min en NVDA y Bitcoin, 20 en oro (el oro de Yahoo llega con atraso). La bitácora simulada sigue contando la entrada a su hora.
