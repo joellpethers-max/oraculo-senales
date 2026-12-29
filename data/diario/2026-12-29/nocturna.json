@@ -1,0 +1,39 @@
+{
+ "sip": {
+  "feed": "sip",
+  "dudoso_por_primer_minuto": [
+   "minimo"
+  ],
+  "maximo_sin_21_00": 143.01,
+  "minimo_sin_21_00": 141.68,
+  "apertura": 141.78,
+  "hora_apertura": "21:00",
+  "maximo": 143.01,
+  "hora_maximo": "03:38",
+  "minimo": 141.55,
+  "hora_minimo": "21:00",
+  "cierre": 142.87,
+  "velas": 418,
+  "volumen": 2626515
+ },
+ "boats": {
+  "feed": "boats",
+  "dudoso_por_primer_minuto": [],
+  "maximo_sin_21_00": 143.01,
+  "minimo_sin_21_00": 141.72,
+  "apertura": 142.26,
+  "hora_apertura": "21:00",
+  "maximo": 143.01,
+  "hora_maximo": "03:38",
+  "minimo": 141.72,
+  "hora_minimo": "21:09",
+  "cierre": 142.86,
+  "velas": 309,
+  "volumen": 300827
+ },
+ "coincidencia_records": {
+  "distancia_maximos": 0.13,
+  "distancia_minimos": 0.5,
+  "nota": "el blog pide que el récord se repita; no da tolerancia. Solo informa"
+ }
+}

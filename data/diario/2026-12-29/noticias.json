@@ -1,0 +1,24 @@
+{
+ "hercules": "NO",
+ "direccion": null,
+ "propio": [
+  "Las investigaciones sobre Nvidia y Jensen Huang se amplían (The Verge)",
+  "Reportaje sobre Megaspeed y el paso de chips de Nvidia a China (NYT)"
+ ],
+ "comun": [
+  "Sigue el efecto de la ley de EE. UU. sobre chips a China; China avisa de respuesta",
+  "Bono a 10 años en 5,06 %",
+  "SOXX -0,9 % en pre-mercado; KOSPI +1,9 %"
+ ],
+ "ruido": [
+  "Opiniones en los dos sentidos: Michael Burry y Barron's en contra, Motley Fool a favor",
+  "VIX estable en 15,7 (+1,8 %)"
+ ],
+ "macro_hoy": [],
+ "bloques": {
+  "propio": -1,
+  "comun": -1,
+  "ruido": 0
+ },
+ "motivo": "NVDA abre plana y aguanta mejor que su sector: las noticias propias no la mueven. Leído en titulares."
+}
