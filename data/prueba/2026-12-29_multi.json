@@ -1,0 +1,68 @@
+{
+ "fecha": "2026-12-29",
+ "avisos": [],
+ "m": {
+  "XAUUSD": {
+   "noticias": {
+    "revisado": true,
+    "dir": "bajista",
+    "fuerte": false,
+    "motivo": "Predominan noticias de caída y presión bajista sin hecho concreto",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "Gold steady as market waits on Fed minutes",
+     "South Africa’s Rand Hits Record Correlation With Gold Prices",
+     "Gold Price Today on December 28, 2026",
+     "Gold Price Today on December 29, 2026",
+     "Gold price today remains below USD 3,600-mark. Bullion experts project what to expect ahead of New Year",
+     "Gold price outlook 2027: Prices could hit fresh record highs as US Fed runs out of room to raise interest rates",
+     "Gold Gives Back Early Gains as Rising Rates Put $3,500 in Focus",
+     "Gold prices on track for worst year in over a decade — here’s where they could go in 2027",
+     "Gold price in India: Rates on December 29",
+     "Gold Price Forecast: Why Gold Falls While Demand Rises",
+     "Gold price outlook: Technical indicators signal recovery towards $3,825 in 2027; key levels investors should watch",
+     "Gold Price Forecast: XAU/USD attracts bids below $3,600, bears still in control",
+     "Gold slides over 1% as strong dollar, Fed hike bets weigh",
+     "Gold Rate Today In Bhubaneswar, December 29: Check 24K, 22K And 18K Gold Prices In Odisha Cities",
+     "Gold could fall to $3,300 before rallying to $5,000 in 2027, silver could hit $80 – MKS PAMP",
+     "Gold price prediction 2027 in India: Check rate forecast by UBS, Morgan Stanley, HSBC, Goldman Sachs, Citi, JPMorgan",
+     "Gold ticks up as dollar rally pauses",
+     "Gold Price Outlook Hinges on Fed Rates as Spot Slips to $3,621."
+    ]
+   },
+   "intentos": 1
+  },
+  "NASDAQ": {
+   "noticias": {
+    "revisado": true,
+    "dir": "bajista",
+    "fuerte": false,
+    "motivo": "Tensiones EE.UU.-China y ataque a Cuba generan presión bajista",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "Stocks Settle Lower on US-China Tensions and US Strike on Cuba",
+     "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
+     "Nasdaq 100 Forecast: NDX set for weekly fall as AI financing worries hit",
+     "CoreWeave (CRWV) Was Removed From The NASDAQ 100 Index",
+     "Anthropic Shares Fall 4.2% in First Nasdaq-100 Session After Steeper Midday Drop - immigration-analytics.com",
+     "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Slip as Trump Faces Backlash on Cuba Attacks",
+     "NASDAQ 100 Index(.NDX) Stock Price Today | Quotes & News",
+     "Dollar Gains, Equity Futures Fall as US Hits Cuba: Markets Wrap",
+     "Stock Futures Sluggish as Bond Yields Perk Up",
+     "Stocks Settle Higher in a Holiday-Shortened Session",
+     "Dow futures fall 105 points, S&P 500 and Nasdaq 100 dip as AI worries and rising Treasury yields weigh on Wall Street | Hindustan Times",
+     "Dow futures lose 115 points after stocks slip to start the final week of 2026",
+     "S&P 500 and Nasdaq-100: Futures Hold Key Levels Despite Chip Stock Weakness",
+     "Nasdaq 100 Forecast: NDX rebounds despite hawkish Fed expectations & AI concerns",
+     "Is Kimberly Clark (KMB) A Bargain After Joining The NASDAQ 100?",
+     "Stocks Retreat on China Chip Curbs and Cuba Airstrike",
+     "Nasdaq 100 Forecast: NDX rebounds ahead of FOMC rate decision tomorrow",
+     "Wall Street Futures Lean Lower Amid Higher Bond Yields"
+    ]
+   },
+   "intentos": 1
+  }
+ },
+ "agenda": [],
+ "agenda_ok": true
+}

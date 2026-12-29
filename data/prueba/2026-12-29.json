@@ -1,0 +1,46 @@
+{
+ "fecha": "2026-12-29",
+ "avisos": [],
+ "previo": {
+  "generado_ny": "09:15",
+  "noticias": {
+   "revisado": true,
+   "ia": "groq:openai/gpt-oss-120b",
+   "propio": [
+    "Digi Power X Secures $21.4 Million Customer Deposit for Nvidia GPU Deployment",
+    "Investigations deepen around Nvidia and Jensen Huang"
+   ],
+   "comun": [
+    "Wall Street Breakfast Podcast: Energy Leads A Divided Stock Market In 2026",
+    "S&P 500 and Nasdaq-100: Tech Weakness Tests Stock Market Buyers",
+    "Canadian Stock Market Today: TSX Futures Flat As Traders Price Fed January Hike",
+    "Stock Market Today: Cuba Strike and China Chip Bill Fail to Rattle Wall Street",
+    "Stock market dips as Cuba strikes and chip limits rattle Wall Street",
+    "2026 stock market in 6 charts and Wall Street's 2027 targets",
+    "Trump Warns US AI Chip Export Restrictions Could Trigger World War III and a Chinese Attack on Taiwan",
+    "3 Chip Stocks Gaining From US Export Controls on China",
+    "Quantum Update: BIS Expands Export Controls On Critical Quantum And Semiconductor Technologies",
+    "New U.S. Chip Curbs Test Fragile Trade Truce With China",
+    "TSMC Reportedly Eyes Up To 10% Hike In Advanced Chip Prices, Surcharge For Extra HPC Orders",
+    "China warns US against advancing chip export control bill",
+    "US AI Chip Restrictions Spark Fears of Chinese Rare Earth Retaliation; Rare Earth Stocks Surge 19% on New York Markets",
+    "Wall Street ends lower as Cuba attack dampens risk appetite",
+    "Bitcoin Falls Below $50,000 Again as U.S. Strike on Cuba and Semiconductor Export Curbs Weigh on Risk Assets",
+    "Rare-Earth Stocks Rally as China Expected to Counter U.S. Chip Controls",
+    "Trump says he won’t sign chips export control bill but it will become law without him",
+    "Why New Export Controls Strengthen The Case For A Small, Long-Term China Allocation"
+   ],
+   "ruido": 20,
+   "bloques": {
+    "propio": 0,
+    "comun": -1,
+    "ruido": 0
+   },
+   "direccion": null
+  },
+  "veta": [],
+  "fed": false,
+  "agenda": [],
+  "agenda_ok": true
+ }
+}
