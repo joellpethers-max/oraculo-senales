@@ -1,7 +1,8 @@
 {
  "fecha": "2026-12-29",
  "avisos": [
-  "plan"
+  "plan",
+  "entrada@630"
  ],
  "previo": {
   "generado_ny": "09:15",
@@ -519,9 +520,19 @@
  },
  "plan_calculado_ny": "09:31",
  "zonas": {
-  "entrada": null,
+  "entrada": {
+   "t": 630,
+   "pe": 142.16000366210938,
+   "stop": 141.0749969482422,
+   "o1": 157.86,
+   "o2": 160.52,
+   "zona": 141.55,
+   "gatillo": "cruce 3/9",
+   "j": 3,
+   "zona_nombre": "mínimo de la noche"
+  },
   "salidas": [],
-  "abierta": 0
+  "abierta": 1.0
  },
  "eventos": [
   {
