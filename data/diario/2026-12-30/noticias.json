@@ -1,0 +1,27 @@
+{
+ "hercules": "NO",
+ "direccion": null,
+ "propio": [
+  "Reuters: el dominio de Nvidia en IA se debilita y siguen los problemas de Huang",
+  "Se habla de cancelaciones en sus distribuidores (24/7 Wall St.)",
+  "Broadcom, y no Nvidia, financiaría chips de Oracle para OpenAI (Yahoo Finance)"
+ ],
+ "comun": [
+  "Wall Street apunta a abrir al alza y el sector de IA se recupera (Reuters)",
+  "SOXX +1,2 % y TSMC +2,1 % en pre-mercado; KOSPI -1,2 %",
+  "Actas de la Fed a las 14:00 de Nueva York; bono a 10 años en 5,08 %"
+ ],
+ "ruido": [
+  "Opiniones en los dos sentidos sobre comprar NVDA para 2027",
+  "VIX estable en 15,6"
+ ],
+ "macro_hoy": [
+  "14:00 NY: actas de la Fed"
+ ],
+ "bloques": {
+  "propio": -1,
+  "comun": 1,
+  "ruido": 0
+ },
+ "motivo": "NVDA sube cerca de +0,7 %, menos que su sector: las noticias propias no la mueven con fuerza. Leído en titulares."
+}
