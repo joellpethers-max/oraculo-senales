@@ -1,0 +1,57 @@
+{
+ "fecha": "2026-12-30",
+ "avisos": [],
+ "previo": {
+  "generado_ny": "09:15",
+  "noticias": {
+   "revisado": true,
+   "ia": "groq:openai/gpt-oss-120b",
+   "propio": [
+    "Nvidia Stock Is Still Down 25% in 2026, and Now Its Distributors Are Seeing Cancellations",
+    "SpaceX Is “the Largest Single Customer of NVIDIA,” per David Faber. One Buyer Now Swings Nvidia’s Estimates",
+    "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+    "Jensen Huang makes a $126 million move with his Nvidia stock",
+    "Nvidia's grip on AI market loosens as Huang's troubles persist",
+    "How Megaspeed Became a Conduit for Nvidia Chips to China"
+   ],
+   "comun": [
+    "Oracle said to be exploring $15.7 billion Broadcom loan for OpenAI's Jalapeño chips",
+    "Wall St set for higher open as AI sector recovers ahead of Fed minutes",
+    "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap",
+    "Why Broadcom Bankrolling Oracle’s Chip Purchases for OpenAI Would Matter",
+    "World stocks, dollar steady ahead of Fed minutes",
+    "Stocks rise in thin trading ahead of Fed minutes",
+    "US chip export bills squeeze Southeast Asian data centers, Taiwan’s AI server industry",
+    "NVDA, INTC, MU Face Emboldened China In 2027 — Huawei Touts Record $150B Sales This Year, More Investment",
+    "UK Stock Market Today: FTSE 100 Futures Edge Higher As Fed Minutes Loom",
+    "China Accuses Taiwan Of Betraying Chip Industry Over US Export Bill",
+    "Beijing accuses Taipei of pandering to the US's chip export controls.",
+    "Concerns Grow Over Expanded U.S. Semiconductor Equipment Export Controls... Interest Costs Mount While Waiting for Stocks to Recover",
+    "Experts slam US export controls bill",
+    "China Could Curb Rare Earth Exports in Response to US Chip Trade Restrictions",
+    "Wednesday’s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027",
+    "China warns Trump's chip law could disrupt global semiconductor supply chains",
+    "Equities end lower as AI worries, rising yields stir caution",
+    "China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027"
+   ],
+   "ruido": 16,
+   "bloques": {
+    "propio": 0,
+    "comun": -1,
+    "ruido": -1
+   },
+   "direccion": null
+  },
+  "veta": [
+   [
+    "13:55",
+    "14:15"
+   ]
+  ],
+  "fed": false,
+  "agenda": [
+   "14:00 FOMC Meeting Minutes"
+  ],
+  "agenda_ok": true
+ }
+}

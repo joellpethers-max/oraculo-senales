@@ -1,0 +1,79 @@
+{
+ "fecha": "2026-12-30",
+ "avisos": [],
+ "m": {
+  "XAUUSD": {
+   "noticias": {
+    "revisado": true,
+    "dir": "bajista",
+    "fuerte": false,
+    "motivo": "el dólar fuerte y la expectativa de las minutas de la Fed presionan a la baja",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "Gold steadies as firm dollar limits upside",
+     "Gold and Silver Price Forecast: Metals Slide Ahead of Fed Minutes",
+     "Gold Price Today on December 30, 2026",
+     "Gold price falls to a five-week low ahead of the Fed minutes",
+     "Gold Price Forecast: XAU/USD Risks $3,535 Retest as MA200 Rejects Another Rebound",
+     "Newmont vs. AppLovin: Gold-Miner Hedge vs. Whale 13F Darling—Pick Your 2027 Shock Absorber",
+     "Gold price prediction: Bullion rate falls ahead of key US Fed interest rate document, what to expect on Ch",
+     "Gold price in India: Rates on December 30",
+     "Gold Price Outlook 2027: Looking Back at 2026 and the Road Ahead",
+     "Gold Price on 29 December 2026",
+     "Gold Price Analysis Today | Forex Gold Analysis | XAU/USD Analysis - December 30, 2026",
+     "Gold Price Resumes Selloff as Strong Dollar Caps Demand",
+     "Gold falls as dollar firms, traders eye Fed minutes",
+     "Gold price faces a mixed monetary policy landscape in 2027",
+     "Gold (XAU/USD) Price Forecast: Wedge Breakdown Threatens Deeper Correction",
+     "Gold Rate Today in Doda, 30 Dec 2026 - Live 18K, 22K & 24K Gold Prices",
+     "Gold (XAUUSD) & Silver Price Forecast: ETFs Drew $40bn, Can Gold Hold $3,503?",
+     "Gold Heads into Its Strongest Month of the Year after 33% Drop"
+    ]
+   },
+   "intentos": 1
+  },
+  "NASDAQ": {
+   "noticias": {
+    "revisado": true,
+    "dir": "bajista",
+    "fuerte": false,
+    "motivo": "Cuba strike impulsa caída (dos lecturas distintas: no cuenta como fuerte)",
+    "ia": "groq:openai/gpt-oss-20b",
+    "titulares": [
+     "3 Consumer Stocks Under $100 Worth Buying Right Now",
+     "Should iShares Nasdaq 100 ETF (IQQ) Be on Your Investing Radar?",
+     "Nasdaq 100 Forecast: Can the Rally Continue?",
+     "Nasdaq 100: Tech Selling, Rising Treasury Yields Pressure Stocks",
+     "Stocks Finish Lower on Tech Weakness and Higher Bond Yields",
+     "Global X NASDAQ 100 Risk Managed Income ETF (QRMI) ETF Price and Holdings",
+     "Nasdaq 100 Forecast: NDX rebounds despite hawkish Fed expectations & AI concerns",
+     "General Motors (GM) Joins The NASDAQ 100 In A Fresh Investor Milestone",
+     "Dow Jones, S&P 500 and Nasdaq 100: Fed Minutes in Focus After Tech Slide",
+     "Stocks Settle Lower on US-China Tensions and US Strike on Cuba",
+     "Anthropic Shares Fall 4.2% in First Nasdaq-100 Session After Steeper Midday Drop - immigration-analytics.com",
+     "Bets on a US Tech Stock Rebound Spread… $126 Million Flows Into Nasdaq 100 Call Options",
+     "Nasdaq futures rise 0.49% as semiconductor stocks recover",
+     "Stock market today: Dow Jones, S&P 500 futures trade mixed after flashing death cross",
+     "Global X Nasdaq 100 Covered Call & Growth ETF (QYLG) ETF Price and Holdings",
+     "Dow Jones, S&P 500, Nasdaq 100 slip as Trump faces backlash on Cuba attacks",
+     "Nasdaq 100 Index May Face Downward Pressure as US ITC Launches Semiconductor Section 337 Investigation",
+     "Betashares Nasdaq 100 ETF (ASX:NDQ): Where Chip and Software Giants Carry Weight"
+    ],
+    "segunda": {
+     "ia": "gemini:gemini-3.5-flash-lite",
+     "dir": "alcista",
+     "fuerte": true
+    }
+   },
+   "intentos": 1
+  }
+ },
+ "agenda": [
+  [
+   "USD",
+   840,
+   "FOMC Meeting Minutes"
+  ]
+ ],
+ "agenda_ok": true
+}
