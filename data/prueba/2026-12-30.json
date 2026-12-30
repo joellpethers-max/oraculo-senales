@@ -1,6 +1,8 @@
 {
  "fecha": "2026-12-30",
- "avisos": [],
+ "avisos": [
+  "plan"
+ ],
  "previo": {
   "generado_ny": "09:15",
   "noticias": {
@@ -53,5 +55,52 @@
    "14:00 FOMC Meeting Minutes"
   ],
   "agenda_ok": true
- }
+ },
+ "datos": {
+  "precio_931": 140.29,
+  "maximo_pm": 141.29,
+  "minimo_pm": 140.11,
+  "gap_pct": 0.14,
+  "soxx_pct": 0.79,
+  "ecosistema": "transicion",
+  "detalle": "SAR y EMA 20 no coinciden en dirección",
+  "hercules": "NO",
+  "hercules_direccion": null,
+  "noche": [
+   141.1,
+   139.61
+  ],
+  "coincidencia": 0
+ },
+ "decision": "NO OPERAR (medias entrelazadas o sin dirección)",
+ "plan": null,
+ "plan_calculado_ny": "09:31",
+ "resultado": {
+  "fecha": "2026-12-30",
+  "decision": "NO OPERAR (medias entrelazadas o sin dirección)",
+  "noticias_revisadas": "si",
+  "hercules": "NO",
+  "disparo": "no",
+  "hora_entrada": "",
+  "entrada": "",
+  "stop": "",
+  "zona": "",
+  "gatillo": "",
+  "salida": "",
+  "acciones": "",
+  "R": 0,
+  "usd": 0,
+  "R_letra": "no operó",
+  "R_oficial": ""
+ },
+ "cerrado": true,
+ "velas_1m": [
+  [
+   "09:30",
+   140.39,
+   140.4,
+   140.0,
+   140.29
+  ]
+ ]
 }

@@ -1,4 +1,5 @@
 fecha,decision,noticias_revisadas,hercules,disparo,hora_entrada,entrada,stop,zona,gatillo,salida,acciones,R,usd,R_letra,R_oficial
 2026-12-24,LARGO,si,NO,no,,,,,,,,0,0,no operó,0.74
 2026-12-28,LARGO,si,NO,no,,,,,,,,0,0,no operó,no operó
-2026-12-29,LARGO,si,NO,si,10:30,142.16,141.07,mínimo de la noche,cruce 3/9,stop 11:15 a 141.00,17,-1.07,-19.72,-1.41,
+2026-12-29,LARGO,si,NO,si,10:30,142.16,141.07,mínimo de la noche,cruce 3/9,stop 11:15 a 141.00,17,-1.07,-19.72,-1.41,-1.27
+2026-12-30,NO OPERAR (medias entrelazadas o sin dirección),si,NO,no,,,,,,,,0,0,no operó,
