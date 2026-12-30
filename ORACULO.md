@@ -245,5 +245,32 @@ La pista salió de sep-2024 a dic-2026 (con noche) y se comprobó en feb-2021 a 
 - **Fallo del oro:** a las 11:19 Yahoo dejó vacíos los periodos cortos de los futuros. La venta de las 11:00 quedó sin aviso de salida. Con los precios completos: salida a las 11:45, +0,78 R. Arreglado: se pide un periodo más largo y, si aun así falta el precio, se avisa de cerrar 15 minutos después de la 3.ª vela (también en NVDA).
 - **Oro al contado:** la fórmula restaba 18,4 USD y la diferencia real era 10,7. Las distancias al stop y al objetivo eran correctas; el precio mostrado salía unos 8 USD bajo. Desde ahora se mide cada mañana con Twelve Data.
 
+## Entrada y avisos en el momento justo (30-dic-2026, pedido por el usuario)
+**Entrada: no se cambia.** NVDA, 195 operaciones con noche (sep-2024 a dic-2026), con costos, en dos mitades:
+
+| Forma de entrar | Operaciones | Total | 1.ª mitad | 2.ª mitad |
+|---|---|---|---|---|
+| **Actual: cierre de 5 min desde las 9:45** | 195 | +0,015 R | −0,003 | +0,033 |
+| Desde las 9:40 | 206 | +0,031 | +0,019 | +0,043 |
+| Desde las 9:35 | 217 | +0,027 | −0,013 | +0,066 |
+| Desde las 10:00 | 161 | +0,039 | +0,013 | +0,064 |
+| Cierre de 1 min desde las 9:45 / 9:35 | 216 / 248 | +0,008 / +0,019 | +0,048 / +0,042 | −0,031 / −0,004 |
+| Cierre de 15 min | 168 | +0,047 | +0,054 | +0,041 |
+| No perseguir más de 0,5 R | 165 | −0,016 | −0,013 | −0,019 |
+| Exigir cruce 3/9 | 183 | +0,034 | +0,012 | +0,056 |
+| Al tocar la puerta, sin esperar cierre | 230 | −0,045 | +0,014 | −0,103 |
+| Orden limitada al volver a la puerta | 141 | +0,051 | +0,053 | +0,050 |
+
+Las diferencias son mucho menores que el margen de error (±0,12 R) y entre diez variantes alguna sale mejor por azar. El blog pide no entrar de 9:30 a 9:45 y esperar el cierre. En oro (151 operaciones, +0,064 R), esperar un precio 0,15, 0,30 o 0,50 R mejor da −0,07, −0,09 y −0,07 R: se escapan las buenas.
+
+**Avisos: sí se mejoran.**
+- **Oro en tiempo real:** Yahoo lo da con 10 min de atraso. El hueco se tapa ahora con GLD (error mediano 0,21 USD, máximo 1,37) y no con PAXG (0,63 y 3,29), que queda de reserva. Repitiendo los días en vivo minuto a minuto, con PAXG la entrada del 30-dic salía 6 minutos tarde y la del 28 no salía; con GLD, las dos en su minuto.
+- **Vela de las 9:15 del oro:** se usaba a medias (hasta 3 USD de diferencia). Ahora se rehace con las de 1 minuto.
+- **Plan del oro:** a las 9:32 y no a las 9:41; lo frenaba el Nasdaq, que solo se anota.
+- **PREPÁRATE:** preaviso en los 2 últimos minutos de la vela en NVDA y en los 3 últimos en oro, 3 al día como mucho **[fijado]**. En 41 días de NVDA: 20 preavisos y 15 de las 18 entradas avisadas antes.
+- **Ritmo:** se mira a los 6, 18, 32 y 46 s de cada minuto; el blog y su IA van aparte y git no hace esperar.
+- **Avisos de entrada y salida con prioridad máxima** y hora límite para cerrar. «TARDE» desde 5 min en NVDA y 10 en oro **[fijado]**.
+- **Guardia:** revisa cada 2 min (antes 5) de 9:25 a 11:45 y avisa si el oro lleva más de 8 min sin precio.
+
 ## Avisos tardíos (24-dic-2026)
-Si el vigilante arranca o se retrasa, el aviso empieza por "TARDE (N min)" y, si es una entrada, dice que no se persiga. Umbral **[fijado]**: 10 min en NVDA y Bitcoin, 20 en oro (el oro de Yahoo llega con atraso). La bitácora simulada sigue contando la entrada a su hora.
+Si el vigilante arranca o se retrasa, el aviso empieza por "TARDE (N min)" y, si es una entrada, dice que no se persiga. Umbral **[fijado]**: 5 min en NVDA, 10 en Bitcoin y oro (hasta el 30-dic-2026: 10, 10 y 20). La bitácora simulada sigue contando la entrada a su hora.

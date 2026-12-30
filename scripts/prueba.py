@@ -7,7 +7,7 @@ Versión que avisa: ZONAS (zonas.py): solo entra en un nivel exacto, con cruce 3
 Cada día: 9:15 noticias (IA gratuita) y agenda; 9:31 zonas con el precio real de apertura; 9:45-11:30 busca entrada; gestiona hasta el cierre; anota data/prueba/bitacora.csv y PRUEBA.md. Cada 30 min mira el blog y avisa si enseña una regla nueva.
 SOLO SIMULA: nunca envía órdenes. Los avisos llevan "[EN PRUEBA]".
 """
-import csv, datetime as dt, json, os, re, subprocess, sys, time, traceback, urllib.request
+import csv, datetime as dt, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blog, btc_zonas, contexto, ia_gratis, letra_motor, mercado, multi, nocturna, oraculo_vivo, yahoo, zonas
 from datos import leer
@@ -190,7 +190,7 @@ def anotar(fecha, dia, ultimo):
     return f
 
 
-FALLOS = {}
+FALLOS_R = os.path.join(tempfile.gettempdir(), "fallos_blog.json")  # cada lectura es un proceso nuevo: los intentos se guardan en disco
 
 
 def mirar_blog():
@@ -203,7 +203,7 @@ def mirar_blog():
     for p in nuevas:
         r, quien = ia_gratis.entrada_blog(p["titulo"], p["texto"])
         if not r:  # IA saturada: no se da por vista; se reintenta en la próxima ronda, hasta 3 veces
-            FALLOS[p["url"]] = FALLOS.get(p["url"], 0) + 1
+            FALLOS = cargar(FALLOS_R, {}); FALLOS[p["url"]] = FALLOS.get(p["url"], 0) + 1; json.dump(FALLOS, open(FALLOS_R, "w"))
             if FALLOS[p["url"]] < 3:
                 print("blog sin leer, se reintentará:", quien[:150]); break
         x = {"url": p["url"], "titulo": p["titulo"], "fecha": p["fecha"], "leida_por_ia": bool(r)}
@@ -303,11 +303,11 @@ def git(*a):
     return subprocess.run(["git", *a], cwd=RAIZ, capture_output=True, text=True, timeout=90)
 
 
-def subir(msg):
+def subir(msg, n=5):
     git("add", "-A", "--", *[p for p in ("data/prueba", "data/oraculo", "PRUEBA.md") if os.path.exists(os.path.join(RAIZ, p))])
     if git("diff", "--cached", "--quiet").returncode:
         git("commit", "-q", "-m", msg)
-    for i in range(5):
+    for i in range(n):
         if git("pull", "-q", "--rebase").returncode:
             git("rebase", "--abort")
         elif git("push", "-q").returncode == 0:
@@ -316,9 +316,15 @@ def subir(msg):
     print("No se pudo subir a git"); return False
 
 
+def espera(ahora):
+    """Segundos hasta la próxima mirada: a los 6, 18, 32 y 46 s de cada minuto. Así se mira justo después de cerrar cada vela."""
+    s = ahora.second + ahora.microsecond / 1e6
+    return next((x for x in (6, 18, 32, 46, 66) if x > s + .5), 66) - s
+
+
 def bucle():
     git("pull", "-q", "--rebase")  # un flujo que esperó en cola arranca con archivos viejos
-    t0, blog_t, fin, pendiente, fin_m, fin_o = time.time(), 0, False, False, False, False
+    t0, blog_t, fin, pendiente, fin_m, fin_o = time.time(), 0, False, False, False, False; lector = None
     while time.time() - t0 < 4.9 * 3600:
         h = dt.datetime.now(NY); hm = h.strftime("%H:%M"); cambio = False
         if hm >= "16:10" or not mercado.abierto(h.date().isoformat()):
@@ -329,13 +335,13 @@ def bucle():
         except (Exception, SystemExit):
             traceback.print_exc()
         try:
-            if not fin:
-                c, fin = pasada(); cambio |= c
+            if not fin_m:  # oro y Nasdaq
+                c, fin_m = multi.pasada(); cambio |= c
         except (Exception, SystemExit):
             traceback.print_exc()
         try:
-            if not fin_m:  # oro y Nasdaq
-                c, fin_m = multi.pasada(); cambio |= c
+            if not fin:
+                c, fin = pasada(); cambio |= c
         except (Exception, SystemExit):
             traceback.print_exc()
         try:
@@ -344,13 +350,15 @@ def bucle():
         except (Exception, SystemExit) as e:
             print("BTC en prueba:", e)
         try:
-            if time.time() - blog_t > 600:
-                blog_t = time.time(); cambio |= mirar_blog()
+            # el blog y su IA pueden tardar minutos: van en un proceso aparte para no frenar los avisos
+            if lector and lector.poll() is not None: lector = None; cambio = True
+            if not lector and time.time() - blog_t > 600:
+                blog_t = time.time(); lector = subprocess.Popen([sys.executable, os.path.join(RAIZ, "scripts/prueba.py"), "--blog"])
         except (Exception, SystemExit) as e:
             print("Blog no disponible:", e)
         if cambio or pendiente:
-            pendiente = not subir(f"Versión en prueba {h:%Y-%m-%d %H:%M} NY")
-        time.sleep(300 if fin and fin_m and fin_o else 20)
+            pendiente = not subir(f"Versión en prueba {h:%Y-%m-%d %H:%M} NY", 1 if "09:30" <= hm < "12:30" else 5)  # con el mercado en marcha no se queda esperando a git: reintenta en la vuelta siguiente
+        time.sleep(300 if fin and fin_m and fin_o else espera(dt.datetime.now(NY)))
 
 
 def comprobar():

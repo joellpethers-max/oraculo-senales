@@ -164,7 +164,7 @@ def pasada(ahora=None, avisa=avisar):
             if x.get("entrada") and not x.get("cerrado") and f"{m} entrada" in dia["avisos"] and f"{m} sin precio" not in dia["avisos"] and MIN(hm) >= x["entrada"]["t"] + 60:
                 if avisa(f"{m}: CIERRA la operación", f"Ya han pasado las 3 velas (tocaba cerrar a las {hora_usuario(HORA(x['entrada']['t'] + 45))}) y falta el precio para calcular el resultado. Míralo en tu gráfico.\nSolo simulación.", 5):
                     dia["avisos"].append(f"{m} sin precio")
-        if "plan" not in dia["avisos"] and (all("decision" in x for x in dia["m"].values()) or hm >= "09:45"):
+        if "plan" not in dia["avisos"] and (all("decision" in x for m, x in dia["m"].items() if m not in CALLADOS) or hm >= "09:45"):
             if avisa("Plan: XAUUSD (oro)", resumen(dia, limite)): dia["avisos"].append("plan")
         fin |= all(x.get("cerrado") for x in dia["m"].values()) and "plan" in dia["avisos"]
     if fin:
@@ -185,7 +185,10 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
             return
         D = [d for d in dias(yahoo.velas(c["y"], "60m", "2y", True, ahora)) if d["datetime"] < fecha]
         if (dt.date.fromisoformat(fecha) - dt.date.fromisoformat(D[-1]["datetime"])).days > 4: raise RuntimeError("diario atrasado")
-        h = yahoo.velas(c["y"], "15m", "1mo", True, ahora); pre = [v for v in bruto(h, fecha) if 240 <= v[0] < 570]
+        h = yahoo.velas(c["y"], "15m", "1mo", True, ahora)
+        # Yahoo da el oro con 10 min de atraso y a las 9:31 su vela de las 9:15 está a medias: las últimas se rehacen con las de 1 minuto
+        q = {v[0]: v for v in zonas.quince([v for v in v1 if 480 <= v[0] < 570])}; h = [v for v in h if not (v["datetime"][:10] == fecha and MIN(v["datetime"][11:16]) in q)]
+        h = sorted(h + [{"datetime": f"{fecha} {HORA(k)}:00", "open": v[1], "high": v[2], "low": v[3], "close": v[4]} for k, v in q.items()], key=lambda v: v["datetime"]); pre = [v for v in bruto(h, fecha) if 240 <= v[0] < 570]
         if len(pre) < 15: raise RuntimeError("faltan velas de la madrugada")
         x.update(estado=estado(D), pre=pre, previas=[round(v["close"], 6) for v in h if v["datetime"] < f"{fecha} 09:30"][-400:], ajuste=ajuste(m, reg[-1][4]), precio=reg[0][4])
         x["veta"] = [[t - 5, t + 15] for p, t, _ in dia["agenda"] if p in c["pais"]]; eco = x["estado"]["eco"]; c2 = de_claude(m, fecha)
@@ -206,13 +209,19 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
     x["zonas"] = {k: round(v, 5) for k, v in N.items()}; x.update(entrada=en, salidas=S, abierta=q, ultimo=reg[-1][4]); A = []
     if en:
         A.append((f"{m} entrada", f"{m}: ENTRADA {x['decision']}", f"{'COMPRA' if x['decision'] == 'LARGO' else 'VENDE'} {m} a {f(en['pe'])} ({hora_usuario(HORA(en['t']))})\nStop {f(en['stop'])}\nObjetivo 1: {f(en['o1'])} (cierra la mitad)\nObjetivo 2: {f(en['o2'])}\n"
-                  f"{en['gatillo']} en {en['zona_nombre']} · {lotes(m, en['pe'], en['stop'])} lotes simulados · como mucho 3 velas de 15 min" + ("\nPrecio aproximado: Yahoo va atrasado y se usa el respaldo" if m == "XAUUSD" and "GC=F" in yahoo.RESPALDO else ""), 4, en["t"]))
+                  f"{en['gatillo']} en {en['zona_nombre']} · {lotes(m, en['pe'], en['stop'])} lotes simulados · cierra como tarde a las {hora_usuario(HORA(en['t'] + 45))}" + ("\nPrecio aproximado: Yahoo va atrasado y se usa el respaldo" if m == "XAUUSD" and "GC=F" in yahoo.RESPALDO else ""), 5, en["t"]))
         for a, p, mo, h in S:
-            A.append((f"{m} {mo}", f"{m}: " + ("cierra la mitad" if a == .5 and mo == "objetivo 1" else f"cierra ({mo})"), f"{f(p)} a las {hora_usuario(HORA(h))}" + (" · stop a la entrada" if mo == "objetivo 1" else ""), 4, h))
+            A.append((f"{m} {mo}", f"{m}: " + ("cierra la mitad" if a == .5 and mo == "objetivo 1" else f"cierra ({mo})"), f"{f(p)} a las {hora_usuario(HORA(h))}" + (" · stop a la entrada" if mo == "objetivo 1" else ""), 5, h))
+    # Preaviso: en los 3 últimos minutos de la vela de 15, si cerrara como está ahora habría entrada. Solo prepara; la entrada la da el cierre
+    b = fd // 15 * 15 + 15; pa = f"{m} preaviso {HORA(b)}"
+    if not en and 585 <= b <= limite and 0 < b - fd <= 3 and pa not in dia["avisos"] and sum(f"{m} preaviso" in z for z in dia["avisos"]) < 3:
+        e2 = calcular(x["estado"], x["pre"], x["previas"], reg, b, limite, plano, x["veta"])[1]
+        if e2 and e2["t"] == b:
+            A.append((pa, f"{m}: PREPÁRATE para {'comprar' if x['decision'] == 'LARGO' else 'vender'}", f"Si la vela cierra así a las {hora_usuario(HORA(b))}, habrá entrada cerca de {f(reg[-1][4])} · stop {f(e2['stop'])}.\nTodavía NO entres: espera el aviso de ENTRADA.", 4, b))
     for k, t, cu, p, h in A:
         if k not in dia["avisos"]:
             tarde = ahora.hour * 60 + ahora.minute - h
-            if tarde > 20:  # 20 y no 10: el oro de Yahoo llega con unos 10 min de atraso
+            if tarde > 10:  # con GLD en tiempo real ya no hace falta el margen de 20
                 t = f"TARDE ({tarde} min) · {t}"; cu += "\nEl precio ya se ha movido: no perseguir la entrada." if k.endswith(" entrada") else ""
             if not avisa(t, cu + "\nSolo simulación.", p): break
             dia["avisos"].append(k)

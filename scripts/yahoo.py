@@ -105,13 +105,29 @@ def huecos_oro(out, n, ahora):
     return sorted(out + nuevas, key=lambda v: v["datetime"]) if nuevas else out
 
 
+def con_gld(out, n, ahora, ult):
+    """Minutos que faltan del oro con GLD (fondo de oro, en tiempo real en Yahoo), escalado a las últimas velas comunes. [] si no llega.
+    Medido el 24, 28, 29 y 30-dic-2026 de 9:45 a 12:00: error mediano de 0,21 USD y máximo de 1,37; con PAXG, 0,63 y 3,29."""
+    try: G = {v["datetime"]: v for v in velas("GLD", f"{n}m", "5d", True, ahora)}
+    except Exception as e: print("GLD no disponible:", str(e)[:100]); return []
+    Q = sorted(v["close"] / G[v["datetime"]]["close"] for v in out[-30:] if v["datetime"] in G)
+    fin = (ahora - dt.timedelta(minutes=3 * n)).strftime("%Y-%m-%d %H:%M:%S")
+    if len(Q) < 5 or not G or max(G) < fin: return []
+    k = Q[len(Q) // 2]; u = ult.strftime("%Y-%m-%d %H:%M:%S")
+    return [{"datetime": t, **{a: v[a] * k for a in ("open", "high", "low", "close")}, "volume": 0.} for t, v in sorted(G.items()) if t > u]
+
+
 def completar_oro(out, n, ahora):
-    """El futuro del oro llega siempre unos 10 min tarde: los minutos que faltan se completan con PAXG (token de oro, Binance) escalado a su último precio.
+    """El futuro del oro llega siempre unos 10 min tarde: los minutos que faltan se completan con GLD y, si no llega, con PAXG (token de oro, Binance) escalado a su último precio.
     Medido del 18 al 23-dic-2026: desvío típico 0,08 % a las 10 h, y menos de 0,16 % el 95 % de las veces."""
     RESPALDO.discard("GC=F")
     if not out: return out
     ult = dt.datetime.fromisoformat(out[-1]["datetime"]); falta = (ahora - ult).total_seconds() / 60
     if falta <= (3 if n == 1 else 20) + n or falta > 1440: return out
+    N = con_gld(out, n, ahora, ult)
+    if N:
+        if falta > 20 + n: RESPALDO.add("GC=F"); print(f"Oro atrasado en Yahoo (último {ult}): {len(N)} velas de GLD")
+        return out + N
     try:
         from datos import binance
         utc = lambda t: t.replace(tzinfo=NY).astimezone(dt.timezone.utc); ny = lambda s: dt.datetime.fromisoformat(s).replace(tzinfo=dt.timezone.utc).astimezone(NY).replace(tzinfo=None)

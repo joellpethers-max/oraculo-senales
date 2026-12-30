@@ -10,6 +10,7 @@ CFG = json.load(open(os.path.join(RAIZ, "config.json"))); O = CFG["oraculo"]
 BASE = os.path.join(RAIZ, "data/oraculo"); BIT = os.path.join(BASE, "bitacora.csv")
 CAMPOS = ["fecha", "decision", "motivo", "hercules", "bloques", "disparo", "ticket", "hora_entrada", "entrada", "stop", "salida", "acciones", "R", "usd", "volumen_rel", "alerta95"]
 MIN = lambda h: int(h[:2]) * 60 + int(h[3:5])
+HORA = lambda m: f"{m // 60:02d}:{m % 60:02d}"
 FIN = {"doji", "objetivo2", "stop", "breakeven", "trailing", "vela3", "plano", "sin_gatillo"}
 TXT = {"objetivo1": "OBJETIVO 1: cierra la mitad y stop a la entrada", "objetivo2": "OBJETIVO 2: cierra el resto", "stop": "STOP: cierra todo",
        "breakeven": "STOP EN LA ENTRADA: cierra el resto", "trailing": "TRAILING: cierra el resto (EMA 9)", "vela3": "3.ª VELA: cierra todo, gane o pierda", "doji": "VELA CONTRARIA (lápida o libélula): cierra todo ya", "plano": "FIN DE SESIÓN: cierra todo"}
@@ -218,14 +219,20 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
             cl = f"{e['tipo']}@{e['hora']}"
             if cl in dia["avisos"]: continue
             if e["tipo"] == "entrada":
-                t = X[k]; m = (f"ENTRADA {t['direccion'].upper()} (ticket #{t['numero']})", f"NVDA {e['precio']:.2f} a las {hora_usuario(e['hora'])} · stop {t['stop']} (cierre de 5 min) · O1 {t['objetivo1']} · O2 {t['objetivo2']} · {acciones(e['precio'], t['stop'])} acciones", 5)
+                t = X[k]; m = (f"ENTRADA {t['direccion'].upper()} (ticket #{t['numero']})", f"NVDA {e['precio']:.2f} a las {hora_usuario(e['hora'])} · stop {t['stop']} (cierre de 5 min) · O1 {t['objetivo1']} · O2 {t['objetivo2']} · {acciones(e['precio'], t['stop'])} acciones · cierra como tarde a las {hora_usuario(HORA(MIN(e['hora']) + 15))}", 5)
             elif e["tipo"] == "sin_gatillo": m = ("Sin entrada hoy", "Ningún ticket saltó a tiempo.", 2)
-            else: m = (TXT[e["tipo"]], f"NVDA {e['precio']:.2f} a las {hora_usuario(e['hora'])}", 4)
+            else: m = (TXT[e["tipo"]], f"NVDA {e['precio']:.2f} a las {hora_usuario(e['hora'])}", 5)
             tarde = MIN(hm) - MIN(e["hora"])
-            if tarde > 10 and e["tipo"] != "sin_gatillo": m = (f"TARDE ({tarde} min) · " + m[0], m[1] + ("\nEl precio ya se ha movido: no perseguir la entrada." if e["tipo"] == "entrada" else ""), m[2])
+            if tarde > 5 and e["tipo"] != "sin_gatillo": m = (f"TARDE ({tarde} min) · " + m[0], m[1] + ("\nEl precio ya se ha movido: no perseguir la entrada." if e["tipo"] == "entrada" else ""), m[2])
             if not avisa(*m): break
             dia["avisos"].append(cl); cambio = True
         if ev != dia.get("eventos"): dia["eventos"], dia["lado"] = ev, k; cambio = True
+        b = fin // 5 * 5 + 5; pa = f"preaviso@{HORA(b)}"  # preaviso: en los 2 últimos minutos de la vela, si cerrara como está ahora habría entrada
+        if not ev and 585 <= b <= MIN(limite) and 0 < b - fin <= 2 and pa not in dia["avisos"] and sum(z.startswith("preaviso") for z in dia["avisos"]) < 3:
+            k2, e2 = simular(X, reg, [sem[j] for j in sorted(sem)], P["veta"], pl, limite, b)
+            if k2 and e2 and e2[0]["tipo"] == "entrada" and e2[0]["hora"] == HORA(b):
+                t = X[k2]
+                if avisa(f"PREPÁRATE: posible {t['direccion'].upper()} de NVDA", f"Si la vela cierra así a las {hora_usuario(HORA(b))}, habrá entrada cerca de {reg[-1][4]:.2f} · stop {t['stop']}.\nTodavía NO entres: espera el aviso de ENTRADA.", 4): dia["avisos"].append(pa); cambio = True
     if not X or (ev and ev[-1]["tipo"] in FIN) or fin > MIN(plano) or hm >= "16:05":
         if k: dia["volumen_rel"] = volumen_rel(V, fecha, next(z["hora"] for z in ev if z["tipo"] == "entrada"))
         dia["resultado"] = anotar(dia, k, ev, reg[-1][4] if reg else None); dia["cerrado"] = True; dia["velas_1m"] = reg; cambio = True
