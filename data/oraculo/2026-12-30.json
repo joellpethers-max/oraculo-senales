@@ -1,8 +1,198 @@
 {
  "fecha": "2026-12-30",
- "avisos": [],
+ "avisos": [
+  "plan"
+ ],
  "apertura_vista": [
   "09:31",
   140.38999938964844
- ]
+ ],
+ "apertura_oficial": true,
+ "decision": "LARGO",
+ "motivo": "expansión tendencial bajista: ayer y la madrugada empujan hacia el mismo lado; la Ley de los 3 Términos avisa reversión al alza",
+ "tickets": {
+  "1": {
+   "direccion": "largo",
+   "puerta": 141.29,
+   "stop": 140.81,
+   "objetivo1": 141.89,
+   "objetivo2": 142.91,
+   "numero": 2
+  }
+ },
+ "previo": {
+  "generado_ny": "09:32",
+  "noticias": {
+   "revisado": true,
+   "ia": "gemini:gemini-3.1-flash-lite",
+   "propio": [
+    "Reuters: el dominio de Nvidia en IA se debilita y siguen los problemas de Huang",
+    "Se habla de cancelaciones en sus distribuidores (24/7 Wall St.)",
+    "Broadcom, y no Nvidia, financiaría chips de Oracle para OpenAI (Yahoo Finance)"
+   ],
+   "comun": [
+    "Oracle said to be exploring $15.7 billion Broadcom loan for OpenAI's Jalapeño chips",
+    "Wall St set for higher open as AI sector recovers ahead of Fed minutes",
+    "Stocks Drift Toward Year-End as Fed Minutes Loom: Markets Wrap",
+    "Why Broadcom Bankrolling Oracle’s Chip Purchases for OpenAI Would Matter",
+    "US Stock Market Today: S&P 500 Futures Edge Up As Traders Parse Fed Minutes",
+    "World stocks, dollar steady ahead of Fed minutes",
+    "Broadcom, not Nvidia, is financing Oracle's $15.7 billion AI chip deal: Report",
+    "Stocks rise in thin trading ahead of Fed minutes",
+    "One of China’s budding Nvidia challengers debuts a new AI training chip just days before new U.S. export controls take effect",
+    "US chip export bills squeeze Southeast Asian data centers, Taiwan’s AI server industry",
+    "NVDA, INTC, MU Face Emboldened China In 2027 — Huawei Touts Record $150B Sales This Year, More Investment",
+    "Trump Semiconductor Curbs Push KOSPI Back to 5,177; KOSDAQ Rebounds Over 2%",
+    "UK Stock Market Today: FTSE 100 Futures Edge Higher As Fed Minutes Loom",
+    "China Accuses Taiwan Of Betraying Chip Industry Over US Export Bill",
+    "Beijing accuses Taipei of pandering to the US's chip export controls.",
+    "Concerns Grow Over Expanded U.S. Semiconductor Equipment Export Controls... Interest Costs Mount While Waiting for Stocks to Recover",
+    "China Could Curb Rare Earth Exports in Response to US Chip Trade Restrictions",
+    "Wednesday’s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027",
+    "China warns Trump's chip law could disrupt global semiconductor supply chains",
+    "Equities end lower as AI worries, rising yields stir caution",
+    "S&P 500, Nasdaq Drop Most In A Week After Cyberattack Targets Google’s Gemini —  NVDA, GOOG, SBUX, SPCX, COIN In Focus"
+   ],
+   "ruido": 17,
+   "bloques": {
+    "propio": -1,
+    "comun": 1,
+    "ruido": 0
+   },
+   "direccion": null,
+   "hercules": "NO"
+  },
+  "veta": [
+   [
+    "13:55",
+    "14:15"
+   ]
+  ],
+  "fed": false,
+  "agenda": [
+   "14:00 FOMC Meeting Minutes"
+  ],
+  "agenda_ok": true,
+  "quien": "Claude",
+  "sentimiento": {
+   "SOXX": 0.81,
+   "NQ=F": 0.47,
+   "^KS11": -1.16,
+   "^N225": 0.5
+  },
+  "bloques": {
+   "propio": -1,
+   "comun": 1,
+   "ruido": 0
+  },
+  "resultados": "NO",
+  "noche": true,
+  "coincidencia": 0,
+  "hercules": "NO",
+  "tres_de_tres": 0
+ },
+ "alerta95": 0,
+ "calculado_ny": "09:32",
+ "escalera": {
+  "giro extremo superior oficial": 144.21,
+  "Máximo de ayer": 143.15,
+  "+66% oficial": 142.91,
+  "giro extremo superior extendido": 142.07,
+  "zona superior del tercio": 141.89,
+  "+33% oficial": 141.65,
+  "giro extremo superior PM": 141.57,
+  "+66% extendido": 141.5,
+  "Banda superior PM": 141.41,
+  "Lechuga (máximo pre-mercado)": 141.29,
+  "Máximo 7:00-9:30": 141.29,
+  "+66% PM": 141.17,
+  "Máximo nocturno": 141.1,
+  "Media 50 PM": 140.96,
+  "+33% extendido": 140.94,
+  "Imán PM": 140.86,
+  "Media 20 PM": 140.85,
+  "+33% PM": 140.78,
+  "Media 200 PM": 140.77,
+  "SAR PM": 140.74,
+  "Hito 7AM": 140.72,
+  "zona inferior del tercio": 140.59,
+  "Banda inferior PM": 140.44,
+  "Frontera 4AM": 140.37,
+  "1/3 del gap": 140.29,
+  "Mínimo 7:00-9:30": 140.22,
+  "2/3 del gap": 140.2,
+  "Banda superior 4PM": 140.12,
+  "Barrido (mínimo pre-mercado)": 140.11,
+  "3/3 del gap": 140.1,
+  "Media 200 4PM": 140.01,
+  "-33% PM": 140.0,
+  "Imán 4PM": 139.96,
+  "Media 20 4PM": 139.94,
+  "Media 50 4PM": 139.91,
+  "-33% extendido": 139.84,
+  "Corte 8PM": 139.84,
+  "SAR 4PM": 139.79,
+  "Banda inferior 4PM": 139.72,
+  "-66% PM": 139.61,
+  "Mínimo nocturno": 139.61,
+  "Mínimo de ayer": 139.33,
+  "-66% extendido": 139.28,
+  "giro extremo inferior PM": 139.21,
+  "-33% oficial": 139.13,
+  "giro extremo inferior extendido": 138.71,
+  "-66% oficial": 137.87,
+  "giro extremo inferior oficial": 136.57
+ },
+ "tabla": {
+  "apertura": 140.39,
+  "cierre_4pm": 140.1,
+  "corte_8pm": 139.84,
+  "max_ayer": 143.15,
+  "min_ayer": 139.33,
+  "max_pm": 141.29,
+  "min_pm": 140.11,
+  "cuatro_am": 140.37,
+  "max_noche": 141.1,
+  "min_noche": 139.61,
+  "c4": {
+   "m20": 139.94,
+   "m50": 139.91,
+   "m200": 140.01,
+   "bs": 140.12,
+   "bi": 139.72,
+   "sar": 139.79,
+   "iman": 139.96,
+   "orden": 0
+  },
+  "pm": {
+   "m20": 140.85,
+   "m50": 140.96,
+   "m200": 140.77,
+   "bs": 141.41,
+   "bi": 140.44,
+   "sar": 140.74,
+   "iman": 140.86,
+   "orden": 0
+  },
+  "max_ext": 141.29,
+  "min_ext": 139.61,
+  "siete_am": 140.72,
+  "max_7": 141.29,
+  "min_7": 140.22,
+  "tres_terminos": 1,
+  "t_pm": 0.39,
+  "t_of": 1.26,
+  "t_ext": 0.55,
+  "pb": -5.55,
+  "radar3": 46.43,
+  "gap": 0.29,
+  "alerta95": 0,
+  "regimen": -1,
+  "bloques_var": [
+   -0.31,
+   -1.57
+  ]
+ },
+ "eventos": [],
+ "lado": null
 }
