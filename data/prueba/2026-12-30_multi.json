@@ -634,7 +634,7 @@
    },
    "salidas": [],
    "abierta": 1.0,
-   "ultimo": 3548.5950630293887
+   "ultimo": 3546.6298564799336
   },
   "NASDAQ": {
    "noticias": {
@@ -1275,7 +1275,7 @@
    "entrada": null,
    "salidas": [],
    "abierta": 0,
-   "ultimo": 27982.25
+   "ultimo": 27963.75
   }
  },
  "agenda": [
