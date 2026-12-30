@@ -218,6 +218,7 @@ La pista salió de sep-2024 a dic-2026 (con noche) y se comprobó en feb-2021 a 
 | 2026-12-24 (cálculo posterior, aún sin operar) | Largo (récord repetido; también por Expansión) | Largo | 0,04 USD |
 | 2026-12-28 | NO OPERAR (mitad del rango, 38 %) | Corto como ticket principal (3 bloques negativos y Radar 3 en 33,4 %); largo de contingencia sobre 139,45 | 0,49 USD en las del pre-mercado; 0,00 en las de cierre |
 | 2026-12-29 | NO OPERAR (mitad del rango, 41 %) | Corto como ticket principal (récord repetido visto como techo, bono en 5,09 %); largo de contingencia sobre 142,15–142,29. Radar 3 en 41,8 %, igual que el bot | 0,03 USD |
+| 2026-12-30 | Largo de contingencia sobre 141,29 (expansión bajista, corto anulado por los 3 Términos); no saltó | Largo sobre 140,42–140,49 o 141,34; corto de contingencia bajo 140,10 | 0,35 USD en las del pre-mercado; 0,00 en las de cierre |
 
 **24-dic-2026:** medias de cierre iguales al centavo; medias del pre-mercado a 0,04 o menos. Difieren la apertura (140,03 frente a 140,19) y el máximo de la noche (141,00 frente a 140,48). Media sesión: desde hoy se cierra a las 12:45, como piden sus planes del 27-nov y del 24-dic (antes, 12:55).
 
@@ -237,6 +238,12 @@ La pista salió de sep-2024 a dic-2026 (con noche) y se comprobó en feb-2021 a 
 - **Prueba de las dos lecturas** (225 días con un solo récord repetido, sep-2024 a dic-2026, sin noticias): de apertura a cierre, el precio va hacia el récord el 53 % de los días, media −0,03 % [−0,36, +0,28]. Ticket hacia el récord: −0,16 R en 66 operaciones [−0,38, +0,04]. Ticket contra el récord: −0,02 R en 103 [−0,19, +0,15]. Ninguna gana. **Regla ambigua.**
 - **Cambio aprobado por el usuario (30-dic-2026):** el récord repetido solo ya no da dirección; decide la Expansión Tendencial o NO OPERAR. En 570 días con noche (sep-2024 a dic-2026) cambian 23 decisiones y se quitan 9 operaciones, que daban −0,21 R de media [−0,89, +0,35]. El total pasa de +0,005 R en 204 operaciones a +0,015 R en 195 [−0,10, +0,13]: sigue siendo casi cero. Se cambia por la contradicción, no por la mejora.
 - **El freno se mantiene:** sin él habría 105 operaciones más o distintas, con −0,12 R de media [−0,29, +0,04].
+
+**30-dic-2026:**
+- NVDA cayó hasta 135,24 y cerró en 136,58 (−2,5 %). El largo, propio y del autor, no saltó. El corto del autor (cierre de 5 min bajo 140,10) saltó a las 9:35 en 138,81. El corto que aquí anuló la Ley de los 3 Términos tampoco habría entrado: a las 9:45 el precio ya estaba demasiado lejos y no se persigue.
+- **Medias del pre-mercado, probado:** en 14 días publicados del 8 al 30-dic, las de 1 minuto encajan mejor en 9 y las de 5 minutos con la noche en 5 (15, 21, 24, 28 y 30-dic). El autor mezcla las dos. En 569 días cambian 31 decisiones: 195 operaciones a +0,015 R con 1 minuto y 198 a +0,032 R con 5; mejora hasta oct-2025 y empeora después, dentro del azar. **No se cambia.**
+- **Fallo del oro:** a las 11:19 Yahoo dejó vacíos los periodos cortos de los futuros. La venta de las 11:00 quedó sin aviso de salida. Con los precios completos: salida a las 11:45, +0,78 R. Arreglado: se pide un periodo más largo y, si aun así falta el precio, se avisa de cerrar 15 minutos después de la 3.ª vela (también en NVDA).
+- **Oro al contado:** la fórmula restaba 18,4 USD y la diferencia real era 10,7. Las distancias al stop y al objetivo eran correctas; el precio mostrado salía unos 8 USD bajo. Desde ahora se mide cada mañana con Twelve Data.
 
 ## Avisos tardíos (24-dic-2026)
 Si el vigilante arranca o se retrasa, el aviso empieza por "TARDE (N min)" y, si es una entrada, dice que no se persiga. Umbral **[fijado]**: 10 min en NVDA y Bitcoin, 20 en oro (el oro de Yahoo llega con atraso). La bitácora simulada sigue contando la entrada a su hora.

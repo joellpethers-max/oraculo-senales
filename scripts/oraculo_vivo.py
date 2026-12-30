@@ -153,7 +153,11 @@ def pasada(ahora=None, velas=None, prep=None, avisa=avisar):
     ruta = os.path.join(BASE, fecha + ".json"); dia = cargar(ruta, {"fecha": fecha, "avisos": []})
     if dia.get("cerrado"): return False, True
     if hm < "09:31": return False, False
-    limite, plano = mercado.horas(fecha); cambio = False
+    limite, plano = mercado.horas(fecha); cambio = False; E = dia.get("eventos") or []
+    # si falta el precio con una operación abierta, se avisa igual de cerrar: la 3.ª vela acaba a los 15 min de entrar
+    if E and E[-1]["tipo"] not in (*FIN, "sin_gatillo") and "sin_precio" not in dia["avisos"] and MIN(hm) >= MIN(next(z["hora"] for z in E if z["tipo"] == "entrada")) + 30:
+        if avisa("CIERRA la operación de NVDA", "Ya han pasado las 3 velas y falta el precio para calcular el resultado. Míralo en tu gráfico.", 5):
+            dia["avisos"].append("sin_precio"); json.dump(dia, open(ruta, "w"), ensure_ascii=False, indent=1); cambio = True
     V = velas if velas is not None else yahoo.velas("NVDA", "1m", "5d", True, ahora)
     if "decision" not in dia:
         if velas is None:

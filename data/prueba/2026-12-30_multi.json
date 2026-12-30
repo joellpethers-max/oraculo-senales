@@ -632,9 +632,17 @@
     "j": 5,
     "zona_nombre": "mínimo de ayer"
    },
-   "salidas": [],
-   "abierta": 1.0,
-   "ultimo": 3538.801012870682
+   "salidas": [
+    [
+     1.0,
+     3537.89990234375,
+     "vela de salida",
+     705
+    ]
+   ],
+   "abierta": 0,
+   "ultimo": 3533.10009765625,
+   "cerrado": true
   },
   "NASDAQ": {
    "noticias": {
@@ -1275,7 +1283,8 @@
    "entrada": null,
    "salidas": [],
    "abierta": 0,
-   "ultimo": 27898.25
+   "ultimo": 27898.25,
+   "cerrado": true
   }
  },
  "agenda": [
@@ -1286,5 +1295,6 @@
   ]
  ],
  "agenda_ok": true,
- "cerrado": true
+ "cerrado": true,
+ "nota": "Yahoo dejó de dar futuros a las 11:19 NY; salida calculada al cierre con los precios completos. El aviso de salida no se envió."
 }

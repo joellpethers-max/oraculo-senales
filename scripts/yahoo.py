@@ -11,13 +11,26 @@ sys.path.insert(0, os.path.dirname(__file__))
 from datos import escribir, leer
 
 
+LARGO = {"1d": "7d", "5d": "8d"}  # periodo de repuesto si el corto llega vacío
+
+
 def velas(simbolo, intervalo="5m", rango="1d", prepost=True, ahora=None):
     """Devuelve solo velas CERRADAS. ahora: datetime NY sin tz (por defecto, la hora actual)."""
-    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{simbolo}?interval={intervalo}"
-           f"&range={rango}&includePrePost={'true' if prepost else 'false'}")
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        d = json.load(r)["chart"]["result"][0]
+    def pide(r):
+        url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{simbolo}?interval={intervalo}"
+               f"&range={r}&includePrePost={'true' if prepost else 'false'}")
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as f:
+            return json.load(f)["chart"]["result"][0]
+    try: d = pide(rango)
+    except Exception:
+        if rango not in LARGO: raise
+        d = {}
+    if not d.get("timestamp") and rango in LARGO:  # 30-dic-2026, 11:19: Yahoo dejó vacíos los periodos cortos de los futuros, pero no los largos
+        d = pide(LARGO[rango] if intervalo == "1m" else "1mo")
+        T = d.get("timestamp") or []; dia_de = [dt.datetime.fromtimestamp(t, NY).date() for t in T]
+        ultimos = set(sorted(set(dia_de))[-int(rango[:-1]):]); ok = sorted((i for i in range(len(T)) if dia_de[i] in ultimos), key=lambda i: T[i])
+        q = d["indicators"]["quote"][0]; d["timestamp"] = [T[i] for i in ok]
+        d["indicators"]["quote"][0] = {k: [q[k][i] for i in ok] for k in ("open", "high", "low", "close", "volume")}
     q = d["indicators"]["quote"][0]
     minutos = {"1m": 1, "2m": 2, "5m": 5, "15m": 15, "30m": 30, "60m": 60}[intervalo]
     ahora = ahora or dt.datetime.now(NY).replace(tzinfo=None)

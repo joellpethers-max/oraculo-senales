@@ -96,7 +96,7 @@ def de_claude(m, fecha):
     try: x = leer(os.path.join(RAIZ, "data/diario", fecha, "noticias_multi.json"), {}).get(m)
     except Exception as e: print("noticias_multi.json:", e); return None
     if not isinstance(x, dict) or x.get("dir") not in ("alcista", "bajista", "neutral") or not isinstance(x.get("fuerte"), bool): return None
-    return {"revisado": True, "dir": x["dir"], "fuerte": x["fuerte"], "motivo": str(x.get("motivo", ""))[:160], "ia": "Claude"}
+    return {"revisado": True, "dir": x["dir"], "fuerte": x["fuerte"], "motivo": str(x.get("motivo", ""))[:160], "ia": "Claude", **({"ajuste": x["ajuste"]} if isinstance(x.get("ajuste"), (int, float)) else {})}
 
 
 def ajuste(m, precio):
@@ -160,6 +160,10 @@ def pasada(ahora=None, avisa=avisar):
             if x.get("cerrado"): continue
             try: mirar(m, x, dia, fecha, limite, plano, ahora, avisa)
             except Exception as e: print(hm, m, "sin datos:", type(e).__name__, str(e)[:100])
+            # sin precio no hay aviso de salida (30-dic-2026): la 3.ª vela cierra a los 45 min; 15 min después se avisa igual
+            if x.get("entrada") and not x.get("cerrado") and f"{m} entrada" in dia["avisos"] and f"{m} sin precio" not in dia["avisos"] and MIN(hm) >= x["entrada"]["t"] + 60:
+                if avisa(f"{m}: CIERRA la operación", f"Ya han pasado las 3 velas (tocaba cerrar a las {hora_usuario(HORA(x['entrada']['t'] + 45))}) y falta el precio para calcular el resultado. Míralo en tu gráfico.\nSolo simulación.", 5):
+                    dia["avisos"].append(f"{m} sin precio")
         if "plan" not in dia["avisos"] and (all("decision" in x for x in dia["m"].values()) or hm >= "09:45"):
             if avisa("Plan: XAUUSD (oro)", resumen(dia, limite)): dia["avisos"].append("plan")
         fin |= all(x.get("cerrado") for x in dia["m"].values()) and "plan" in dia["avisos"]
@@ -187,6 +191,7 @@ def mirar(m, x, dia, fecha, limite, plano, ahora, avisa):
         x["veta"] = [[t - 5, t + 15] for p, t, _ in dia["agenda"] if p in c["pais"]]; eco = x["estado"]["eco"]; c2 = de_claude(m, fecha)
         if c2: x["noticias"] = {**c2, "ia_gratis": {k: x["noticias"].get(k) for k in ("dir", "fuerte", "motivo")}}
         n = x["noticias"]
+        if abs(n.get("ajuste") or 1e9) < .012 * x["precio"]: x["ajuste"] = n["ajuste"]  # contado medido esa mañana (scripts/ajuste_oro.py)
         d = {"positivo": "LARGO", "negativo": "CORTO"}.get(eco)
         contra = d and n["fuerte"] and n["dir"] == ("bajista" if d == "LARGO" else "alcista")
         if contra and n.get("ia") != "Claude":  # un titular leído por la IA gratuita no basta: el precio debe acompañarlo [fijado: 1 % en NVDA, escalado a cada mercado]

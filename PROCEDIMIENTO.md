@@ -27,6 +27,7 @@ Twelve Data admite como máximo **8 consultas por minuto**. Si salta el límite,
 5a. **Noticias de oro** (pedido por el usuario el 24-dic-2026): leer las noticias de las últimas 20 h y escribir, **antes de las 9:30**, `data/diario/FECHA/noticias_multi.json`:
      `{"XAUUSD": {"dir": "alcista|bajista|neutral", "fuerte": true|false, "motivo": "..."}}`
      `dir` = efecto sobre el precio del oro. `fuerte` solo con un hecho nuevo y confirmado que mueva el precio por sí solo (banco central, dato, guerra); opinión, análisis técnico o hecho ya descontado = `false`. En la duda, `neutral` y `false`. Una fuerte en contra anula la señal.
+   - **Contado del oro:** después de escribir ese archivo, pedir a Twelve Data `get_time_series` XAU/USD, 15min, outputsize 24, y pasarlo a `python3 scripts/ajuste_oro.py FECHA`. Añade `"ajuste"` y el bot lo usa. Si no se hace, queda la fórmula (el 30-dic-2026 se desvió unos 8 USD).
 6. **Señal:** `python3 scripts/senal.py FECHA`. Genera `senales/FECHA.md` y `data/diario/FECHA/senal.json`.
 7. **Añadir a `senales/FECHA.md`** una sección **"Contexto"** con:
    - las viñetas del blog;
@@ -49,6 +50,7 @@ Antes de escribir `noticias.json`, ejecutar `python3 scripts/contexto.py FECHA`:
 
 1. `git pull`: trae `vivo.json` y `vivo_1m.csv` del vigilante. Si falta `vivo_1m.csv`, usar Twelve Data `get_time_series` con NVDA, 5min, de 09:30 a 16:00, y guardarlo en `data/diario/FECHA/nvda_5min.csv`. Comprobar que el resultado de `evaluar.py` coincide con los eventos de `vivo.json`: salen del mismo motor.
 2. Twelve Data con NVDA, 1day y outputsize 1. Guardar en `data/mercado/NVDA_1day.csv`.
+2b. **Oro:** si en `data/prueba/FECHA_multi.json` hay entrada y la salida está vacía, o existe el aviso "sin precio", faltó el precio: recalcular con `zonas.gestion` y las velas completas, corregir la bitácora y decírselo al usuario.
 3. `python3 scripts/evaluar.py FECHA` para NVDA de hoy. Después, `python3 scripts/evaluar.py DIA_HABIL_ANTERIOR` para el BTC de ayer, que ya tiene 24 h.
 4. **Comparación con el blog:** si ya salió el Oráculo de hoy (última línea de `data/blog/oraculos.jsonl`, tras ejecutar `scripts/blog.py`), añadir a `senales/FECHA.md` una sección **"Resultado"** con:
    - qué hizo nuestra señal;
