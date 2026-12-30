@@ -109,12 +109,12 @@ def decidir(T, P):
     P["tres_de_tres"] = tres; X = {}
     if h == "SI" and hd: s, por = hd, "Hércules SÍ: noticia propia " + ("alcista" if hd > 0 else "bajista")   # sus planes del 6 y 18-nov-2026
     elif tres: s, por = tres, "los 3 bloques de noticias " + ("a favor de subir" if tres > 0 else "a favor de bajar")  # su plan del 10-nov-2026
-    if not s and P.get("coincidencia"):  # «Doble coincidencia = dirección marcada» (22-dic-2026)
-        s = P["coincidencia"]; por = "récord repetido de la noche: " + ("máximo, dirección al alza" if s > 0 else "mínimo, dirección a la baja")
     if not s and T.get("regimen"):  # Ticket #1 del 24-dic-2026: «Expansión Tendencial»
         if oraculo.alerta95(T) == -T["regimen"]: return "NO OPERAR", "la expansión tendencial y la Alerta 95 % marcan lados contrarios", {}  # el 11-dic-2026 siguió la alerta, no la expansión
         s = T["regimen"]; por = "expansión tendencial " + ("alcista" if s > 0 else "bajista") + ": ayer y la madrugada empujan hacia el mismo lado"
-    if not s: return "NO OPERAR", por, {}
+    if not s:  # «Doble coincidencia = dirección marcada» (22-dic-2026), pero el 29-dic-2026 el autor la leyó al revés: sola ya no da dirección (aprobado por el usuario); solo frena lo contrario
+        if P.get("coincidencia"): por += f"; se repite el {'máximo' if P['coincidencia'] > 0 else 'mínimo'} de la noche, pero el autor lo ha leído en los dos sentidos"
+        return "NO OPERAR", por, {}
     for k in (s, -s):
         if h == "SI" and hd == -k: continue                        # Hércules en contra
         if tres == -k: continue                                    # los 3 bloques en contra

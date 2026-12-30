@@ -28,7 +28,7 @@ Activa desde el **28-dic-2026**. Código: `scripts/oraculo.py` (fórmulas) y `sc
 | Nada en el ruido 9:30–9:45; volumen bajo tras las 11:30 | U27; 23-dic-2026 | Entradas de 9:45 a 11:30 |
 | Resultados de NVIDIA o decisión de la Fed | U27 | Día de resultados: no se opera. Fed: plano a las 13:55 |
 | Datos económicos fuertes | U2 | Sin entradas de 5 min antes a 15 después |
-| Coincidencia de récords | 22-dic-2026 | Si nada más marca dirección, la marca el récord repetido; si contradice al plan, no se opera. Tolerancia de 0,10 USD (9 y 14-dic-2026). Sin probar: no hay noches archivadas antes de dic-2026 |
+| Coincidencia de récords | 22-dic-2026 | Si contradice al plan, no se opera. **Desde el 30-dic-2026 ya no da dirección por sí solo:** el autor lo ha leído en los dos sentidos (22 y 29-dic). Tolerancia de 0,10 USD (9 y 14-dic-2026). Prueba: sección del 29-dic |
 | Ley de los 3 Términos de la Vela | 21, 22 y 23-dic-2026 | Extremo del pre-mercado antes de las 5:50 (primer tercio) y apertura al otro lado del precio de las 4:00: se anula el ticket contrario a la reversión |
 | Hitos del pre-mercado: 4:00, 7:00 y extremos de 7:00 a 9:30 | Postal 1467 | Niveles de la escalera |
 | 1 % de riesgo, 5.000 USD de techo, no gastar todo en un disparo, cortafuegos del 33 % | U4 | Sí |
@@ -234,7 +234,9 @@ La pista salió de sep-2024 a dic-2026 (con noche) y se comprobó en feb-2021 a 
 - **Mínimo de ayer corregido:** Yahoo dio 137,83; el oficial y el del autor es 137,71. En 21 sesiones, el máximo o el mínimo fallaba más de 0,02 en 5 (hasta 1,22 USD). Para sesiones cerradas se añaden los extremos del gráfico diario. La decisión de hoy no cambia.
 - **Máximo del pre-mercado:** el autor da 142,98 a las 4:01; Yahoo y Alpaca, 142,88. Con 142,88 la distancia a la noche es 0,13, más que la tolerancia de 0,10, y el bot no ve récord repetido; el autor sí (0,01).
 - **Contradicción del autor en el récord repetido:** el 22-dic, «máximo repetido = dirección al máximo», y el 14-dic lo usó como imán alcista. El 29-dic lo lee al revés: «sesgo bajista fuerte». Con el dato del autor, el bot habría dado largo y él corto.
-- **Prueba de las dos lecturas** (225 días con un solo récord repetido, sep-2024 a dic-2026, sin noticias): de apertura a cierre, el precio va hacia el récord el 53 % de los días, media −0,03 % [−0,36, +0,28]. Ticket hacia el récord: −0,16 R en 66 operaciones [−0,38, +0,04]. Ticket contra el récord: −0,02 R en 103 [−0,19, +0,15]. Ninguna gana. **Regla ambigua: pendiente de que decida el usuario; mientras, sigue la del 22-dic.**
+- **Prueba de las dos lecturas** (225 días con un solo récord repetido, sep-2024 a dic-2026, sin noticias): de apertura a cierre, el precio va hacia el récord el 53 % de los días, media −0,03 % [−0,36, +0,28]. Ticket hacia el récord: −0,16 R en 66 operaciones [−0,38, +0,04]. Ticket contra el récord: −0,02 R en 103 [−0,19, +0,15]. Ninguna gana. **Regla ambigua.**
+- **Cambio aprobado por el usuario (30-dic-2026):** el récord repetido solo ya no da dirección; decide la Expansión Tendencial o NO OPERAR. En 570 días con noche (sep-2024 a dic-2026) cambian 23 decisiones y se quitan 9 operaciones, que daban −0,21 R de media [−0,89, +0,35]. El total pasa de +0,005 R en 204 operaciones a +0,015 R en 195 [−0,10, +0,13]: sigue siendo casi cero. Se cambia por la contradicción, no por la mejora.
+- **El freno se mantiene:** sin él habría 105 operaciones más o distintas, con −0,12 R de media [−0,29, +0,04].
 
 ## Avisos tardíos (24-dic-2026)
 Si el vigilante arranca o se retrasa, el aviso empieza por "TARDE (N min)" y, si es una entrada, dice que no se persiga. Umbral **[fijado]**: 10 min en NVDA y Bitcoin, 20 en oro (el oro de Yahoo llega con atraso). La bitácora simulada sigue contando la entrada a su hora.

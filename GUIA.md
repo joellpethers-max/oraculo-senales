@@ -4,7 +4,7 @@ Interpretación mecánica del blog *Invertir en América*. **Solo señales y bit
 | | NVDA (Oráculo) | Bitcoin | Oro (XAUUSD) |
 |---|---|---|---|
 | **Aviso del plan** | 9:31 (11:31) | 9:20 (11:20) | desde 9:31 (11:31) |
-| **Dirección** | Hércules; si no, las 3 clases de noticias iguales; si no, sincronía de medias, exceso fuera de banda o Radar 3; si no, récord repetido de la noche; si no, Expansión Tendencial | 1 h y 3 días hacia el mismo lado, y precio, EMA 20, 50 y 200 de 1 h en orden | SAR y EMA 20 diarios hacia el mismo lado |
+| **Dirección** | Hércules; si no, las 3 clases de noticias iguales; si no, sincronía de medias, exceso fuera de banda o Radar 3; si no, Expansión Tendencial. El récord repetido de la noche ya no da dirección por sí solo: solo frena lo contrario | 1 h y 3 días hacia el mismo lado, y precio, EMA 20, 50 y 200 de 1 h en orden | SAR y EMA 20 diarios hacia el mismo lado |
 | **Entrada** | Vela de 5 min que cierra pasada la puerta, de 9:45 a 11:30 (11:45 a 13:30) | Vela de 1 h que cierra pasada la puerta, durante 24 h | Vela de 15 min en una zona, de 9:45 a 11:30 (11:45 a 13:30) |
 | **Stop** | Por cierre de vela de 5 min | Un tercio del rango de 24 h | El que indica el aviso |
 | **Salida** | Mitad en el objetivo 1 y stop a la entrada; todo fuera al cierre de la 3.ª vela o con vela contraria | Mitad en el objetivo 1; el resto en el 2, en el stop o a las 24 h | Mitad en el objetivo 1; como mucho 3 velas de 15 min |
