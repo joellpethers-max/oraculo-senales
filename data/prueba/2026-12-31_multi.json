@@ -1,0 +1,78 @@
+{
+ "fecha": "2026-12-31",
+ "avisos": [],
+ "m": {
+  "XAUUSD": {
+   "noticias": {
+    "revisado": true,
+    "dir": "bajista",
+    "fuerte": true,
+    "motivo": "Minutas de la Fed indican más alzas de tipos",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "Why gold prices are plunging amid the Iran war, despite being a supposedly safe asset - ABC News",
+     "Gold Price Canada Today | Live Gold Price in CAD",
+     "Gold Ends 2026 Down 17%, Silver Makes Worst Price Drop Since 1981",
+     "Gold Price Today on December 31, 2026",
+     "Fed rate hike fears drag gold price towards worst annual loss since 2013",
+     "World Gold Council Expects Gold Prices to Hold Steady in 2027. Here's How Investors Can Own Gold in an IRA",
+     "Gold's Struggles: Ends Year Below Record, Pressure Mounts",
+     "Gold News: Gold Price Struggles with Firm Yields and Dollar as Traders Await Fed Minutes",
+     "Gold price in India: Rates on December 31",
+     "Gold Price Today: Last Session of 2026, Down Nearly 18% on the Year",
+     "Gold price outlook 2027: Is a recovery possible amid hawkish US Fed signals, or should investors brace for more losses?",
+     "Gold price prediction for 2027: Bullion set for biggest annual drop since 2013, what to expect in New Year",
+     "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength",
+     "Gold Price Outlook Weakens as Fed Minutes Point to More Rate Hikes",
+     "Gold Price Today on December 30, 2026",
+     "Gold price will reach $4,500/oz, copper will hit $14,500/t as structural demand for bullion and electricity increases in 2027 – Deutsche Bank",
+     "Gold Rallies May Fade as Fed Minutes Back More Rate Hikes",
+     "Gold price falls again as the Fed signals more rate hikes"
+    ],
+    "segunda": {
+     "ia": "gemini:gemini-3.5-flash-lite",
+     "dir": "bajista",
+     "fuerte": true
+    }
+   },
+   "intentos": 1
+  },
+  "NASDAQ": {
+   "noticias": {
+    "revisado": true,
+    "dir": "bajista",
+    "fuerte": false,
+    "motivo": "Minutas de la Fed indican más alzas de tipos (dos lecturas distintas: no cuenta como fuerte)",
+    "ia": "groq:openai/gpt-oss-120b",
+    "titulares": [
+     "Anthropic Jumped 13% Before Joining the Nasdaq-100, Then Fell 4.2% on Day One",
+     "Anthropic Just Joined Nasdaq-100: Implications For 2027",
+     "Nasdaq 100 Forecast: NDX rebounds ahead of FOMC rate decision tomorrow",
+     "Anthropic climbed about 13% ahead of its Nasdaq-100 debut, then slipped 4.2% on day one",
+     "Anthropic Fell 4.2% on Its First Day in the Nasdaq-100 After a 13% Jump",
+     "U.S. stock futures steady after Wall Street’s third straight decline",
+     "IShares Nasdaq 100 ETF (IQQ) ETF Price and Holdings",
+     "Anthropic Shares Fall 4.2% in First Nasdaq-100 Session After Steeper Midday Drop - immigration-analytics.com",
+     "Stocks Settle Lower as AI Worries Dampen Market Sentiment",
+     "Nasdaq 100 Mar 27 (NQH27.CME) interactive stock chart",
+     "US Equity ETF Champion Changes Hands! 009820 Tops the List With a 9.12% Monthly Gain, Nearly Double the Return of Peer Nasdaq ETFs",
+     "Stock Market Today: Dow Jones, S&P 500 Futures Fall After Fed Minutes Hint at Further Rate Hikes — FCX, N",
+     "Anthropic shares swung around their Nasdaq-100 ...",
+     "Betashares NDQ (ASX:NDQ): Where the Nasdaq 100 Weighting Really Sits",
+     "TIMEFOLIO's \"TIME US Nasdaq 100 and S&P 500 Active ETFs\" Outperform Benchmarks for Fourth Consecutive Year",
+     "SpaceX remains far pricier than the Nasdaq-100 after falling 31% from its peak; the author favors Alphabet for 2027.",
+     "4 Financial Stocks to Buy That Rose in 2022 While the Fed Raised Rates 7 Times",
+     "Nvidia Stock (NVDA) Falls 2.5% as Chip Stocks Retreat (Dec 30)"
+    ],
+    "segunda": {
+     "ia": "gemini:gemini-3.5-flash-lite",
+     "dir": "bajista",
+     "fuerte": false
+    }
+   },
+   "intentos": 1
+  }
+ },
+ "agenda": [],
+ "agenda_ok": true
+}

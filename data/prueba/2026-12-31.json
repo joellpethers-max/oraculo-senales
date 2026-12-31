@@ -1,0 +1,49 @@
+{
+ "fecha": "2026-12-31",
+ "avisos": [],
+ "previo": {
+  "generado_ny": "09:15",
+  "noticias": {
+   "revisado": true,
+   "ia": "groq:openai/gpt-oss-120b",
+   "propio": [
+    "Super Micro Lawsuit Claims an Nvidia Inspector Was Paid Off to Pass Data Centers",
+    "Hyperscale Data Installs Nvidia B300 Servers at Michigan Data Center",
+    "House Republicans consider issuing subpoena to Nvidia CEO Jensen Huang - ABC News",
+    "Nvidia board reportedly preparing to oust CEO Jensen Huang after alleged affairs - ABC News"
+   ],
+   "comun": [
+    "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Pressure Valuations",
+    "Canadian Stock Market Today: TSX Futures Dip On Rising Yields And Copper Tariff Shock",
+    "Is a Stock Market Crash Coming After the Nasdaq's 16% Slide?",
+    "Dow Jones Futures Fall As Oil Prices, Yields Jump On Risk Of Fresh Iran Attacks",
+    "2027 Stock Market Outlook: It Rests Largely On AI, Earnings, Inflation — And Of Course, The Fed",
+    "Stock Market Oil Prices Treasury Yields | December 31 Barron’s Daily",
+    "China Set to Start With Measured Retaliation Over US Chip Curbs",
+    "US export controls bill hurts others and backfires on Washington itself",
+    "EU Draws A Line Against Washington's Attempt To Control Europe's Chip Exports",
+    "Semiconductor Association responds to passage of U.S. export control legislation",
+    "Chip Industry Two Weeks In Review",
+    "Semiconductor geopolitics: US Congress triggers a new phase in rivalry with China",
+    "EXCLUSIVE: China reliant on foreign chipmaking gear as US curbs loom, records show",
+    "UK Stock Market Today: FTSE 100 Futures Nudge Higher On Oil Driven Inflation Worries",
+    "Sweeping U.S. Export Control Legislation Expected to Become Law",
+    "China Likely to Implement Phased Retaliation Against U.S. Semiconductor Export Controls",
+    "China state investment firms pledge to help stabilise stock market",
+    "U.S. Semiconductor Export Controls Become Law in New Year... \"China Expected to Retaliate in Stages\"",
+    "China Counters U.S. Semiconductor Curbs: Active Pharmaceutical Ingredients and Transformers Emerge as New Retaliation Cards"
+   ],
+   "ruido": 17,
+   "bloques": {
+    "propio": -1,
+    "comun": -1,
+    "ruido": -1
+   },
+   "direccion": "bajista"
+  },
+  "veta": [],
+  "fed": false,
+  "agenda": [],
+  "agenda_ok": true
+ }
+}
