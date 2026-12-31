@@ -1,6 +1,8 @@
 {
  "fecha": "2026-12-31",
- "avisos": [],
+ "avisos": [
+  "plan"
+ ],
  "previo": {
   "generado_ny": "09:15",
   "noticias": {
@@ -45,5 +47,52 @@
   "fed": false,
   "agenda": [],
   "agenda_ok": true
- }
+ },
+ "datos": {
+  "precio_931": 135.95,
+  "maximo_pm": 136.1,
+  "minimo_pm": 134.56,
+  "gap_pct": -0.46,
+  "soxx_pct": -0.35,
+  "ecosistema": "transicion",
+  "detalle": "SAR y EMA 20 no coinciden en dirección",
+  "hercules": "NO",
+  "hercules_direccion": null,
+  "noche": [
+   137.41,
+   135.42
+  ],
+  "coincidencia": 0
+ },
+ "decision": "NO OPERAR (medias entrelazadas o sin dirección)",
+ "plan": null,
+ "plan_calculado_ny": "09:31",
+ "resultado": {
+  "fecha": "2026-12-31",
+  "decision": "NO OPERAR (medias entrelazadas o sin dirección)",
+  "noticias_revisadas": "si",
+  "hercules": "NO",
+  "disparo": "no",
+  "hora_entrada": "",
+  "entrada": "",
+  "stop": "",
+  "zona": "",
+  "gatillo": "",
+  "salida": "",
+  "acciones": "",
+  "R": 0,
+  "usd": 0,
+  "R_letra": "no operó",
+  "R_oficial": ""
+ },
+ "cerrado": true,
+ "velas_1m": [
+  [
+   "09:30",
+   135.455,
+   136.482,
+   135.18,
+   135.945
+  ]
+ ]
 }

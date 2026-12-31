@@ -14,4 +14,5 @@ Mismos días. Solo simulación, sin comisiones. Con menos de 30 operaciones no d
 | 2026-12-24 | LARGO |   |   |  | no operó | no operó | 0.74 |
 | 2026-12-28 | LARGO |   |   |  | no operó | no operó | no operó |
 | 2026-12-29 | LARGO | mínimo de la noche cruce 3/9 | 10:30 142.16 | stop 11:15 a 141.00 | -1.07 | -1.41 | -1.27 |
-| 2026-12-30 | NO OPERAR (medias entrelazadas o sin dirección) |   |   |  | no operó | no operó | pendiente |
+| 2026-12-30 | NO OPERAR (medias entrelazadas o sin dirección) |   |   |  | no operó | no operó | no operó |
+| 2026-12-31 | NO OPERAR (medias entrelazadas o sin dirección) |   |   |  | no operó | no operó | pendiente |
