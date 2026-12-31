@@ -1256,9 +1256,11 @@
    "entrada": null,
    "salidas": [],
    "abierta": 0,
-   "ultimo": 27435.25
+   "ultimo": 27393.5,
+   "cerrado": true
   }
  },
  "agenda": [],
- "agenda_ok": true
+ "agenda_ok": true,
+ "cerrado": true
 }
