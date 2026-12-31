@@ -1,0 +1,24 @@
+{
+ "hercules": "NO",
+ "direccion": null,
+ "propio": [
+  "ABC: el consejo de Nvidia prepararía la salida de Jensen Huang; sin confirmar y publicado ya ayer",
+  "ABC: republicanos estudian citar a Huang; NYT, reportaje sobre su caída"
+ ],
+ "comun": [
+  "Bono a 10 años en 5,15 % (+9 puntos básicos) tras las actas de la Fed",
+  "El petróleo sube cerca de un 5 % por posibles ataques a Irán (IBD, Irish Times)",
+  "SOXX -0,7 %, Micron -1,8 %; la ley de EE. UU. sobre chips a China entra en vigor y China prepara respuesta"
+ ],
+ "ruido": [
+  "VIX +4,6 %, en 17,6",
+  "Opiniones en los dos sentidos: CNBC la ve muy infravalorada, Dan Niles aconseja esperar"
+ ],
+ "macro_hoy": [],
+ "bloques": {
+  "propio": -1,
+  "comun": -1,
+  "ruido": 0
+ },
+ "motivo": "NVDA cae -0,9 %, casi como su sector (-0,7 %): las noticias propias no la separan. Leído en titulares."
+}

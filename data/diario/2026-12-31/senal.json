@@ -1,0 +1,303 @@
+{
+ "fecha": "2026-12-31",
+ "origen": "Claude 9:20 NY",
+ "generada_utc": "2026-12-31 14:21:08",
+ "nvda": {
+  "activo": "NVDA",
+  "fecha": "2026-12-31",
+  "decision": "NO OPERAR (Sidelines)",
+  "motivos": [
+   "Unidad 3.1: ecosistema en transición → Sidelines obligatorio"
+  ],
+  "datos": {
+   "dia_previo": "2026-12-30",
+   "apertura_T1": 140.39,
+   "maximo_T1": 140.4799,
+   "minimo_T1": 135.24,
+   "cierre_T1": 136.575,
+   "premercado": 135.35,
+   "hora_premercado": "09:20",
+   "gap": -1.22,
+   "gap_pct": -0.9,
+   "rango_T1": 5.24,
+   "tercio": 1.75,
+   "pctB": 49.51,
+   "premercado_max": 136.1,
+   "hora_max": "05:00",
+   "premercado_min": 134.56,
+   "hora_min": "08:20",
+   "rango_ext": 1.54,
+   "tercio_ext": 0.51,
+   "base_tercio_ext": "pre-mercado",
+   "fuente_premercado": "Yahoo Finance 5m (pre-mercado)",
+   "macd": -5.72,
+   "macd_senal": -8.67,
+   "doji_T1": null
+  },
+  "ecosistema": {
+   "estado": "transicion",
+   "detalle": "SAR y EMA 20 no coinciden en dirección"
+  },
+  "hercules": {
+   "estado": "NO",
+   "direccion": null,
+   "propio": [
+    "ABC: el consejo de Nvidia prepararía la salida de Jensen Huang; sin confirmar y publicado ya ayer",
+    "ABC: republicanos estudian citar a Huang; NYT, reportaje sobre su caída"
+   ],
+   "comun": [
+    "Bono a 10 años en 5,15 % (+9 puntos básicos) tras las actas de la Fed",
+    "El petróleo sube cerca de un 5 % por posibles ataques a Irán (IBD, Irish Times)",
+    "SOXX -0,7 %, Micron -1,8 %; la ley de EE. UU. sobre chips a China entra en vigor y China prepara respuesta"
+   ],
+   "ruido": [
+    "VIX +4,6 %, en 17,6",
+    "Opiniones en los dos sentidos: CNBC la ve muy infravalorada, Dan Niles aconseja esperar"
+   ]
+  },
+  "alertas95": [
+   {
+    "nivel": "Mínimo T-1",
+    "valor": 135.24,
+    "sesgo": "alcista",
+    "distancia": 0.11
+   }
+  ],
+  "radares": {
+   "radar_2_3": "Precio al 51.3% del rango del pre-mercado (134.56–136.10): Zona de Equilibrio",
+   "radar_1_mandinga": "Sin señal Mandinga estricta"
+  },
+  "escalera": {
+   "EMA 200": 187.21,
+   "EMA 50": 158.81,
+   "Banda Bollinger superior": 152.75,
+   "Máximo T-1": 140.48,
+   "Apertura T-1": 140.39,
+   "EMA 20": 140.32,
+   "Zona superior tercio oficial (máx - 1/3)": 138.73,
+   "EMA 9": 138.08,
+   "Apertura + Tercio Oficial": 137.1,
+   "Zona inferior tercio oficial (mín + 1/3)": 136.99,
+   "Giro extremo superior (+100% rango ext.)": 136.89,
+   "Cierre T-1": 136.57,
+   "+66% (2 tercios ext.)": 136.38,
+   "Lechuga (máximo pre-mercado)": 136.1,
+   "+33% (1 tercio ext.)": 135.86,
+   "Media Bollinger (SMA20)": 135.52,
+   "Mínimo T-1": 135.24,
+   "-33% (1 tercio ext.)": 134.84,
+   "Barrido (mínimo pre-mercado)": 134.56,
+   "-66% (2 tercios ext.)": 134.32,
+   "Giro extremo inferior (-100% rango ext.)": 133.81,
+   "Apertura - Tercio Oficial": 133.6,
+   "SAR": 121.41,
+   "Banda Bollinger inferior": 118.29
+  },
+  "plan1": null,
+  "plan2_contingencia": null,
+  "cuenta": {
+   "resultado_acumulado_usd": -24.69,
+   "cortafuegos_usd": -1650.0
+  }
+ },
+ "btc": {
+  "activo": "BTC",
+  "fecha": "2026-12-31",
+  "decision": "NO OPERAR (Sidelines)",
+  "estructura_1h": {
+   "estado": "positivo",
+   "precio": 50961.79,
+   "ema50": 49694.45,
+   "ema200": 48733.37,
+   "sar": 50509.26,
+   "ema20": 50491.87,
+   "alineacion": "alcista"
+  },
+  "estructura_3d": {
+   "estado": "transicion",
+   "precio": 50892.52,
+   "ema50": 64285.29,
+   "ema200": 76781.62,
+   "sar": 41223.79
+  },
+  "vela_mensual": {
+   "apertura": 59612.77,
+   "maximo": 61500.0,
+   "minimo": 40832.87,
+   "actual": 50887.84,
+   "lectura": "bajista con retroceso ≥ 1/3",
+   "retroceso": 48.65
+  },
+  "rango_24h": {
+   "maximo": 51691.63,
+   "minimo": 48198.09,
+   "tercio": 1164.51
+  },
+  "plan1": null,
+  "cuenta": {
+   "resultado_acumulado_usd": -3.45,
+   "cortafuegos_usd": -1650.0
+  }
+ },
+ "triangulos": [
+  {
+   "simbolo": "NVDA",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "rojo",
+     "2026-12-14"
+    ],
+    "cierre": 141.83
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 152.55
+   },
+   "sma10_vs_sma20": "sma10 > sma20 (compra)"
+  },
+  {
+   "simbolo": "AMD",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "verde",
+     "2026-12-14"
+    ],
+    "cierre": 481.10001
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 451.14001
+   }
+  },
+  {
+   "simbolo": "AVGO",
+   "1week": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-12-21"
+    ],
+    "cierre": 398.38
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 317.17999
+   },
+   "accion_blog_2012": "Triángulo Verde Semanal → ABRIR VENTA EN CORTO (cerrar compras). ⚠️ Con precios de 2012 a 2026 esta venta perdió un 6 % de media · se cumplen los filtros",
+   "filtro": {
+    "dia_macd": 13,
+    "estocastico": 89.5,
+    "estado": "se cumplen los filtros"
+   }
+  },
+  {
+   "simbolo": "MU",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "verde",
+     "2026-12-14"
+    ],
+    "cierre": 760.19
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 727.080017
+   }
+  },
+  {
+   "simbolo": "TSM",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "rojo",
+     "2026-12-14"
+    ],
+    "cierre": 348.10999
+   },
+   "1month": {
+    "nuevo": "rojo",
+    "vigente": [
+     "rojo",
+     "2026-11-01"
+    ],
+    "cierre": 358.41
+   }
+  },
+  {
+   "simbolo": "AAPL",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "rojo",
+     "2026-12-14"
+    ],
+    "cierre": 345.67001
+   },
+   "1month": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-11-01"
+    ],
+    "cierre": 345.87
+   }
+  },
+  {
+   "simbolo": "MSFT",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "rojo",
+     "2026-12-14"
+    ],
+    "cierre": 466.63
+   },
+   "1month": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-11-01"
+    ],
+    "cierre": 450.0
+   }
+  },
+  {
+   "simbolo": "TSLA",
+   "1week": {
+    "nuevo": null,
+    "vigente": [
+     "rojo",
+     "2026-12-07"
+    ],
+    "cierre": 393.51999
+   },
+   "1month": {
+    "nuevo": "verde",
+    "vigente": [
+     "verde",
+     "2026-11-01"
+    ],
+    "cierre": 410.64999
+   }
+  }
+ ]
+}

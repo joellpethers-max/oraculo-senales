@@ -1,0 +1,405 @@
+{
+ "generado_ny": "2026-12-31 09:20",
+ "mercado": {
+  "SOXX": {
+   "nombre": "Semiconductores (SOXX)",
+   "precio": 136.8,
+   "hora_ny": "2026-12-31 09:20",
+   "cierre_previo": 137.82,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": -0.74,
+   "dato_de_hoy": true
+  },
+  "XSD": {
+   "nombre": "Semiconductores (XSD)",
+   "precio": 418.12,
+   "hora_ny": "2026-12-30 16:00",
+   "cierre_previo": 418.12,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "SPY": {
+   "nombre": "S&P 500 (SPY)",
+   "precio": 728.12,
+   "hora_ny": "2026-12-31 09:20",
+   "cierre_previo": 729.61,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": -0.2,
+   "dato_de_hoy": true
+  },
+  "QQQ": {
+   "nombre": "Nasdaq 100 (QQQ)",
+   "precio": 667.83,
+   "hora_ny": "2026-12-31 09:20",
+   "cierre_previo": 669.63,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": -0.27,
+   "dato_de_hoy": true
+  },
+  "AMD": {
+   "nombre": "AMD",
+   "precio": 469.2,
+   "hora_ny": "2026-12-31 09:18",
+   "cierre_previo": 473.05,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": -0.81,
+   "dato_de_hoy": true
+  },
+  "MU": {
+   "nombre": "Micron",
+   "precio": 685.8,
+   "hora_ny": "2026-12-31 09:20",
+   "cierre_previo": 698.22,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": -1.78,
+   "dato_de_hoy": true
+  },
+  "AVGO": {
+   "nombre": "Broadcom",
+   "precio": 391.097,
+   "hora_ny": "2026-12-31 09:20",
+   "cierre_previo": 393.69,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": -0.66,
+   "dato_de_hoy": true
+  },
+  "TSM": {
+   "nombre": "TSMC",
+   "precio": 342.7,
+   "hora_ny": "2026-12-31 09:20",
+   "cierre_previo": 341.38,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": 0.39,
+   "dato_de_hoy": true
+  },
+  "NQ=F": {
+   "nombre": "Futuro Nasdaq",
+   "error": "'timestamp'"
+  },
+  "ES=F": {
+   "nombre": "Futuro S&P",
+   "error": "'timestamp'"
+  },
+  "^TNX": {
+   "nombre": "Bono EE. UU. 10 años (%)",
+   "precio": 5.146,
+   "hora_ny": "2026-12-31 09:05",
+   "cierre_previo": 5.056,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": 1.78,
+   "dato_de_hoy": true
+  },
+  "^VIX": {
+   "nombre": "VIX",
+   "precio": 17.6,
+   "hora_ny": "2026-12-31 09:05",
+   "cierre_previo": 16.82,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": 4.64,
+   "dato_de_hoy": true
+  },
+  "CL=F": {
+   "nombre": "Petróleo WTI",
+   "error": "'timestamp'"
+  },
+  "BZ=F": {
+   "nombre": "Petróleo Brent",
+   "error": "'timestamp'"
+  },
+  "DX-Y.NYB": {
+   "nombre": "Dólar (DXY)",
+   "precio": 107.071,
+   "hora_ny": "2026-12-31 09:10",
+   "cierre_previo": 107.0,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": 0.07,
+   "dato_de_hoy": true
+  },
+  "GC=F": {
+   "nombre": "Oro",
+   "error": "'timestamp'"
+  },
+  "BTC-USD": {
+   "nombre": "Bitcoin",
+   "precio": 50825.328,
+   "hora_ny": "2026-12-31 09:20",
+   "cierre_previo": 49938.203,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": 1.78,
+   "dato_de_hoy": true
+  },
+  "^N225": {
+   "nombre": "Nikkei",
+   "precio": 61060.461,
+   "hora_ny": "2026-12-30 01:30",
+   "cierre_previo": 61060.461,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  },
+  "^KS11": {
+   "nombre": "KOSPI",
+   "precio": 5177.8,
+   "hora_ny": "2026-12-30 01:00",
+   "cierre_previo": 5177.8,
+   "fecha_cierre_previo": "2026-12-30",
+   "cambio_pct": null,
+   "dato_de_hoy": false
+  }
+ },
+ "posterior_al_cierre": {
+  "dia": "2026-12-30",
+  "maximo": 136.7,
+  "hora_maximo": "16:00",
+  "minimo": 135.51,
+  "hora_minimo": "18:15",
+  "ultimo": 135.95,
+  "hora_ultimo": "19:55",
+  "velas": 48,
+  "nota": "el corte de las 20:00 del blog es el último precio de esta sesión; aproximado si la última vela es anterior a las 19:55"
+ },
+ "sesion_nocturna": "ver nocturna.json (scripts/nocturna.py)",
+ "titulares": [
+  {
+   "hora_ny": "2026-12-31 09:05",
+   "medio": "24/7 Wall St.",
+   "titulo": "‘AMD Venice Will Blow the Rest of the Market Out of the Water,’ Says SemiAnalysis’ Sagar Kumathe. AMD Is Up 118% This Year as AI Agents Lift CPU Demand",
+   "enlace": "https://finance.yahoo.com/technology/articles/amd-venice-blow-rest-market-140546074.html"
+  },
+  {
+   "hora_ny": "2026-12-31 09:00",
+   "medio": "CNBC",
+   "titulo": "Nvidia is 'massively undervalued,' says Constellation's Ray Wang",
+   "enlace": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQYXhQS09KajRmcTJiZDF6Y2N4YlIxeGl6OWN3aTNpWFhBME82RFRnTEljcG5ZQmxzQ0FNal9nR0lyb0lEZnptOE5pSExZeEx2bnE3TXBSWmxfQ3dUamF6aWJpMURJa3hLb3dPVktSOHZKaUU5VHpNWlU3Nm95VWE1alV6aHQ0T1NaVzh1YVBnY0tjS0JaRUh3S1hIX1ZEaWVYd2pRWm13?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 08:22",
+   "medio": "24/7 Wall St.",
+   "titulo": "Super Micro Lawsuit Claims an Nvidia Inspector Was Paid Off to Pass Data Centers",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/super-micro-lawsuit-claims-nvidia-132221962.html"
+  },
+  {
+   "hora_ny": "2026-12-31 08:20",
+   "medio": "Motley Fool",
+   "titulo": "Prediction: This Is What a $5,000 Investment in Nvidia Right Now Could Be Worth by the End of 2027 in a Best-Case and Worst-Case Scenario",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/prediction-5-000-investment-nvidia-132002476.html"
+  },
+  {
+   "hora_ny": "2026-12-31 08:12",
+   "medio": "Motley Fool",
+   "titulo": "2 Stocks That Are Better Buys Than Nvidia Right Now",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/2-stocks-better-buys-nvidia-131201635.html"
+  },
+  {
+   "hora_ny": "2026-12-31 08:07",
+   "medio": "Yahoo Finance",
+   "titulo": "US Stock Market Today: S&P 500 Futures Slip As Higher Yields Pressure Valuations",
+   "enlace": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNGZYT1NGYWxVeGVydjNjTkFiYndQYXRHOHNwa1hMUm1nb3RodEhSQl9aSGRQLVhUWF9GMVZaSmtZVWljY3JyS1dVZ282emhySnlkSjNDbFJkcFlob0paMVotOGxIWUtON3BnRDFyOV9nb1d3X2tnYTF6M1c1Q21ZOGUwdmhiMjc4S3ZPUHE1WUJPZw?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 08:07",
+   "medio": "Yahoo Finance",
+   "titulo": "Canadian Stock Market Today: TSX Futures Dip On Rising Yields And Copper Tariff Shock",
+   "enlace": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOaTNDbmJhdEtvRXdtWnBvcGVwSnVDNnBiSlRUdXlWNWV2OG80VWxyMWZjTVJoZ0s5dmRDT2F6TWZsRFVaZExLUXZhTk1BTVdkSk5XVkMyTktqbGJXMV9xd2lBRnd5OTFRa0lrUEpTWjM2RWswdGhUcW9EWW4xVXJDUjJCTEZDRjZjUE9qekZyRkJQQW5ha3hEMXp4RlM?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 08:05",
+   "medio": "Nasdaq",
+   "titulo": "Is a Stock Market Crash Coming After the Nasdaq's 16% Slide?",
+   "enlace": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQY09MUjRkemNmVXFpSTN1Rjc5QldrUGUtUG1QWnVyby10bVc0V2F1dGJxeW9hc0loVlhnUkd3OGRZTy1pTzBQWUo4dkNGRUtsUlM1VWxDaDJqRFZCeUM3aTVkd09UMmtsRjRuc3VhOUpRME9MWUtmcTJpRXN0cWhfY0tkSU9UOWs?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 08:02",
+   "medio": "Investor's Business Daily",
+   "titulo": "Dow Jones Futures Fall As Oil Prices, Yields Jump On Risk Of Fresh Iran Attacks",
+   "enlace": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNc3FYaWtuQ0FJaDJqQ19IMWpPRGE2d0QyeUhodzRST2x2QW1PMGFRQUNJX2RJZWNJVG44ZmhCbF9oRi1hSDFDUG93aU1ZVVl1T1lLTVFZWlpyZEt6MVlkMEtRbjk5MExMVTZROF9YbHRoRU5EajI5Z0FkYmMyU000eUpHcXF4WGY3UUQ1OExrN2FRNWdmWjBEeVh4b2V5ejJxWmxNemJlY1g1MjByS0JQbmZENFFQMHp4NzhEXzNHRQ?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 08:00",
+   "medio": "Investor's Business Daily",
+   "titulo": "2027 Stock Market Outlook: It Rests Largely On AI, Earnings, Inflation — And Of Course, The Fed",
+   "enlace": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVVpuOGR6V3BsUmlOOUFVaVpjMGFtd0V6aE1lbVFRN213WVBRUFpjUDYzdUkyeDMzcEFmczdqLUE5QU1VUnVlZDZKeHF6MGM4R05DVEhwZnk2aGZpck9BNzltZzJXcWYxcGF4SlU2NWF1Nkg5NWE0X3ZnTVlEX0lSNWZEMXBPUTVGcWQySll0Sk45UzRVVjB5clJ0bw?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 08:00",
+   "medio": "The Motley Fool",
+   "titulo": "Prediction: This Is What a $5,000 Investment in Nvidia Right Now Could Be Worth by the End of 2027 in a Best-Case and Worst-Case Scenario",
+   "enlace": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOUHRwUkN0eERqMENkZVNqQ09jUmJOdFNaaUV0NU5DQ0pIMy1lZWUzaDE1TWwwcVpiMWFWODJLSGpfQVRhNjdQVGJwU21NNkJzdktMVm15YzZLZHNvTTNrYmpVLW83ZmRwLV9VZ1g2MllDdkJUMUNxR3pWUlgwcElrM1RkRFFWUDNxSVNwVjJ1Sjh3S0FWUE95ME5idDdqVFZRdDlkeDJubzJjanBvUUdVYi1XLXl6dUFIaHRfRDl6OVRzRm1KUElUb2p3Y1FVSGlFVlJpeFlKMzBJTUJyTnppSGE0RXJwc0JNNzhlY2NiQmN0V3dsVW5tVXBCWVBZSVYtM2tEcEtZWnNiTkVpQWc?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 07:52",
+   "medio": "Zacks",
+   "titulo": "Oracle Ramps Up Data Center Expansion: Is More Revenue Growth Ahead?",
+   "enlace": "https://finance.yahoo.com/technology/articles/oracle-ramps-data-center-expansion-125200394.html"
+  },
+  {
+   "hora_ny": "2026-12-31 07:47",
+   "medio": "24/7 Wall St.",
+   "titulo": "Nvidia Stock at $400 or $150? Here’s the Bull and Bear Case",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-400-150-bull-124753331.html"
+  },
+  {
+   "hora_ny": "2026-12-31 07:45",
+   "medio": "Benzinga Prediction Markets",
+   "titulo": "EXCLUSIVE: Hedging Nvidia Chip Costs on Kalshi Is ‘Pure Gambling,’ AI Cloud CEO Says",
+   "enlace": "https://finance.yahoo.com/markets/options/articles/exclusive-hedging-nvidia-chip-costs-124531718.html"
+  },
+  {
+   "hora_ny": "2026-12-31 07:42",
+   "medio": "TIKR",
+   "titulo": "Opinion: AI Faces “a Very Rough Start to the New Year,” per Dan Niles. Nvidia Holders Shouldn’t Rush to Buy",
+   "enlace": "https://finance.yahoo.com/technology/ai/articles/opinion-ai-faces-very-rough-124240988.html"
+  },
+  {
+   "hora_ny": "2026-12-31 07:35",
+   "medio": "Barron's",
+   "titulo": "Stock Market Oil Prices Treasury Yields | December 31 Barron’s Daily",
+   "enlace": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWHpSOGpVeThqSVRMTWpCd29VNHo4Y2pyYkw4MFR6djFCbElaUDdhaFpTclYzLVprX2hYX2RkNmsxWFZKbE9GaUl4SVZlSHlsa2F5NFRIdmxxLTBsQjVzWW1DZVg1M0ZUMS1TMGJNQ1RXd3Z6cWdldkJRQWdNM2ZFTw?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 07:24",
+   "medio": "MT Newswires",
+   "titulo": "Hyperscale Data Installs Nvidia B300 Servers at Michigan Data Center",
+   "enlace": "https://finance.yahoo.com/technology/articles/hyperscale-data-installs-nvidia-b300-122452890.html"
+  },
+  {
+   "hora_ny": "2026-12-31 07:10",
+   "medio": "Barron's",
+   "titulo": "Nvidia Stock Hasn’t Been So Unloved in Years. It Can Have a Better 2027.",
+   "enlace": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQdlh6RlZpLVk5SUg2Q1U5bjJ4WnJsS2hkRENuY0d1c0F5Wm5ycnJiTVphcl9uNVVKbzd3SWtraGdJMTRBV3hHY01fOUx2UEI3R2F4SzNZRmpUUzdvSTRHNlktVE9tbm5RYjZsbW9uLTNUV0xUN0NrLVVzV2ZjUGVGUjlB?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 07:07",
+   "medio": "24/7 Wall St.",
+   "titulo": "Qualcomm Fell 13% in 3 Months: Two Wall Street Analysts Expect Roughly 80% Gains From Here",
+   "enlace": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-fell-13-3-months-120744488.html"
+  },
+  {
+   "hora_ny": "2026-12-31 06:50",
+   "medio": "Nasdaq",
+   "titulo": "Prediction: Nvidia Stock Will Be Worth This Much by Year-End 2027",
+   "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQb0pQb0s1UEhZMVNPdXRpRTNsQmVHamFLNXRzOG5DRXJwd2t4MGtBdmd5V1BRM3k1Qmd5SjViQmFjMTZwcHE5RUdCQWlnemlxOHJEbzg1cHlPa3IxQXJZMkFXVFkta01lT1NYNFA3emVVd0tGNFR0aC1QTEtmdnRkeF9mWUxVYXRCLUdkOFhDTEdvR0xs?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 06:00",
+   "medio": "Yahoo Finance",
+   "titulo": "Nvidia lost the stock market crown. History says that usually ends in a rebound: Chart of the Day",
+   "enlace": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQdElwTi0tYlFDSElLVHdmSDhUX0ExTlRFakRIa3BCdG1TdkwzWkw2aFJmS0dFOEUwcWNSUHZVYVowLUIxc2ZOWjV1S1ZnSmVJNkozd09FUkNyd0dNN2k0ZHJBNFFTU0RWb3VYd2ZaS2JaVVFNS3NXX0ZidWtFVDdNbXpyVXJ5N21nVlVXMV93bjQ4Ri15MTdNY3FGa2VaRE5UN1B6QWpsSHlSd041WVlGQl9nT2dGU2ppVVN0Wm0xS1NxV1Y5NVVGRnY5U09jNjNRQUhqQ2NqckFGUVpXM3h0bWNoTVl6V00?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 05:05",
+   "medio": "Bloomberg",
+   "titulo": "China Set to Start With Measured Retaliation Over US Chip Curbs",
+   "enlace": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeWVVdElkV1JNRU4tdnVzWGtFaTFQanAtV1JFX3Nnd0VYU0NDeG03elk3OHp3azZqcTlkQll6NXRDVG90XzlROE5IRThFNmk2UEVnZ05lcDNZZGRsZ1dhVkViMWg2OEp0ajhjN25KSVhLLWprZWszaE1zdE1LY0M4RzB3UmhLV09RQmlwcExzTDN0RDFNQzA5RmlTUFFWdXo3YmpTeVd2WnhxVERFeEdMSVJSUUI?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 05:02",
+   "medio": "Trefis",
+   "titulo": "Nvidia Stock Fell 27%. Is It Time To Sell?",
+   "enlace": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc25UT2FndnFXa2NDZmxacjU2ZldtZ3ZPTHppemRfaGtRQWZURF9lVFdsSnhvZmlreE9tRWtpRmsxelk3TjdRNWpmZWd3WWk5RTM4cGJOUTRsQWxkdmJvc09VM2FEa2swRjZJSlp4eHkzeERUX2R0LTB2NlhSMTBoTEhVaTNnVDhPbnRRS3hyTENCbWxPb2RwTzVDYm9hQng3bno3ZnJQNUdlN3F3cExpVEVKNGJfUDFQWFVuLXBB?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 04:42",
+   "medio": "Global Times",
+   "titulo": "US export controls bill hurts others and backfires on Washington itself",
+   "enlace": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBqUWV1Y3Y1S1JEWnQ1Y3l4Q29TNmhNaldwVmc5cVh3OFNnd01Oa2tqcFhKMFc3WmhQcUMwa3djQWdXUFJLM1d5M1pwTGNMOHpUd2tMWW14MUgxcXhETzJfeWNB?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 04:42",
+   "medio": "Outlook India",
+   "titulo": "EU Draws A Line Against Washington's Attempt To Control Europe's Chip Exports",
+   "enlace": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZnV3cDRJeFlld1BtbElmcVBXVWZGUUp2bk42eE93ZlMwYzZzRDA3ajVLUzNBT2V1VUtBc3NFYlBsRFRSLTlZTmR2RDloTkpGdXBHOExuRUZFNVJpUHhzcGVkMXFROFFoMUpaS1Y2bTdOMkhXWEJYcXRRT19Rb1hUS2UxenpwaUtFeGFCYU5feEZxb1BDdVdWS3p2MFY5N0JEWkHSAa8BQVVfeXFMTzJveVl0dFI2cEhxc19LdDNqX0Roamw4M2xSckxOUXhXVm1HM3pMRFY2MU1KUS1MM1dpc3h1dFpjdWxKUEhjOXI5aENSd1pTNTBySmVNNG1xajdSNTY0cC1OUHVMWDFfWGFpRGs4NUhQaWFCUmZGMWZ0YUdzVHRFWUp3VTFCV0hrc0pwZ0hlc3JyZC1aWld3SnpxdEpISTEwMnBjbllJOUFmQVBqRERkRQ?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 04:21",
+   "medio": "ET Datacenters",
+   "titulo": "Semiconductor Association responds to passage of U.S. export control legislation",
+   "enlace": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQeUJieW9VamstNEJUb29QaUFPQlpOZ3FKYnNrdUlSaWlkck9wUGtXUWxKVlhwY2VGSmdoeVpFQkpQTnRFNUhoNFk1Qmk3azYwWFlqbHlSVUtoU0RqQ0JVVHlJZkFXTURxWkxfOXJ2Q0JtSHFHdXpleUZtUGpTSjVwZDFVemltT0ZNbTRZZ1A0YmxHcThVZ0huTkl3MHhqYnhacHRjM3lFVTZZMVpyLXpEZng1U1BhM1NBUm1iOGxhX0VxRjNfMUc0NGdlclg2RVRlZ0tuTVlrRjF0OUJmRGhILW5ocUlLWFN4bW5nMDJ5b1djVzdoU2MzNlhzQlR0QdIBgwJBVV95cUxPdk0zTHoxOFB3NEljSnpxNmtuWWtxM0tYRk5KV3BySkxDY3JWbmd2SFFIRjJOOWM1NjRzWEFDVnpFbFZWV3ZqTWRreVBMTXNtUE5wcnBEUVV3TC03OHAtV3I1bmswWjZBUE5RYUljQ2ZPUnl1LWF1a005T3BkcEJpWnROM2hBbG1nRWhBd0VpeEFlWlhXTXdfZnUxSEp2d3gweWlWVlR4V0Q3U3NRZ2Q3RmgtWDNVelZGRWVsM2wwZlZkTGVxeHRYc20tVDgtbkhtT2g0c21Tb194T1FrUFRfVzBhYjBEY2pWM1VQVFFWWFVmbGMtWkphWXpHWXE1N0JIdmhN?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 04:11",
+   "medio": "ABC News - Breaking News, Latest News and Videos",
+   "titulo": "House Republicans consider issuing subpoena to Nvidia CEO Jensen Huang - ABC News",
+   "enlace": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNV3pZd2VEY016a3NySzVPaWgzeTc4SWJNTXJLLV93SFlZT0I0a0g2dEQ2SkpKUmhqQ1NpUkplNXN2YVFOYVNUZk9QTVhRWjI2TWVTVXFYeVhEdlZOdnBsbWxqZHJSYldVOVZCMG1SdmlmRnhBQnpaOFowRHU5R1drNzJxUWlsT1lXV2c2dG9CZWEwcTJfRWE1Nm8tS29GRjRHMWc4enpQY1NUQdIBrwFBVV95cUxQdWxUWkMzS3RpQ0UzTXRZdEtONHprbng0TnBTRVJLY3pTN09lSWxBc2JYYVQ1Y19xYzhFbndEdDZCM1hkU3Q4bDRQR0NRLTZEMU1IcTE2Rzd2dWwzT3owTDdyQ3ZnbmpFUzRfUDFSZ05IWjRhV1lWTjloV1RoV2JkU2dzakxhT19UVUtJRWtteTBnMlVyYURvMnJEbXJ6UVYxc3dyM05sV1VCd0s2cHhF?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 04:06",
+   "medio": "The Motley Fool",
+   "titulo": "Where Will Nvidia Stock Be in 2028?",
+   "enlace": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOblRVWGMtZ3d5NEE0bTJWVko5bU90blJLWFhVUHJ0WHlJLVJXZ213VHBXZ3lkRzk2a18yeWp0TXEyNWZneTA2eFc5VmU5aW80OGhZQ3RWT3JLZXhDMjJ5LTRrZGp3NjhWR3ltVXZkQ2dmWk1zSWJMNlFaekxrVEZoM2Vwbw?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 03:54",
+   "medio": "ABC News - Breaking News, Latest News and Videos",
+   "titulo": "Nvidia board reportedly preparing to oust CEO Jensen Huang after alleged affairs - ABC News",
+   "enlace": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMGsxN3hIdFQ2cDJMTGlJeG1XbU1wUm1LUEpvNi1YYXJoODU4OFIyekdFR0FEUE5iSVlXRjlrSVFrMVRzUk1wb21MOEsxZHRRYlZabHJ5a01RY0FzYzQ1X2FBeWV2ZDFsQXM2MmE0MzkwOENSbjJlSHItNS15Z0ZETWFzZUxkNjZELVBNaUh1Xy1la0tQSU1PTUpyUHgwUdIBowFBVV95cUxNVjRDYWZfVjJTLWNEVXFXbkhLR3ZTYkNONFpZOGhULWY2MlJYeHdqdHpWRFJOQXZ2RzlWR1ZiRGR4X1pZUjMwNjhmaWJGbVhXYjl1ZFdwQno2ZmRlTVR1bFJVaHMtRVNyUHM4aEtMaG1nX2JaWjRZMXRpeTVKWFVEb0VYMHFFMGoxRUkzMURIaDdReXItaWpQdUY0amdLcjdhNV9B?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 03:32",
+   "medio": "Semiconductor Engineering",
+   "titulo": "Chip Industry Two Weeks In Review",
+   "enlace": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ZOVJQekdVMHI3LUxLZHdEZHk3Yk1Cc1Q4NVFQUmlVcEVFODV2WEppTUZINTJITWkySC15Zk43ZXFNYXhxWkRZYkdjdGI1alZBVl9mb2tZMFJmN2lvbGtpSnVTS2w0RXI2dzdRQ3l1Yw?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 03:07",
+   "medio": "Latest news from Azerbaijan",
+   "titulo": "Semiconductor geopolitics: US Congress triggers a new phase in rivalry with China",
+   "enlace": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOanRLX2FmR1o0c1FZVGtqUzlybFJLanNDbXR3RWgydGxTSV9uWnB0WTZUaGgwdHdyRVE4RGRobEt4UlVFTmpHSzU2Z2lCd2daNFJTeVdMakNodUZPYkVkeXg4TDZWYjVFcVBPR0FpZVM4Q3ZCbHg5ZVZKVG01T3JEbGt0R2pNQUU5T3NjUUYzOWthZmE1NHpXX1I4cGxKTEkwSFFZ?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 02:55",
+   "medio": "Reuters",
+   "titulo": "EXCLUSIVE: China reliant on foreign chipmaking gear as US curbs loom, records show",
+   "enlace": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYlAyczI1YzRJWUxseV9xdkt0VnlJX2I2cDhHNDlqc0hIZ0lzeTNEQU85ZjlNdGVpRWZZWTdaZWZfRFNtZ25iVkRuNThSZzlacFpheGJ2YkY5Wm1wNFFOLVlLZFlCWHlISmZMV05rdXA2Ni03SnV1X1QwcWJWbkhaT2psNUZvX3pPTHAyS1ptZk9xWDI4S2dvVEVBcVlibGNyakk0THpQUm1wcHdkWlh3NnZB?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-31 02:18",
+   "medio": "Stocktwits",
+   "titulo": "Is The Stock Market Open On New Year’s Eve? Here Are NYSE, Nasdaq Trading Hours Heading Into 2027",
+   "enlace": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQcWFuS0hCYUdOZXQ0YU82cWRtV3puaFU5dlBQY09pLWZaWmc3WF80SFVDX0o5eFhYdkI5UmhnTDQ5Q1Z6SVNyYVoxMURILW1jNElaT0hOSERLSENvbUVzNWlkZHFSQS1kTklyRnY5NGVqRUNlUWl4Um00cTR6aFZ5V3BROHdkZVdRTEFBaXB2Z3FFUjNqT05HZTNFQjJ4WFZnbjIyYnF5NnZGSlhVSzhPMGJGOVNzdF82WURFaExMd1JWdXRFMmZ3?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-30 22:47",
+   "medio": "HKTDC Research",
+   "titulo": "Sweeping U.S. Export Control Legislation Expected to Become Law",
+   "enlace": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9ybFhFNm03ZXRTeGhqTkxWcjFEYkVCUXhkS3dxN05yOWdCazZ2SlR2QXNFdEFrdG9PQUN2Z2ZWTlZCQUpuUFphTUdXNmt1Q0thSFFPa1FBd1pqR015U1d6LWJB?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-30 22:35",
+   "medio": "재경일보",
+   "titulo": "China Likely to Implement Phased Retaliation Against U.S. Semiconductor Export Controls",
+   "enlace": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8yeUIxRlotaEJaY3dfMzZmOFRVRjd2aThOWlJrdktxdkFRQVJ2Z0JOY2RDeXI2eHhwM2NMSXhGbTRBU1F6YUx4Y0tUUnBpbC1WNEJyWGNkY2lNczVncE1NTFln?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-30 21:43",
+   "medio": "The New York Times",
+   "titulo": "A Spy Warning, Trump’s Silence and the Undoing of Nvidia CEO Jensen Huang",
+   "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZ1JFbTVZb3JoRnpLWmltam1hQmpkUHV3QV9fb3dOVkhSM2RLWnRxUklZLTJQd1dNVU1rMjZCWlJUR21lNmhRWXlZRFNjaG1vVmVYY1VKa3l6dS1rc1FRX3E0S1QySFJ2aEI1UE5QTmY5aTVVWi1kSk5rVlhPMU9IaVFRU2xwVEExQWNER2lyZWtZRFBU?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-30 21:16",
+   "medio": "Reuters",
+   "titulo": "China state investment firms pledge to help stabilise stock market",
+   "enlace": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPT29JRmhxUlMtOEx5bUlMMkxyTmhRTjNhRVlPc2VHUnZibEV6cHg3REh2OENIN0JSMWtUZDl3dEk1YWpCODJaV05HZnNVNlVSS3ZqOTZVSjJUaTJKYUp1d2xCMGNqMW5UaVBmVTRzUE9JRzVrTHNldWc2VTFwNmpQRTFZQmRMbVdpeEJKZ1dhSklDa2M5cGFuT2hGLW54cW5EWjBOZFdoRmZLZG1MQlJxUDZsZEM?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-30 21:12",
+   "medio": "아시아경제",
+   "titulo": "U.S. Semiconductor Export Controls Become Law in New Year... \"China Expected to Retaliate in Stages\"",
+   "enlace": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5CT3pkRjd0eDhPUDFhNWM0UnpjMUhDSW10aUwxaENIOTg1cmc4MGNHOVFzOU1vWWdqMnZXdHJNdEM2R1FMOFpHQ0FjZjdtSVBzOEl0M3VrQWNETjlCMGRlYi1GQ2k?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-30 16:35",
+   "medio": "BigGo Finance",
+   "titulo": "China Counters U.S. Semiconductor Curbs: Active Pharmaceutical Ingredients and Transformers Emerge as New Retaliation Cards",
+   "enlace": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9vOUFsc05sdXNLZ19CRjNTdEJMTFFKQUhVRXAyQVRxUTBhRzJPS3ljNi1GMjFPREhycWlHNnB6Zld6SHBuTGhtLVpxNGhEQm9zRU9kTUgwTlJjMk9yMnI3MXQ3YkRCdDFRZmt5dVByam1tSmt6MHc?oc=5"
+  },
+  {
+   "hora_ny": "2026-12-30 15:44",
+   "medio": "Barchart.com",
+   "titulo": "1 Chip Stock and 1 Rare Earth Stock to Play the Impending U.S. Chip Export-Control Law",
+   "enlace": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPVm5XSHNUTmFTN3JjQUFYbm5Sb1o5eHBIdVdaOGl3REFiR2cyTmdwNDFaQlVjUTlCaloyT25lMmxhYllqQmYySXlBVWQ2cl9DYlE2bEktTHdkMmZSSW9TSDhQZ1hKNFJxWEotRFNlZkdkbVNZbjBnak11TUE0WU5CazJwcVpUN0YtblhDTlZwbmNEVURZREFEdnNOZ2ZXOVFiMTB3R1hlckJFQk9Kd0ZTdnlUVFpwSTIwSUwzWUpIN0JkOWc4WHZ4Yw?oc=5"
+  }
+ ]
+}
