@@ -41,3 +41,5 @@ fecha,activo,plan,decision,direccion,puerta,stop,objetivo1,objetivo2,cantidad,di
 2026-12-31,BTC,1,NO OPERAR (Sidelines),,,,,,,sidelines,,,,,0,,
 2026-12-31,NVDA,1,NO OPERAR (Sidelines),,,,,,,sidelines,,,,,0,,Unidad 3.1: ecosistema en transición → Sidelines obligatorio
 2026-12-31,NVDA,2,NO OPERAR (Sidelines),,,,,,,sidelines,,,,,0,,Unidad 3.1: ecosistema en transición → Sidelines obligatorio
+2027-01-01,NVDA,1,NO OPERAR (bolsa cerrada),,,,,,,sidelines,,,,,0,,La Bolsa de Nueva York no abre hoy
+2027-01-01,NVDA,2,NO OPERAR (bolsa cerrada),,,,,,,sidelines,,,,,0,,La Bolsa de Nueva York no abre hoy
