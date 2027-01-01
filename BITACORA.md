@@ -4,7 +4,7 @@ Solo cuenta el **Plan #1** (el que se opera). Una muestra de menos de 30 operaci
 
 ## BTC
 
-- Días con señal evaluada: 13 · operaciones disparadas: 3
+- Días con señal evaluada: 14 · operaciones disparadas: 3
 - Acierto: 1/3 (33.3%) — el reglamento exige ≥ 65%
 - Resultado total: 0.28 R · media por operación: 0.09 R · peor racha acumulada: -1.04 R
 - Resultado en USD (tamaño real): -3.45 · cortafuegos: −1650 USD
@@ -28,7 +28,6 @@ Solo cuenta el **Plan #1** (el que se opera). Una muestra de menos de 30 operaci
 
 | Fecha | Activo | Plan | Decisión | Disparo | Entrada | Salida | R |
 |---|---|---|---|---|---|---|---|
-| 2026-12-23 | BTC | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
 | 2026-12-23 | NVDA | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
 | 2026-12-23 | NVDA | 2 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
 | 2026-12-24 | BTC | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
@@ -46,5 +45,6 @@ Solo cuenta el **Plan #1** (el que se opera). Una muestra de menos de 30 operaci
 | 2026-12-30 | BTC | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
 | 2026-12-30 | NVDA | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
 | 2026-12-30 | NVDA | 2 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
+| 2026-12-31 | BTC | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
 | 2026-12-31 | NVDA | 1 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
 | 2026-12-31 | NVDA | 2 | NO OPERAR (Sidelines) | sidelines |  |  | 0 |
